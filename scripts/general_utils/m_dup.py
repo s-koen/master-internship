@@ -514,7 +514,7 @@ class Abundances:
         else:
             self.mu = 1  # doesnt matter, we dont accrete anything anyway
 
-        self.age_arg = np.argmax(self.dm[1:] / self.dt[1:])
+        self.age_arg = np.argmax(self.dm[1:] / np.clip(self.dt[1:], 1e-20, None))
         if mass == None:
 
             # accretor mass is simply q * TPAGB mass because this is the mass BEFORE accretion

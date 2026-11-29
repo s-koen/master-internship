@@ -419,9 +419,9 @@ def get_period(a, M, q):
 
 # %%
 
-grid = MesaGrid("/home/koen/master-internship/mesa-models/grid-M-R-2026-11-02/", fresh=True)
+grid = MesaGrid("/home/koen/master-internship/mesa-models/grid-M-R-2026-11-02/")
 gridshort = MesaGrid(
-    "/home/koen/master-internship/mesa-models/grid-M-R-low-2026-11-15/", fresh=True
+    "/home/koen/master-internship/mesa-models/grid-M-R-low-2026-11-15/"
 )
 grid.merge(gridshort)
 # %%
@@ -2547,12 +2547,11 @@ plt.scatter(
     x_mesa,
     y_mesa,
     c=z_mesa,
-    cmap="coolwarm",
+    cmap="viridis",
     zorder=1000,
     edgecolor="w",
     linewidth=0.75 / 2,
     s=20,
-    norm=norm,
 )
 
 # plt.scatter(
@@ -2573,10 +2572,9 @@ c = axs.contourf(
     Y,
     Z,
     levels=levels,
-    cmap="coolwarm",
+    cmap="viridis",
     # norm=norm,
     zorder=-20,
-    norm=norm,
 )
 axs.set_rasterization_zorder(-10)
 axs.contour(10**X, Y, Z, levels=levels, colors="w", linewidths=0.75 / 2, zorder=-11)
@@ -2697,7 +2695,6 @@ print(z)
 print(min(z))
 print(max(z))
 
-norm = TwoSlopeNorm(1, min(z), max(z))
 
 xi = np.linspace(np.log10(min(x)), np.log10(max(x)), 1000)
 yi = np.linspace(min(y), max(y), 1000)
@@ -2714,12 +2711,11 @@ plt.scatter(
     x_mesa,
     y_mesa,
     c=z_mesa,
-    cmap="coolwarm",
+    cmap="viridis",
     zorder=1000,
     edgecolor="w",
     linewidth=0.75 / 2,
     s=20,
-    norm=norm,
 )
 
 # plt.scatter(
@@ -2740,10 +2736,9 @@ c = axs.contourf(
     Y,
     Z,
     levels=levels,
-    cmap="coolwarm",
+    cmap="viridis",
     # norm=norm,
     zorder=-20,
-    norm=norm,
 )
 axs.set_rasterization_zorder(-10)
 axs.contour(10**X, Y, Z, levels=levels, colors="w", linewidths=0.75 / 2, zorder=-11)
@@ -2880,12 +2875,11 @@ plt.scatter(
     x_mesa,
     y_mesa,
     c=z_mesa,
-    cmap="coolwarm",
+    cmap="viridis",
     zorder=1000,
     edgecolor="w",
     linewidth=0.75 / 2,
     s=20,
-    norm=norm,
 )
 
 # plt.scatter(
@@ -2906,10 +2900,9 @@ c = axs.contourf(
     Y,
     Z,
     levels=levels,
-    cmap="coolwarm",
+    cmap="viridis",
     # norm=norm,
     zorder=-20,
-    norm=norm,
 )
 axs.set_rasterization_zorder(-10)
 axs.contour(10**X, Y, Z, levels=levels, colors="w", linewidths=0.75 / 2, zorder=-11)
@@ -3033,7 +3026,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
 from matplotlib.cm import ScalarMappable
 
-cmap = plt.get_cmap("coolwarm")
+cmap = plt.get_cmap("viridis")
 
 # collect data
 x = []
@@ -3173,7 +3166,6 @@ surf = axs.plot_surface(
     Y,
     Z,
     cmap=cmap,
-    norm=norm,
     alpha=0.7,
     edgecolor="none",
     antialiased=True,
@@ -3186,7 +3178,6 @@ sc = axs.scatter(
     z,
     c=z,
     cmap=cmap,
-    norm=norm,
     edgecolor="w",
     linewidth=0.5,
     s=25,
@@ -4064,7 +4055,7 @@ levels = 10
 from scipy.interpolate import griddata
 
 fig, axs = plt.subplots(
-    1, 2, sharex=True, figsize=set_size(full), constrained_layout=True
+    1, 2, sharex=True, figsize=set_size(full, height=0.5), constrained_layout=True
 )
 
 x = []
@@ -4128,6 +4119,8 @@ for r in grid.models:
     z_mesa.append(val)
 
 
+axs[0].set_title("Simple only")
+axs[1].set_title("Detailed MESA")
 
 # for r in sgrid.models:
 #
@@ -4162,11 +4155,11 @@ axs[0].scatter(
     x_mesa,
     y_mesa,
     c=z_mesa,
-    cmap="coolwarm",
+    cmap="viridis",
     zorder=1000,
     edgecolor="w",
     linewidth=0.75 / 2,
-    s=20,
+    s=15,
     vmin=min(z),
     vmax=max(z),
 )
@@ -4189,7 +4182,7 @@ c = axs[0].contourf(
     Y,
     Z,
     levels=levels,
-    cmap="coolwarm",
+    cmap="viridis",
     # norm=norm,
     zorder=-20,
     vmin=min(z),
@@ -4210,11 +4203,6 @@ axs[0].set_yticks(
 )
 axs[0].tick_params(color="w", axis="both", which="both")
 
-plt.colorbar(
-    c,
-    ax=axs[0],
-    label="$a_\\textrm{simple} / a_\\textrm{MESA}$",
-)
 
 # plt.xlim(np.min(x) - 20, 2e5)
 axs[0].set_ylim(0.95, np.max(y) + 0.05)
@@ -4287,11 +4275,11 @@ axs[1].scatter(
     x_mesa,
     y_mesa,
     c=z_mesa,
-    cmap="coolwarm",
+    cmap="viridis",
     zorder=1000,
     edgecolor="w",
     linewidth=0.75 / 2,
-    s=20,
+    s=15,
     vmin=min(z),
     vmax=max(z),
 )
@@ -4314,7 +4302,7 @@ c = axs[1].contourf(
     Y,
     Z,
     levels=levels,
-    cmap="coolwarm",
+    cmap="viridis",
     # norm=norm,
     zorder=-20,
     vmin=min(z),
@@ -4337,8 +4325,8 @@ axs[1].tick_params(color="w", axis="both", which="both")
 
 plt.colorbar(
     c,
-    ax=axs[1],
-    label="$a_\\textrm{simple} / a_\\textrm{MESA}$",
+    ax=axs,
+    label="$Period (days)$",
 )
 
 # plt.xlim(np.min(x) - 20, 2e5)
@@ -4354,4 +4342,6 @@ plt.savefig("/home/koen/LaTeX-setup/plots/w38-uninformed-final-period.pgf", form
 plt.show()
 plt.close()
 
+
+# %%
 

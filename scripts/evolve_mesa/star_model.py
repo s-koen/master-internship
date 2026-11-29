@@ -67,8 +67,7 @@ def read_stellar_models(path):
 
     combined_star["phase"] = np.empty(n[-1])
 
-    print(f"")
-    print(f"combining data into shared StarObject")
+    print(f"\ncombining data into shared StarObject")
     for i, (phase, data) in enumerate(zip(phases, histories)):
         for bulk_name in data.bulk_names:
             values = data.data(bulk_name)[1:]
@@ -79,6 +78,31 @@ def read_stellar_models(path):
             combined_star[bulk_name][n[i] : n[i + 1]] = values
 
         combined_star["phase"][n[i] : n[i + 1]] = i
+
+    # remove entries until star_age is strictly increasing
+    ages = combined_star["star_age"]
+
+    keep = np.zeros(len(ages), dtype=bool)
+    keep[0] = True
+
+    last_age = ages[0]
+
+    for i in range(1, len(ages)):
+        if ages[i] > last_age:
+            keep[i] = True
+            last_age = ages[i]
+
+    n_removed = np.sum(~keep)
+
+    if n_removed:
+        print(f"removed {n_removed} entries with non-increasing ages")
+
+    combined_star = {key: values[keep].copy() for key, values in combined_star.items()}
+
+    # recalculate phase boundaries
+    n = [0]
+    for i in range(len(phases)):
+        n.append(n[-1] + np.sum(combined_star["phase"] == i))
 
     return [StellarModel(combined_star, n)]
 

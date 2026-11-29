@@ -4411,3 +4411,4 @@ axs[2].set_xlabel("$\\log(P/\\textrm{days})$")
 plt.savefig("/home/koen/LaTeX-setup/plots/w36-p-frac-wind-rlof.pgf", format="pgf", dpi=600)
 plt.show()
 plt.close()
+# %%
