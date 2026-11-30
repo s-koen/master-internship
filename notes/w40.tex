@@ -1,0 +1,240 @@
+\documentclass[a4paper,10pt]{article}
+\newcommand\subdir{/home/koen/LaTeX-setup/}
+\input{\subdir/LaTeX-files/imports.tex}
+\input{\subdir/LaTeX-files/master-internship.tex}
+\usepackage{\subdir/LaTeX-files/aastex}
+\usepackage{natbib}
+\bibliographystyle{\subdir/LaTeX-files/astroadstitle.bst}
+
+%Set the title, Author and date
+\title{Notes Week 40}
+\author{Koen Essers}
+\tutorial{Master Internship}
+\date{\today}
+
+%Set the header style
+\header{\tutorialstring}
+
+%Begin the document
+\begin{document}
+\setuplayout
+
+\section{Check Relation}
+
+I check that the relation that I found last week for my \(q=0.9\) grid holds for other models with different starting \(q\), but
+the same \(\delta \) of \(0.1\).
+\begin{figure}[ht]
+	\centering
+	\incplot{w39-3d-fit}
+\end{figure}
+
+\vspace{-120pt}
+\href{https://s-koen.github.io/figures/#/plots/master-internship/w39/3d-fit}{Interactive figure!}
+
+Clearly, it works very well.
+
+The figure below shows the \(1\sigma,\; 2\sigma\) and \(3\sigma \) confidence intervals of the fitted parameters.
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w39-fit-params}
+\end{figure}
+
+The best fitting function is now, with the inclusion of the other models, a slightly different, but still very similar:
+\begin{equation*}
+	\Delta M_\text{RLOF} = -0.50q + 0.87M_\text{env} + 0.44.
+\end{equation*}
+
+We can also see that \(a\) and \(c\), and \(b\) and \(c\) are anticorrelated, while \(a\) and \(b\) are much less correlated.
+
+If we include models with different \(\delta \), we can see that the relation becomes weaker:
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w39-3d-fit-2}
+\end{figure}
+
+\vspace{-120pt}
+The figure above does not show it well, but the effects of delta are not just a translation of the plane upwards.
+It seems
+to shift twist the plane in a non-trivial way too.
+
+Since I do not have a large range of \(\delta \) values, it is very difficult to constrain these effects and therefore
+I thought it would be better to focus on the \(\delta = 0.1\) models only.
+
+In the
+\href{https://s-koen.github.io/figures/#/plots/master-internship/w39/3d-fit-delta}{interactive figure} I try to show this by
+plotting the best fitting planes for the different \(\delta \) models.
+
+For the population study, I also looked into a relation between the some initial RLOF parameters and the contact binary factor for lack of a better term \(\min (a/R_\text{star})\).
+If this is smaller than 1, the star
+\emph{will} become a contact binary, which implies that the binary \emph{definitely} can no longer be considered ``normal'' RLOF binary.
+
+However, I was unable to find a good fit.
+The best I could do was to just consider the initial mass ratio.
+\begin{figure}[ht]
+	\marginfignote{0}{Here, I fit a very weird function in the form \(aq^{b} + cq^{d}\).
+		The parameters are \(a=4.8\pm4,\; b=-0.2\pm0.3,\; c=-2.3\pm4,\; d=-0.9\pm0.6\).
+		Clearly the errors are huge and the fit function does
+		not make much sense.
+	}
+	\centering
+	\incplot{w39-aminq_fit}
+\end{figure}
+
+Anyway, I do not use this fit, but I think it is interesting to keep in mind that this fit predicts \(q=0.45\) as a lower
+bound for systems before they will become contact binaries.
+
+\section{Population Study}
+
+With the new orbital evolution information, we can try to exclude models binary models that would result in contact binaries.
+
+Determining \(\min (a)\) quite easy with my implementation, but it remains challenging to find the radial response of the donor star to RLOF.
+We see that stars do tend to swell up a bit as they lose mass rapidly, but this is not easily parametrizable based on information that
+can be gathered before the start of RLOF.
+Therefore we have to make some approximations.
+
+I thought of 3 \emph{simple} options:
+\begin{enumd}
+	\item  We can use the radius of the star at the moment of RLOF.
+	\item  We can use the maximum radius that the star reached before RLOF.
+	\item  We can use the maximum radius that the single star reaches during its evolution.
+\end{enumd}
+
+\nextpage
+
+Below, I show how the ratio \(\min (a) / R_\text{star}\) is distributed as a function of \(q\).
+Here, \(R_\text{star}\) is given by these \(3\) options.
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w40-a_min-R}
+\end{figure}
+
+The figure above only shows binaries that undergo RLOF during the TPAGB and create barium accretors.
+I exclude wind only models here because they will not become
+contact binaries.
+
+It should be clear from this figure that unequal mass ratio binaries will often result in contact binaries.
+
+The figure also shows that the third method is not great.
+It predicts that a fraction of the equal mass binaries will result in
+contact binaries, while we do not see this in my models.
+I think the second method is best.
+
+Also note the log scale of the colors.
+This means nearly all models below \(q=0.44\) will become contact binaries.
+This is
+very similar to the predictions from my plot, which is promising.
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w40-periods}
+\end{figure}
+
+The plot above shows the periods for systems that undergo RLOF and result in barium star accretors.
+
+First, we can clearly see that the final periods\sidenote{Without removing contact binaries.
+} span a \emph{much} wider range than the intial periods.
+We also see that the peak is shifted to \emph{larger} periods.
+This makes sense as we have most systems with quite equal mass ratios which generally result
+in larger final periods.
+
+Here, we can see that the contact binary cut removes the binaries that result in very small final periods.
+
+The different methods mostly distinguish themselves at the lower period range.
+If we take the very conservative case where \(R_\text{star} = \max (R_\text{star})\), we cut most of the lower period systems while
+taking a less conservative estimate, we can retrieve some of these.
+It is also important to note that for the large periods,
+all models seem to agree that (nearly) all final periods can actually exist without forming a contact binary at some point.
+
+Like I said before, I think option 2 is an easy and somewhat physically motivated option that gives a somewhat optimistic estimate for the
+amount of surviving RLOF binaries.
+
+Now, let me plot the final period versus s-process abundances for the population of TPAGB RLOF systems.
+\sidenote{I will simulate a new dense grid sample of \citet{moe2016} binaries that go up to larger periods to take the wind regime into account as well.
+	My detailed one only goes up to orbits of initial periods of 10\;000 days,
+	while the grid that I used to compute the probabilities is not dense enough to make nice plots.
+}
+
+\begin{figure}[ht]
+	\marginfignote{12}{It seems like }
+	\centering
+	\incplot{w39-pf-s}
+\end{figure}
+
+The figures above also clearly show that a significant fraction of the binaries that \emph{can} create barium dwarfs, cannot be stable.
+This will \emph{decrease} the total probabilities of
+a star becoming a barium dwarf.
+
+It actually agrees quite well with scatter plots that I made for the MESA models:
+\begin{figure}[ht]
+	\centering
+	\incplot{w39-scatter-qi}
+\end{figure}
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w39-pipf}
+\end{figure}
+
+Here we can clearly see that removing contact binaries removes the low period \emph{final} systems.
+Removing binaries that do not
+produce barium stars removes low \emph{initial} period binaries, while not very drastically changing the final periods of the larger
+period systems.
+
+\newsection{Probabilities}
+Below, I plot the probabilities over the accretor mass range.
+
+\begin{figure}[ht]
+	\marginfignote{0}{Clearly, the effects are only visible at the low mass range.
+		This makes sense, as we only expect
+		the lower \(q\) models to be able to form contact binaries.
+		This makes sense.
+	}
+	\marginfignote{10}{Also, we see that about 1/2 of barium dwarfs originate from RLOF binaries, the other half
+		will completely miss RLOF.}
+	\centering
+	\incplot{w39-probs}
+\end{figure}
+
+Below, I show how the barium stars are distributed along their mass.
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w39-probs-totals}
+\end{figure}
+
+Clearly, we drop the low masses if we include the contact binary criterion.
+RLOF just tends to shift the binaries down in count, but
+it does not change with mass much.
+
+We can look at the probabilities of observing a barium star again.
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w39-probs-cuts}
+\end{figure}
+
+The contact binary cut is not that important here.
+It must however be noted that my method for determining if a binary is a
+contact binary is probably quite conservative\sidenote{Meaning I do not detect all contact binaries, and there are likely more.
+}.
+
+Then, let me look at the mass distribution of the accretor as a function of initial mass ratio for RLOF barium stars with
+and without contact binaries removed.
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w39-q-m2}
+\end{figure}
+
+Clearly, we remove binaries with lower \(q\) mostly.
+In this case, the primaries only go to \(3\; M_\odot \), so in reality,
+there will be heavier stars for lower \(q\) too.
+However, the same trend will hold, meaning we drop mostly low \(M_\text{2;f}\) stars
+if we drop low \(q\) models.
+This explains the drop we saw in the figures above.
+
+\bibliography{master.bib}
+\end{document}

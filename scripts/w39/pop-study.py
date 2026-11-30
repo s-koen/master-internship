@@ -56,7 +56,7 @@ def load_grid(file):
     return pd.read_pickle(file)
 
 
-df_results = load_grid("/home/koen/master-internship/scripts/w39/cache/df.pkl")
+df_results = load_grid("/home/koen/master-internship/scripts/w39/cache/df2.pkl")
 
 
 import numpy as np
@@ -155,6 +155,10 @@ interpolators = {
                 # "p_init",
                 "m2f",
                 "p_final",
+                "a_min",
+                "r_max_star",
+                "r_max_thus_far",
+                "r_star_rlof",
             ]
         }
         for wind in ["fast", "BHL", "Saladino"]
@@ -209,7 +213,8 @@ pp_quads = np.array(mp["p_quads"])
 import matplotlib.pyplot as plt
 from cmap import Colormap
 
-cmap = Colormap("bids:fake_parula").to_mpl()
+cmap = Colormap("colorcet:CET_L17").to_mpl()
+# cmap = Colormap("bids:fake_parula").to_mpl()
 fig, axs = plt.subplots(
     3, 3, sharex="col", figsize=set_size(column, height=0.85), constrained_layout=True
 )
@@ -305,9 +310,15 @@ plt.close()
 s = []
 pf = []
 m = []
+q = []
 m_env = []
 p = []
 N = len(mm_bins)
+a_min = []
+r_star_rlof = []
+r_max_star = []
+r_max_thus_far = []
+m2f = []
 
 for i in range(0, N * n_repeat, chunk_size):
 
@@ -333,10 +344,20 @@ for i in range(0, N * n_repeat, chunk_size):
 
     ss = interpolators[0.1]["Saladino"]["s"](points[args])
     pff = interpolators[0.1]["Saladino"]["p_final"](points[args])
+    a_mins = interpolators[0.1]["Saladino"]["a_min"](points[args])
+    r_star_rlofs = interpolators[0.1]["Saladino"]["r_star_rlof"](points[args])
+    r_max_stars = interpolators[0.1]["Saladino"]["r_max_star"](points[args])
+    r_max_thus_fars = interpolators[0.1]["Saladino"]["r_max_thus_far"](points[args])
+    m2fs = interpolators[0.1]["Saladino"]["m2f"](points[args])
     s.append(np.array(ss[mask1]))
     pf.append(np.array(pff[mask1]))
-
+    a_min.append(np.array(a_mins[mask1]))
+    r_star_rlof.append(np.array(r_star_rlofs[mask1]))
+    r_max_star.append(np.array(r_max_stars[mask1]))
+    r_max_thus_far.append(np.array(r_max_thus_fars[mask1]))
+    m2f.append(np.array(m2fs[mask1]))
     m.append(np.array(mm[j][args][mask1]))
+    q.append(np.array(qq[idx][args][mask1]))
     p.append(np.array(np.log10(pp[j])[args][mask1]))
     mm_env = interpolators[0.1]["Saladino"]["m_env_rlof"](points[args])
     m_env.append(np.array(mm_env[mask1]))
@@ -344,14 +365,100 @@ for i in range(0, N * n_repeat, chunk_size):
 
 s_bins = np.concatenate(s)
 m_bins = np.concatenate(m)
+q_bins = np.concatenate(q)
 p_bins = np.concatenate(p)
 pf_bins = np.log10(np.concatenate(pf))
 m_env_bins = np.concatenate(m_env)
+a_min_bins = np.concatenate(a_min)
+r_star_rlof_bins = np.concatenate(r_star_rlof)
+r_max_star_bins = np.concatenate(r_max_star)
+r_max_thus_far_bins = np.concatenate(r_max_thus_far)
+m2f_bins = np.concatenate(m2f)
+
+
 # %%
 
+fig, axs = plt.subplots(
+    1,
+    3,
+    sharex=True,
+    figsize=set_size(full, height=0.4),
+    constrained_layout=True,
+    sharey=True,
+)
+
+
+cmap = Colormap("colorcet:CET_L17").to_mpl()
+
+pppp = p_bins[a_min_bins > r_max_thus_far_bins]
+ss = s_bins[a_min_bins > r_max_thus_far_bins]
+pfpf = pf_bins[a_min_bins > r_max_thus_far_bins]
+
+bins = [np.linspace(2, 4.35, 150), np.linspace(-2, 4.35, 150)]
+axs[0].hist2d(
+    p_bins,
+    pf_bins,
+    bins=bins,
+    norm=LogNorm(vmin=100, vmax=50000),
+    cmap=cmap,
+    rasterized=True,
+)
+
+axs[1].hist2d(
+    pppp,
+    pfpf,
+    bins=bins,
+    norm=LogNorm(vmin=100, vmax=50000),
+    cmap=cmap,
+    rasterized=True,
+)
+
+c = axs[2].hist2d(
+    pppp[ss > 0.25],
+    pfpf[ss > 0.25],
+    bins=bins,
+    norm=LogNorm(vmin=100, vmax=50000),
+    cmap=cmap,
+    rasterized=True,
+)
+
+# axs[2].hist2d(
+#     pppp[ss > 0.25],
+#     pfpf[ss > 0.25],
+#     bins=150,
+#     norm=LogNorm(vmin=100, vmax=5000),
+#     cmap=cmap,
+#     rasterized=True,
+# )
+
+axs[2].plot([0.0001, 100000], [0.0001, 100000], c="k", linewidth=0.75, alpha=0.25)
+axs[1].plot([0.0001, 100000], [0.0001, 100000], c="k", linewidth=0.75, alpha=0.25)
+axs[0].plot([0.0001, 100000], [0.0001, 100000], c="k", linewidth=0.75, alpha=0.25)
+
+plt.xlim(2, 4.35)
+plt.ylim(-2, 4.35)
+
+axs[0].set_title("All RLOF binaries")
+axs[1].set_title("Contact binaries removed")
+axs[2].set_title("[s/Fe] $> 0.25$\nContact binaries removed")
+plt.colorbar(c[-1], ax=axs, label="Counts")
+
+for ax in axs:
+    ax.grid(c="k", alpha=0.25, linewidth=0.75)
+axs[1].set_xlabel("$\\textrm{log}(P_\\textrm{i} / \\textrm{days})$")
+axs[0].set_ylabel("$\\textrm{log}(P_\\textrm{f} / \\textrm{days})$")
+plt.savefig("/home/koen/LaTeX-setup/plots/w39-pipf.pgf", format="pgf")
+plt.show()
+plt.close()
+
+# %%
+
+ss = s_bins[a_min_bins > r_star_rlof_bins]
+pfpf = pf_bins[a_min_bins > r_star_rlof_bins]
+
 plt.hist2d(
-    p_bins[np.isfinite(pf_bins)],
-    pf_bins[np.isfinite(pf_bins)],
+    pfpf[np.isfinite(pfpf)],
+    ss[np.isfinite(ss)],
     bins=150,
     norm=LogNorm(vmin=1, vmax=20000),
     cmap=cmap,
@@ -359,18 +466,435 @@ plt.hist2d(
 )
 plt.show()
 
-# %%
-print(pf)
 
+# %%
+
+pppp = p_bins[a_min_bins > r_star_rlof_bins]
+
+bins = np.linspace(-4, 5, 200)
+
+plt.hist(p_bins[s_bins > 0.25], bins=bins, histtype="step")
+plt.hist(pf_bins[s_bins > 0.25], bins=bins, histtype="step", zorder=1000)
+
+
+pfpf = pf_bins[a_min_bins > r_star_rlof_bins]
+ss = s_bins[a_min_bins > r_star_rlof_bins]
+pfpfpf = pfpf[ss > 0.25]
+plt.hist(pfpfpf, bins=bins, histtype="step")
+
+pfpf = pf_bins[a_min_bins > r_max_thus_far_bins]
+ss = s_bins[a_min_bins > r_max_thus_far_bins]
+pfpfpf = pfpf[ss > 0.25]
+plt.hist(pfpfpf, bins=bins, histtype="step")
+
+pfpf = pf_bins[a_min_bins > r_max_star_bins]
+ss = s_bins[a_min_bins > r_max_star_bins]
+pfpfpf = pfpf[ss > 0.25]
+plt.hist(pfpfpf, bins=bins, histtype="step")
+
+plt.xlim(0, 5)
+
+plt.show()
+
+# %%
+
+bins = np.linspace(0, 1000, 100)
+print(len(r_star_rlof_bins[s_bins > 0.25]))
+print(len(r_max_thus_far_bins[s_bins > 0.25]))
+plt.hist(r_star_rlof_bins[s_bins > 0.25], bins=bins, histtype="step")
+plt.hist(r_max_thus_far_bins[s_bins > 0.25], bins=bins, histtype="step")
+plt.hist(r_max_star_bins[s_bins > 0.25], bins=bins, histtype="step")
+
+plt.show()
+# %%
+
+bins = np.linspace(0, 3, 200)
+plt.hist(r_star_rlof_bins / r_max_thus_far_bins, bins=bins, histtype="step")
+plt.hist(r_star_rlof_bins / r_max_star_bins, bins=bins, histtype="step")
+
+plt.show()
+
+# %%
+
+bins = np.linspace(0, 5000, 100)
+plt.hist(a_min_bins[s_bins > 0.25], bins=bins, histtype="step")
+plt.hist(r_star_rlof_bins[s_bins > 0.25], bins=bins, histtype="step")
+plt.hist(r_max_thus_far_bins[s_bins > 0.25], bins=bins, histtype="step")
+plt.show()
+# %%
+
+plt.hist2d(q_bins[s_bins > 0.25], pf_bins[s_bins > 0.25], bins=150, cmap="magma")
+plt.show()
+# %%
+
+plt.gca().set_facecolor("k")
 plt.hist2d(
-    pf_bins[np.isfinite(pf_bins)],
-    s_bins[np.isfinite(pf_bins)],
+    q_bins[s_bins > 0.25],
+    a_min_bins[s_bins > 0.25] / r_star_rlof_bins[s_bins > 0.25],
     bins=150,
-    norm=LogNorm(vmin=1, vmax=20000),
-    cmap=cmap,
-    rasterized=True,
+    cmap="magma",
+    range=[[0, 1], [0, 4]],
+    norm=LogNorm(vmin=1000, vmax=100000),
+)
+plt.show()
+# %%
+
+plt.gca().set_facecolor("k")
+plt.hist2d(
+    q_bins[s_bins > 0.25],
+    a_min_bins[s_bins > 0.25] / r_max_star_bins[s_bins > 0.25],
+    bins=150,
+    cmap="magma",
+    range=[[0, 1], [0, 4]],
+    norm=LogNorm(vmin=1000, vmax=100000),
 )
 plt.show()
 
+# %%
+
+cmap = Colormap("colorcet:CET_L17").to_mpl()
+
+fig, axs = plt.subplots(
+    1, 3, sharey=True, figsize=set_size(full), constrained_layout=True
+)
+
+# for ax in axs:
+#     ax.set_facecolor("k")
+
+axs[0].hist2d(
+    q_bins[s_bins > 0.25],
+    a_min_bins[s_bins > 0.25] / r_star_rlof_bins[s_bins > 0.25],
+    bins=150,
+    cmap=cmap,
+    range=[[0, 1], [0, 4]],
+    norm=LogNorm(vmin=100, vmax=100000),
+    rasterized=True,
+)
+
+axs[0].axhline(1, c="k", alpha=0.25, linewidth=0.75)
+axs[0].axvline(0.4365, c="k", alpha=0.25, linewidth=0.75)
+axs[0].set_xticks([0.1, 0.4365, 1], ["0.1", "0.44", "1"])
+axs[0].set_title("$R_\\textrm{star}$ = $R_\\textrm{star}$ at RLOF")
+
+
+c = axs[1].hist2d(
+    q_bins[s_bins > 0.25],
+    a_min_bins[s_bins > 0.25] / r_max_thus_far_bins[s_bins > 0.25],
+    bins=150,
+    cmap=cmap,
+    range=[[0, 1], [0, 4]],
+    norm=LogNorm(vmin=1000, vmax=100000),
+    rasterized=True,
+    edgecolor="k",
+    linewidth=0,
+)
+
+axs[1].axhline(1, c="k", alpha=0.25, linewidth=0.75)
+axs[1].axvline(0.4365, c="k", alpha=0.25, linewidth=0.75)
+axs[1].set_xticks([0.1, 0.4365, 1], ["0.1", "0.44", "1"])
+axs[1].set_title("$R_\\textrm{star}$ = $\\textrm{max} (R_\\textrm{star})$ up to RLOF")
+
+
+axs[2].hist2d(
+    q_bins[s_bins > 0.25],
+    a_min_bins[s_bins > 0.25] / r_max_star_bins[s_bins > 0.25],
+    bins=150,
+    cmap=cmap,
+    range=[[0, 1], [0, 4]],
+    norm=LogNorm(vmin=1000, vmax=100000),
+    rasterized=True,
+)
+
+axs[2].axhline(1, c="k", alpha=0.25, linewidth=0.75)
+axs[2].set_xticks([0.1, 0.5, 1], ["0.1", "0.5", "1"])
+axs[2].set_title("$R_\\textrm{star}$ = $\\textrm{max} (R_\\textrm{star})$")
+
+fig.colorbar(
+    c[-1],
+    extend="both",
+    location="top",
+    orientation="horizontal",
+    ax=axs[1],
+    label="Counts",
+)
+
+
+axs[1].set_xlabel("$q$")
+axs[0].set_ylabel("$\\textrm{min}(a) / R_\\textrm{star}$")
+plt.savefig("/home/koen/LaTeX-setup/plots/w40-a_min-R.pgf", format="pgf", dpi=600)
+plt.show()
+plt.close()
+# %%
+
+cmap = Colormap("colorcet:CET_L17").to_mpl()
+
+fig, axs = plt.subplots(
+    1, 3, sharey=True, figsize=set_size(full), constrained_layout=True
+)
+
+# for ax in axs:
+#     ax.set_facecolor("k")
+
+axs[0].hist2d(
+    pf_bins[s_bins > 0.25],
+    a_min_bins[s_bins > 0.25] / r_star_rlof_bins[s_bins > 0.25],
+    bins=150,
+    cmap=cmap,
+    range=[[2, 5], [0, 4]],
+    norm=LogNorm(vmin=1000, vmax=100000),
+    rasterized=True,
+)
+
+# axs[0].axhline(1, c="k", alpha=0.25, linewidth=0.75)
+# axs[0].axvline(0.4365, c="k", alpha=0.25, linewidth=0.75)
+# axs[0].set_xticks([0.1, 0.4365, 1], ["0.1", "0.44", "1"])
+axs[0].set_title("$R_\\textrm{star}$ = $R_\\textrm{star}$ at RLOF")
+
+
+c = axs[1].hist2d(
+    pf_bins[s_bins > 0.25],
+    a_min_bins[s_bins > 0.25] / r_max_thus_far_bins[s_bins > 0.25],
+    bins=150,
+    cmap=cmap,
+    range=[[2, 5], [0, 4]],
+    norm=LogNorm(vmin=1000, vmax=100000),
+    rasterized=True,
+    edgecolor="k",
+    linewidth=0,
+)
+
+# axs[1].axhline(1, c="k", alpha=0.25, linewidth=0.75)
+# axs[1].axvline(0.4365, c="k", alpha=0.25, linewidth=0.75)
+# axs[1].set_xticks([0.1, 0.4365, 1], ["0.1", "0.44", "1"])
+axs[1].set_title("$R_\\textrm{star}$ = $\\textrm{max} (R_\\textrm{star})$ up to RLOF")
+
+
+axs[2].hist2d(
+    pf_bins[s_bins > 0.25],
+    a_min_bins[s_bins > 0.25] / r_max_star_bins[s_bins > 0.25],
+    bins=150,
+    cmap=cmap,
+    range=[[2, 5], [0, 4]],
+    norm=LogNorm(vmin=1000, vmax=100000),
+    rasterized=True,
+)
+
+# axs[2].axhline(1, c="k", alpha=0.25, linewidth=0.75)
+# axs[2].set_xticks([0.1, 0.5, 1], ["0.1", "0.5", "1"])
+axs[2].set_title("$R_\\textrm{star}$ = $\\textrm{max} (R_\\textrm{star})$")
+
+fig.colorbar(
+    c[-1],
+    extend="both",
+    location="top",
+    orientation="horizontal",
+    ax=axs[1],
+    label="Counts",
+)
+
+
+axs[1].set_xlabel("$q$")
+axs[0].set_ylabel("$\\textrm{min}(a) / R_\\textrm{star}$")
+# plt.savefig("/home/koen/LaTeX-setup/plots/w40-a_min-R.pgf", format="pgf", dpi=600)
+plt.show()
+plt.close()
 
 # %%
+
+
+pfpf = pf_bins[a_min_bins > r_star_rlof_bins]
+ss = s_bins[a_min_bins > r_star_rlof_bins]
+pfpfpf = pfpf[ss > 0.25]
+print(len(pfpfpf))
+
+pfpf = pf_bins[a_min_bins > r_max_thus_far_bins]
+ss = s_bins[a_min_bins > r_max_thus_far_bins]
+pfpfpf = pfpf[ss > 0.25]
+print(len(pfpfpf))
+# %%
+print(np.all(r_max_thus_far_bins >= r_star_rlof_bins))
+print(np.sum(r_max_thus_far_bins < r_star_rlof_bins))
+
+# %%
+diff = r_max_thus_far_bins - r_star_rlof_bins
+
+print("min difference:", np.nanmin(diff))
+print("max difference:", np.nanmax(diff))
+print("mean difference:", np.nanmean(diff))
+print("fraction violating:", np.mean(diff < 0))
+# %%
+from scipy.interpolate import make_interp_spline
+
+fig, axs = plt.subplots(
+    1, 1, sharex=True, figsize=set_size(full), constrained_layout=True
+)
+
+bins = np.linspace(-4, 5, 200)
+x = (bins[:-1] + bins[1:]) / 2
+
+datasets = [
+    p_bins[s_bins > 0.25],
+    pf_bins[s_bins > 0.25],
+    pf_bins[(a_min_bins > r_star_rlof_bins) & (s_bins > 0.25)],
+    pf_bins[(a_min_bins > r_max_thus_far_bins) & (s_bins > 0.25)],
+    pf_bins[(a_min_bins > r_max_star_bins) & (s_bins > 0.25)],
+]
+
+paramss = [
+    {"zorder": 0},
+    {"zorder": -10, "linewidth": 4, "alpha": 0.5},
+    {"zorder": 1},
+    {"zorder": 2},
+    {"zorder": 4},
+]
+for data, params in zip(datasets, paramss):
+    hist, _ = np.histogram(data, bins=bins)
+
+    axs.plot(x, hist, **params)
+
+axs.set_xlim(0, 5)
+
+plt.yscale("log")
+plt.ylim(10000)
+
+plt.annotate(
+    "Initial period",
+    xy=(3.2, 1e6),
+    xycoords="data",
+    xytext=(-50, 0),
+    textcoords="offset points",
+    arrowprops=dict(arrowstyle="->", linewidth=0.75, color="C0"),
+    fontsize=8,
+    va="center",
+    ha="center",
+)
+
+plt.annotate(
+    "$R_\\textrm{star}$ = max($R_\\textrm{star}$)",
+    xy=(2.8, 19000),
+    xycoords="data",
+    xytext=(-30, 0),
+    textcoords="offset points",
+    arrowprops=dict(arrowstyle="->", linewidth=0.75, color="C4"),
+    fontsize=8,
+    va="center",
+    ha="right",
+)
+
+plt.annotate(
+    "$R_\\textrm{star}$ = max($R_\\textrm{star}$) up to RLOF",
+    xy=(2.8, 25000),
+    xycoords="data",
+    xytext=(-30, 0),
+    textcoords="offset points",
+    arrowprops=dict(arrowstyle="->", linewidth=0.75, color="C3"),
+    fontsize=8,
+    va="center",
+    ha="right",
+)
+
+plt.annotate(
+    "Final period w/o\ncontact binaries\n$R_\\textrm{star}$ = $R_\\textrm{star}$ at RLOF",
+    xy=(2.8, 40000),
+    xycoords="data",
+    xytext=(-30, 0),
+    textcoords="offset points",
+    arrowprops=dict(arrowstyle="->", linewidth=0.75, color="C2"),
+    fontsize=8,
+    va="center",
+    ha="right",
+)
+
+plt.annotate(
+    "Final period",
+    xy=(1, 50000),
+    xycoords="data",
+    xytext=(0, 30),
+    textcoords="offset points",
+    arrowprops=dict(arrowstyle="->", linewidth=0.75, color="C1"),
+    fontsize=8,
+    va="center",
+    ha="center",
+)
+
+axs.spines[["right", "top"]].set_visible(False)
+plt.xlabel("$\\textrm{log}(P / \\textrm{days})$")
+plt.ylabel("Counts")
+plt.savefig("/home/koen/LaTeX-setup/plots/w40-periods.pgf", format="pgf")
+plt.show()
+plt.close()
+# %%
+
+fig, axs = plt.subplots(
+    1, 1, sharex=True, figsize=set_size(column), constrained_layout=True
+)
+
+pfpf = pf_bins[a_min_bins > r_star_rlof_bins]
+ss = s_bins[a_min_bins > r_star_rlof_bins]
+pfpfpf = pfpf[ss > 0.25]
+
+plt.hist2d(
+    pfpf,
+    ss,
+    bins=150,
+    cmap=cmap,
+    # range=[[2, 5], [0, 4]],
+    norm=LogNorm(vmin=10, vmax=20000),
+    rasterized=True,
+    edgecolor="k",
+    linewidth=0,
+)
+
+plt.colorbar(label="Counts")
+
+axs.spines[["right", "top"]].set_visible(False)
+plt.xlabel("$\\log(P / \\textrm{days})$")
+plt.ylabel("[s/Fe]")
+plt.savefig("/home/koen/LaTeX-setup/plots/w39-pf-s.pgf", format="pgf")
+plt.show()
+plt.close()
+
+# %%
+cmap = Colormap("colorcet:CET_L17").to_mpl()
+
+# ss = s_bins[a_min_bins > r_star_rlof_bins]
+# pfpf = pf_bins[a_min_bins > r_star_rlof_bins]
+fig, axs = plt.subplots(
+    1, 2, sharey=True, figsize=set_size(full, height=0.4), constrained_layout=True
+)
+
+axs[0].hist2d(
+    q_bins[s_bins > 0.25],
+    m2f_bins[s_bins > 0.25],
+    bins=150,
+    norm=LogNorm(vmin=1, vmax=8000),
+    cmap=cmap,
+    rasterized=True,
+)
+
+
+qqbins = q_bins[a_min_bins > r_star_rlof_bins]
+ss = s_bins[a_min_bins > r_star_rlof_bins]
+m2fm2f = m2f_bins[a_min_bins > r_star_rlof_bins]
+
+c = axs[1].hist2d(
+    qqbins[ss > 0.25],
+    m2fm2f[ss > 0.25],
+    bins=150,
+    norm=LogNorm(vmin=1, vmax=8000),
+    cmap=cmap,
+    rasterized=True,
+)
+
+
+for ax in axs:
+    ax.spines[["right", "top"]].set_visible(False)
+axs[0].set_xlabel("$q$")
+axs[1].set_xlabel("$q$")
+axs[0].set_ylabel("$M_\\textrm{2;f}$")
+axs[0].set_title("[s/Fe] $>$ 0.25 -- RLOF")
+axs[1].set_title("[s/Fe] $>$ 0.25 -- RLOF -- No contact binaries")
+plt.colorbar(c[-1], ax=axs, label="Counts")
+plt.savefig("/home/koen/LaTeX-setup/plots/w39-q-m2.pgf", format="pgf")
+plt.show()
+plt.close()
