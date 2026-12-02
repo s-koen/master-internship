@@ -8,9 +8,122 @@
 % }
 
 \chapter{Orbital Evolution and Mass--Transfer in TP--AGB Binaries}
-The main body of the thesis consists of the content chapters.
-Herein, you present the results of the research and analyses them.
-This should include an analysis of error sources.
-In the analysis of the results, the text also explores the (scientific) implications of the findings.
-These results can be presented in whatever form is most suitable (e.g. figures, tables, or equations), but should always adhere to the corresponding scientific standard (e.g. inclusion of error bars, proper mathematical notation and the correct usage of relevant references~\citet{saladino2018}).
+\emph{This chapter describes effects caused by binary star systems.
+	In particular, I make a distinction between the orbital evolution and the
+	response of the donor to mass transfer.
+	I divide this Chapter into three sections.
+	The first section describes how mass and angular momentum
+	losses determine the change in the binary orbit.
+	In the second section, we discuss the response of the TP--AGB donor to Roche-lobe overflow.
+	In the last section, we discuss the limitations for sustained stable mass transfer.
+}
+
+\section{Orbital Evolution}
+
+\sidefigure{
+	\incplot{w11-compare-mesa-evolve-radius-2}}{Evolution of the donors Roche lobe radius over time.\label{fig1}}
+
+I think it is important to start with something like \ref{fig1}.
+However, I think it needs some work.
+I think we need to
+make it clear that the oscillations are due to tides, while the general decrease is due to wind mass-loss \emph{and} an increase
+in the stellar radius + tides.
+Should also probably show the stellar radius and the evolution after RLOF.
+
+I think something like \ref{fig2} should be included.
+It clearly shows that
+especially \(\delta \) has a very strong effect on the orbital evolution.
+I think I should also include some effects of \(q\).
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w37-winds}
+	\caption{shows where in the parameter space RLOF on the TP--AGB can occur}
+\end{figure}
+
+\begin{figure}[ht]
+	\centering
+	\incplot{thesis-beta-delta}
+	\caption{Period evolution for various \(\beta \) and \(\delta \) values.}
+	\label{fig2}
+\end{figure}
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w12-grid-fine-4}
+	\caption{Effects of \(q\), this figure is also nice because it shows that at some
+		point, RLOF stops and wind starts.}
+\end{figure}
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w38-period-days}
+\end{figure}
+
+\section{Donor Response and Mass Transfer}
+
+This section should focus on what happens to the donor during mass transfer.
+We can look at the master transfer rates, the critical stability criterion
+from \citet{temmink2022}, the entropy and the dependence, where in the evolution
+RLOF happens, and the remaining envelope mass.
+
+Figure \ref{fig4} shows wind and RLOF mass loss rates for a system that interacts
+during the last interpulse phase.
+It is also interesting to show a system
+that interacts during an earlier thermal pulse.
+Maybe in this figure, I can show the critial mass loss rate too from \citet{temmink2025}.
+
+\sidefigure{
+	\incplot{w33-2.4-delta0.1-mdot-2}}{Mass loss rates.
+	Fout horizontaal label.
+	Dit
+	moet tijd zijn.
+	\label{fig4}
+}
+
+Just like the \(\dot{M} \) rates, we can also show the overfill ratio, or just
+the radial evolution of the donor during RLOF.
+This shows that interactions
+during the TP will in many cases be more violent than those during the interpulse,
+just due to the radial evolution of the star alone.
+
+I think it might also be interesting to talk about the donors that are unstable to RLOF.
+Although they should be stable according the criterion from \citet{temmink2022}, I find that the minimum entropy in the envelope of these models increases, as they move to higher temperatures and radii during RLOF.
+MESA is unable to simulate these models.
+
+\sidefigure{
+	\incplot{w31-entropy-2}}{This first plot simply shows the Roche lobe radius and the radius of the stars
+	as a function of time.
+	We can see that all of the failing models interact during 1 thermal pulse,
+	while all of the succeeding models interact 1 thermal pulse later.
+	\label{fig5}
+	The bottom panel again shows the minimum entropy as a function of envelope mass.
+	This time the resolution is much better because I compute this for every history step.
+	We can now even more clearly see that the failing models tend to get much larger
+	minimum entropies when losing their envelope.
+}
+
+\sidefigure{
+	\incplot{w31-see-same-pulse-3}
+}{HR.
+	\label{fig6}
+}
+
+\section{Limitations to Sustained Stable Mass--Transfer}
+
+\begin{enumerate}
+	\item   Common--Envelope / Touching binary
+	\item   Darwin instability
+	\item   Donor response
+\end{enumerate}
+
+These occur in similar regions of the parameter space.
+We \emph{require} a low \(q\) at the moment of interaction (and thus a relatively large
+amount of transferable mass).
+If we lose more mass to a circumbinary disk, we drastically increase the orbital shrinkage and thus
+the probability of a system undergoing each of these.
+This is paired with high mass transfer rates, and in relatively unevolved TPAGB donors,
+this can cause an unstable response of the donor.
+
+Maybe I can show a figure where each of these cases is shown clearly?
 

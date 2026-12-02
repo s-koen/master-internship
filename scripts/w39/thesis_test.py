@@ -40,6 +40,11 @@ berry = "#8f2011"
 maroon = "#730e04"
 mahogany = "#4a0004"
 
+sys.path.insert(1, "/home/koen/master-internship/")
+MASTER = "/home/koen/master-internship/mesa-models/"
+
+import mesa_reader as mr
+from scripts.general_utils.mesa_grid_2 import MesaGrid, SimpleBinary
 
 # %%
 fig, axs = plt.subplots(
@@ -292,5 +297,122 @@ axs[1].set_xlabel("$M_\\textrm{i}$ ($M_\\odot$)")
 axs[0].set_ylabel("$M_\\textrm{DU}$ ($M_\\odot$)")
 axs[1].set_ylabel("$\\textrm{max}(\\lambda_\\textrm{DU})$")
 plt.savefig("/home/koen/LaTeX-setup/plots/thesis-mdu-1.pgf", format="pgf")
+plt.show()
+plt.close()
+
+# %%
+
+betas = np.linspace(0.0, 0.7, 8)
+
+models2 = []
+for b in betas:
+    d = 0.3
+    models2.append(
+        mr.MesaData(
+            f"{MASTER}conservation-grid/delta{np.round(d,1)}_beta{np.round(b,1)}/LOGS/TPAGB/history.data"
+        )
+    )
+
+
+deltas = [0.0, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275, 0.3]
+
+models = []
+for d in deltas:
+    b = 1 - d
+    try:
+        models.append(
+            mr.MesaData(
+                f"{MASTER}conservation-grid/delta{np.round(d,3):.3f}_beta{np.round(b,3):.3f}/LOGS/TPAGB/history.data"
+            )
+        )
+    except:
+        models.append(
+            mr.MesaData(
+                f"{MASTER}conservation-grid/delta{np.round(d,1)}_beta{np.round(b,1)}/LOGS/TPAGB/history.data"
+            )
+        )
+
+# %%
+import matplotlib as mpl
+
+fig, axs = plt.subplots(
+    1, 1, sharex=True, figsize=set_size(column), constrained_layout=True
+)
+
+norm2 = mpl.colors.Normalize(vmin=0, vmax=0.7)
+
+cmap = plt.cm.viridis
+
+colors = [cmap(norm2(x)) for x in betas]
+
+for i, m in enumerate(models2):
+    plt.plot(m.star_1_mass, m.period_days, c=colors[i])
+    # plt.plot(
+    #     np.log10(m.envelope_mass), np.log10(m.rl_1), c=colors[i], alpha=0.4, linewidth=4
+    # )
+
+sm = mpl.cm.ScalarMappable(norm=norm2, cmap=cmap)
+fig.colorbar(
+    sm,
+    ax=plt.gca(),
+    label=r"$\beta$",
+    orientation="horizontal",
+    location="top",
+    aspect=50,
+)
+
+
+plt.gca().set_facecolor("C9")
+plt.text(0.07, 0.9, "$\delta = 0.3$", transform=axs.transAxes, ha="left", va="top")
+
+plt.xlabel(r"$\log(M_\textrm{env}/M_\odot)$")
+plt.ylabel(r"$\log(R/R_\odot)$")
+# plt.savefig(
+#     "/home/koen/LaTeX-setup/plots/w21-conservation-grid-beta-r.pgf", format="pgf"
+# )
+plt.show()
+plt.close()
+# %%
+
+import matplotlib as mpl
+
+fig, axs = plt.subplots(
+    1, 2, sharex=True, figsize=set_size(column), constrained_layout=True
+)
+
+norm2 = mpl.colors.Normalize(vmin=0, vmax=0.3)
+
+cmap = plt.cm.viridis
+
+colors = [cmap(norm2(x)) for x in deltas]
+
+for i, m in enumerate(models):
+    axs[1].plot(m.star_1_mass, m.period_days, c=colors[i])
+    # plt.plot(
+    #     np.log10(m.envelope_mass), np.log10(m.rl_1), c=colors[i], alpha=0.4, linewidth=4
+    # )
+
+sm = mpl.cm.ScalarMappable(norm=norm2, cmap=cmap)
+fig.colorbar(
+    sm,
+    ax=plt.gca(),
+    label=r"$\delta$",
+    orientation="horizontal",
+    location="top",
+    aspect=50,
+)
+
+
+axs[0].set_facecolor("C9")
+axs[1].set_facecolor("C9")
+axs[1].text(
+    0.07, 0.9, "$\delta = 0.3$", transform=axs[0].transAxes, ha="left", va="top"
+)
+
+plt.xlabel(r"$\log(M_\textrm{env}/M_\odot)$")
+plt.ylabel(r"$\log(R/R_\odot)$")
+# plt.savefig(
+#     "/home/koen/LaTeX-setup/plots/w21-conservation-grid-beta-r.pgf", format="pgf"
+# )
 plt.show()
 plt.close()
