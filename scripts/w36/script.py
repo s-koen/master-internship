@@ -423,7 +423,7 @@ def run_model(pi):
                         mass_transfer_efficiency=eps,
                     )
                     if ab.m_env[-1] > 0.04:
-                        m2f = bin.m2[-1] + ab.m_env[-1] * eps
+                        m2f = bin.m2[-1] + ab.m_env[-1] * eps_actual
                     else:
                         m2f = bin.m2[-1]
 

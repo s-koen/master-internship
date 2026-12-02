@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex w40"] 1796079345.02089 "w40.aux" "w40.bbl" "w40" 1796082678.28367 0
+["bibtex w40"] 1796079345.02089 "w40.aux" "w40.bbl" "w40" 1796149896.83343 0
   "./master.bib" 1794959712.38335 57004 00d0a0c9e7a2649d4b9ed96e35ef4c2d ""
   "/home/koen/LaTeX-setup//LaTeX-files/astroadstitle.bst" 1749582617.83681 34437 075df992cd7afd84466a458d3eed639f ""
-  "w40.aux" 1796082678.03119 1253 1f664c7dbfe1fa4c42ccd3bf3e2d5711 "pdflatex"
+  "w40.aux" 1796149896.5967 1253 1f664c7dbfe1fa4c42ccd3bf3e2d5711 "pdflatex"
   (generated)
   "w40.bbl"
   "w40.blg"
   (rewritten before read)
-["pdflatex"] 1796082672.1717 "w40.tex" "w40.pdf" "w40" 1796082678.28381 0
+["pdflatex"] 1796149890.76506 "w40.tex" "w40.pdf" "w40" 1796149896.83363 0
   "/home/koen/LaTeX-setup//LaTeX-files/aastex.sty" 1748955955.4375 5890 7cbd952ddad525c1698b12ec0e043a96 ""
   "/home/koen/LaTeX-setup//LaTeX-files/colors.tex" 1739308810.95949 2150 e271e2e57972974a87eedb0286cf9b74 ""
   "/home/koen/LaTeX-setup//LaTeX-files/imports.tex" 1777983841.57175 1667 07f0adee4eccd6f3c50bb64457e00d4d ""
@@ -413,10 +413,10 @@
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1795618593 5388821 3a3a435a487e4cbc819e69494cd5514c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795618516 2968239 117511d5ee66ac4dcc4b846e194fe65e ""
-  "w40.aux" 1796082678.03119 1253 1f664c7dbfe1fa4c42ccd3bf3e2d5711 "pdflatex"
+  "w40.aux" 1796149896.5967 1253 1f664c7dbfe1fa4c42ccd3bf3e2d5711 "pdflatex"
   "w40.bbl" 1796079345.06833 527 4a6423c5684392ff2c7131ff633cdeec "bibtex w40"
-  "w40.out" 1796082678.03219 350 d771a71be5acd294002fa8ba8b3fc62b "pdflatex"
-  "w40.tex" 1796082628.94048 9216 331359e8074eebd6950f9cc3bcd89848 ""
+  "w40.out" 1796149896.5977 350 d771a71be5acd294002fa8ba8b3fc62b "pdflatex"
+  "w40.tex" 1796149888.87258 9776 ef38e37d02e2c10a05df33ec6bec0067 ""
   (generated)
   "w40.aux"
   "w40.log"

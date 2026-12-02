@@ -89,6 +89,14 @@ bound for systems before they will become contact binaries.
 
 With the new orbital evolution information, we can try to exclude models binary models that would result in contact binaries.
 
+An important detail is that I \emph{also} use the orbital information in the s-process enrichment post-processing.
+Before, I would assume that the entire envelope would be lost through RLOF with a certain mass-transfer efficiency \(\varepsilon \).
+However, for the
+orbital evolution, I split this into two steps, RLOF with \(\varepsilon \) for some mass \(\Delta M_\text{RLOF}\).
+The remaining mass is then lost
+with \(\beta \) at the moment of RLOF.
+This ever so slightly changes the final mass of the accretor and thus, also the final s-process abundances.
+
 Determining \(\min (a)\) quite easy with my implementation, but it remains challenging to find the radial response of the donor star to RLOF.
 We see that stars do tend to swell up a bit as they lose mass rapidly, but this is not easily parametrizable based on information that
 can be gathered before the start of RLOF.

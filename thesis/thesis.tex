@@ -1,0 +1,61 @@
+
+\documentclass[twoside, openright]{thesiscls}
+
+\usepackage[english]{babel}
+
+\newcommand\subdir{/home/koen/LaTeX-setup/}
+\usepackage{\subdir/LaTeX-files/aastex}
+\usepackage{natbib}
+\bibliographystyle{\subdir/LaTeX-files/astroadstitle.bst}
+
+% -----------------------------------------------------------------------------
+%                                    METADATA
+% -----------------------------------------------------------------------------
+
+\title{Template for your thesis}
+\subtitle{A guided outline for writing a thesis about your research}
+\supertitle{Master thesis Physics and Astronomy}
+\institute{Institute for Mathematics, Astrophysics and Particle Physics (IMAPP)}
+
+\addnameleft{Koen Essers}{Author}
+\addnameright{dr. Onno Pols}{Supervisor}
+\addnameright{prof. dr. Dewey Duck}{First Assessor}
+\addnameright{dr. Louie Duck}{Second Assessor}
+
+\date{\today}
+
+\coverabstract{
+    In the abstract, you summarise your thesis in a single paragraph.
+    This summary should be to the point, and it should include the result
+    of your work.
+}
+
+% -----------------------------------------------------------------------------
+%                                  DOCUMENT
+% -----------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle
+\cleardoublepage
+
+\tableofcontents
+
+% Main chapters
+\input{chapters/introduction}
+\input{chapters/approach}
+\input{chapters/res-donor}
+\input{chapters/res-binary}
+\input{chapters/res-accretor}
+\input{chapters/res-population}
+\input{chapters/conclusion}
+
+% Appendices
+\appendix
+\input{appendices/research-data-management}
+
+% Bibliography
+\cleardoublepage
+\bibliography{master.bib}
+
+\end{document}
