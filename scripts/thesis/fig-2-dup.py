@@ -73,6 +73,7 @@ data = mr.MesaData(
     "/home/koen/master-internship/mesa-models/single-stars/z0.00557/wd/M1.500/LOGS/postAGB/history.data"
 )
 
+# %%
 
 for r in g.filter(m=1.5, R=575):
     pass
@@ -141,7 +142,7 @@ vars(ab)
 # %%
 
 fig, axs = plt.subplots(
-    4, 1, sharex=True, figsize=set_size(column), constrained_layout=True
+    3, 1, sharex=True, figsize=set_size(side, height=0.8), constrained_layout=True
 )
 
 star = get_star(m=r.params["m"])
@@ -149,7 +150,7 @@ star = get_star(m=r.params["m"])
 axs[0].plot(
     (star.age[star.age < r.age[0]] - star.age[star.ntpagb]) / 1e6,
     star.m_core[star.age < r.age[0]],
-    c="k",
+    c=redimpact,
     linewidth=1,
 )
 axs[0].plot(
@@ -158,8 +159,20 @@ axs[0].plot(
     c="k",
     linewidth=1,
 )
-axs[0].plot((r.age - star.age[star.ntpagb]) / 1e6, r.he_core_mass, c="k", linewidth=1)
-axs[0].plot((r.age - star.age[star.ntpagb]) / 1e6, r.co_core_mass, c="k", linewidth=1)
+axs[0].plot(
+    (r.age - star.age[star.ntpagb]) / 1e6,
+    r.he_core_mass,
+    c=redimpact,
+    linewidth=1,
+    zorder=100000,
+)
+axs[0].plot(
+    (r.age - star.age[star.ntpagb]) / 1e6,
+    r.co_core_mass,
+    c="k",
+    linewidth=1,
+    zorder=100000,
+)
 axs[0].plot(
     (star.age - star.age[star.ntpagb]) / 1e6,
     star.m_core_CO,
@@ -221,12 +234,12 @@ res = compute_iron_abundance(eps, ab)
 
 
 axs[2].plot((ab.time - star.age[star.ntpagb]) / 1e6, get_s(ab, res), c="k", linewidth=1)
-axs[3].plot(
-    (ab.time - star.age[star.ntpagb]) / 1e6,
-    10 ** (eps[:, 2] - eps[:, 4]),
-    linewidth=1,
-    c="k",
-)
+# axs[3].plot(
+#     (ab.time - star.age[star.ntpagb]) / 1e6,
+#     10 ** (eps[:, 2] - eps[:, 4]),
+#     linewidth=1,
+#     c="k",
+# )
 
 eps = compute_spectroscopic(ab_single, ab_single.envelope)
 res = compute_iron_abundance(eps, ab)
@@ -246,32 +259,38 @@ axs[2].plot(
     zorder=-1,
     c="C9",
 )
-axs[3].plot(
-    (ab_single.time - star.age[star.ntpagb]) / 1e6,
-    10 ** (eps[:, 2] - eps[:, 4]),
-    linewidth=1,
-    zorder=-1,
-    c="C9",
-)
-axs[3].plot(
-    (data.star_age - star.age[star.ntpagb] + star.age[-1]) / 1e6,
-    10 ** (eps[-1, 2] - eps[-1, 4]) + 0 * data.star_age,
-    linewidth=1,
-    zorder=-1,
-    c="C9",
-)
+# axs[3].plot(
+#     (ab_single.time - star.age[star.ntpagb]) / 1e6,
+#     10 ** (eps[:, 2] - eps[:, 4]),
+#     linewidth=1,
+#     zorder=-1,
+#     c="C9",
+# )
+# axs[3].plot(
+#     (data.star_age - star.age[star.ntpagb] + star.age[-1]) / 1e6,
+#     10 ** (eps[-1, 2] - eps[-1, 4]) + 0 * data.star_age,
+#     linewidth=1,
+#     zorder=-1,
+#     c="C9",
+# )
 
 
 eps = compute_spectroscopic(ab, ab.intershell)
 res = compute_iron_abundance(eps, ab)
 
-axs[2].plot((ab.time - star.age[star.ntpagb]) / 1e6, get_s(ab, res), c="k", linewidth=1)
-axs[3].plot(
+axs[2].plot(
     (ab.time - star.age[star.ntpagb]) / 1e6,
-    10 ** (eps[:, 2] - eps[:, 4]),
+    get_s(ab, res),
+    c=redimpact,
     linewidth=1,
-    c="k",
+    zorder=100,
 )
+# axs[3].plot(
+#     (ab.time - star.age[star.ntpagb]) / 1e6,
+#     10 ** (eps[:, 2] - eps[:, 4]),
+#     linewidth=1,
+#     c=redimpact,
+# )
 
 
 eps = compute_spectroscopic(ab_single, ab_single.intershell)
@@ -291,68 +310,87 @@ axs[2].plot(
     zorder=-1,
     c="C9",
 )
-axs[3].plot(
-    (ab_single.time - star.age[star.ntpagb]) / 1e6,
-    10 ** (eps[:, 2] - eps[:, 4]),
-    linewidth=1,
-    zorder=-1,
-    c="C9",
-)
-axs[3].plot(
-    (data.star_age - star.age[star.ntpagb] + star.age[-1]) / 1e6,
-    10 ** (eps[-1, 2] - eps[-1, 4]) + 0 * data.star_age,
-    linewidth=1,
-    zorder=-1,
-    c="C9",
-)
+# axs[3].plot(
+#     (ab_single.time - star.age[star.ntpagb]) / 1e6,
+#     10 ** (eps[:, 2] - eps[:, 4]),
+#     linewidth=1,
+#     zorder=-1,
+#     c="C9",
+# )
+# axs[3].plot(
+#     (data.star_age - star.age[star.ntpagb] + star.age[-1]) / 1e6,
+#     10 ** (eps[-1, 2] - eps[-1, 4]) + 0 * data.star_age,
+#     linewidth=1,
+#     zorder=-1,
+#     c="C9",
+# )
 
-plt.xlim(-0.1, 1.31)
+
+plt.xlim(-0.1, 1.35)
 axs[0].set_ylim(0.5, 0.61)
+
+axs[0].annotate(
+    "Superwind",
+    xy=(1.192019, axs[0].get_ylim()[-1]),
+    xycoords="data",
+    xytext=(-15, 15),
+    textcoords="offset points",
+    arrowprops=dict(arrowstyle="-", linewidth=0.75, color="C9", shrinkB=0),
+    fontsize=8,
+    va="center",
+    ha="center",
+)
+axs[0].annotate(
+    "RLOF",
+    xy=(1.21865, axs[0].get_ylim()[-1]),
+    xycoords="data",
+    xytext=(15, 15),
+    textcoords="offset points",
+    arrowprops=dict(arrowstyle="-", linewidth=0.75, color="C9", shrinkB=0),
+    fontsize=8,
+    va="center",
+    ha="center",
+)
+axs[0].axvline(1.192019, c="C9", linewidth=0.75, zorder=-1)
+axs[1].axvline(1.192019, c="C9", linewidth=0.75, zorder=-1)
+axs[2].axvline(1.192019, c="C9", linewidth=0.75, zorder=-1)
+# axs[3].axvline(1.192019, c="C9", linewidth=0.75,zorder=-1)
+
+axs[0].axvline(1.21865, c="C9", linewidth=0.75, zorder=-1)
+axs[1].axvline(1.21865, c="C9", linewidth=0.75, zorder=-1)
+axs[2].axvline(1.21865, c="C9", linewidth=0.75, zorder=-1)
+# axs[3].axvline(1.21865, c="C9", linewidth=0.75,zorder=-1)
+
 
 axs[0].set_ylabel("$M_\\textrm{core}$ ($M_\\odot$)")
 axs[1].set_ylabel("$\\sum M_\\textrm{DU}$ ($M_\\odot$)")
 axs[2].set_ylabel("$[\\textrm{s} / \\textrm{Fe}]$")
-axs[3].set_ylabel("C/O-ratio")
+# axs[3].set_ylabel("C/O-ratio")
 
-axs[3].set_yscale("log")
-axs[3].axhline(
-    1,
-    c="C9",
-    linewidth=1.5,
-    zorder=-1,
-    linestyle=":",
-    linestyle=(0, (0, 2.57)),
-)
+axs[1].set_yticks([0, 0.008, 0.013, 0.016])
+axs[2].set_yticks([0, 1.25, 3.25])
+axs[0].set_yticks([0.5, 0.55, 0.6])
 
-for ax in axs:
+# axs[3].set_yscale("log")
+# axs[3].axhline(
+#     1,
+#     c="C9",
+#     linewidth=1.5,
+#     zorder=-1,
+#     linestyle=(0, (0, 2.57)),
+#     dash_capstyle="round"
+# )
+
+
+axs[2].set_xlabel("TP--AGB Age (Myr)")
+# axs[3].set_xlabel("TP--AGB Age (Myr)")
+
+labels = ["(a)", "(b)", "(c)"]
+for ax, string in zip(axs, labels):
     ax.spines[["right", "top"]].set_visible(False)
-plt.savefig("/home/koen/LaTeX-setup/plots/.pgf", format="pgf")
+    ax.text(0.025, 0.95, string, ha="left", va="top", transform=ax.transAxes)
+plt.savefig("/home/koen/LaTeX-setup/plots/thesis-3.pgf", format="pgf")
 plt.show()
 plt.close()
 
 # %%
-
-# %%
-plt.plot(ab.time, ab.mu)
-plt.show()
-# %%
-
-mu_inv = 0
-for i, abb in enumerate(ab.envelope.T):
-    X_i = abb
-    Z_i = ab.elements_mass[i]
-    A_i = pt.elements[Z_i].mass
-    mu_inv += X_i * (1 + Z_i) / A_i
-
-print(mu_inv)
-# %%
-
-plt.plot(ab.time, get_s(ab, res))
-plt.show()
-
-# %%
-
-# %%
-
-plt.plot(ab_single.time, np.cumsum(ab_single.m_dup))
-plt.show()

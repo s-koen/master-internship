@@ -20,7 +20,7 @@ from scripts.general_utils.mesa_grid import MesaGrid
 
 data = pd.read_csv("presentation-1/Ba_star_orbits.csv")
 
-
+data
 # %%
 for c in data["class"]:
     print(c)
@@ -302,4 +302,11 @@ plt.savefig("/home/koen/LaTeX-setup/plots/w21-scatter-3.pgf", format="pgf")
 plt.show()
 plt.close()
 
+# %%
+
+dwarf = data[data["class"].isin(["dBa", "?dBa"])]
+# %%
+dwarf["ref(L,M)"]
+# %%
+dwarf["ref (atm.)"]
 # %%
