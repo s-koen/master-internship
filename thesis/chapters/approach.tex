@@ -2,3 +2,55 @@
 In the approach or background chapter, you explain the means you used to solve the problem described in the introduction.
 For experimental internships, this is related to instrumentation.
 For theoretical internships, this can for example be related to approximations, modelling, etc. In expanding on their approach, you show a good understanding of the used methodology.
+
+\section{Detailed Single Star TP--AGB Models}
+
+We use the 1D stellar-evolution code \texttt{MESA }
+\citep[version r23.05.01;][]{paxton2010,paxton2013,paxton2015,paxton2017, paxton2019,jermyn2022}
+for all models.
+We used \texttt{MESA SDK}
+\citep[version 21.4.1 for Linux;][]{townsend2021} to install \texttt{MESA}.
+\subsection{Input Physics}
+
+\citet{asplund2009} initial abundances.
+
+Metallicity of \([\text{Fe} / \text{H} ] = -0.4 \implies Z \approx 0.00557\) based on abundances of barium dwarfs
+from Be14, E19, KG14, PJ03, Ed93, KG15,No94, LB91 (ask / search for actual sources).
+We use the default \texttt{MESA} initial helium fraction.
+
+We simulate stars with masses between \(1\; M_\odot \) and \(3\; M_\odot \), based on the IMF and
+relatively low masses of observed barium dwarfs (due to observational biases).
+
+We use the \texttt{auto\_extend\_net} option to determine the nuclear network for evolutionary phases up to and including the E--AGB.
+We use the \texttt{c13.net} nuclear network for the TP--AGB.
+We use low-temperture opacities from \texttt{\AE SOPUS} \citet{marigo2009} with \citet{asplund2009} abundances by selecting
+the \texttt{AESOPUS\_AGSS09.h5} table.
+
+\subsubsection{Wind}
+We neglect wind mass losses until the AGB, consistent with \citet{rees2024b} and \citet{karakas2014}.
+On the AGB, we use \citet{vassiliadis1993} with a constant wind velocity of \(15\; \text{km s}^{-1}\).
+We use a constant wind velocity to use a consistent velocity for the wind mass-loss prescription and the wind mass-transfer prescription.
+
+\subsubsection{Convection}
+Exactly the same as \citet{rees2024b}.
+
+\subsubsection{Rees}
+\begin{itemize}
+	\item Resolving TDU \citet{rees2024b}
+	\item Evolving past Instabilities \citet{rees2024a}
+\end{itemize}
+
+\subsection{Model saving}
+
+I save a model at the start of every thermal pulse as checkpoint which can be used to start additional simulations from.
+
+\section{Binary Star Models}
+
+\subsection{Tides}
+
+\citet{preece2022} \citet{hut1981} \citet{hurley1902}
+
+\subsection{Wind mass-loss}
+
+Test
+\subsection{Roche Lobe Overflow}
