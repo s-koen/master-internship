@@ -23,6 +23,31 @@
 % 	\label{fig1}
 % }
 
+We looking for a nice example system I considered the following things first.
+\begin{itemize}
+	\item  The final accretor should have an [s/Fe] abundance that is significantly larger than  0.25 to obviously be a barium dwarf.
+	\item  The star should experience RLOF during a thermal pulse, as this is one something that is much more unexplored than RLOF during the relatively normal (RGB like) interpulse phase.
+	\item  The system should be likely to survive RLOF, meaning it should not have extreme overfill ratios, nor should it have an inspiral nor should the donor star become unstable.
+	\item  The system should use \(\delta =0.1\), as this is representative of most of the grid results.
+	\item  The system should clearly show wind-mass transfer before RLOF, as this is an important aspect.
+\end{itemize}
+
+This still left me with quite a large number of candidate systems.
+I think lower mass donors make for nicer plots, since these have less thermal pulses, so the figures appear less busy.
+However, the lower mass models produce less abundant barium stars and have a less pronounced superwind phase.
+I landed somewhere in between on a \(1.5\; M_\odot \) model.
+Then I just selected an initial separation that interacted during a TP and experienced strong winds before RLOF.
+
+The chosen system has the following initial parameters:
+\begin{itemize}
+	\item  \(M_\text{d;i} = 1.5\; M_\odot \)
+	\item  \(M_\text{a;i} = 1.35\; M_\odot \)
+	\item  \(q_\text{i} = 0.9\)
+	\item  \(R_\text{RL;i} = 575\; R_\odot \)
+	\item  \(P_\text{i} = 3780 \text{ days} (\text{have to really compute} )  \)
+\end{itemize}
+In addition, this system uses the assumption that \(\delta =0.1\) and \(\beta =0.8\).
+
 \begin{figure}[ht]
 	\centering
 	\incplot{thesis-2}
@@ -47,6 +72,82 @@
 	Gray curves show the single-star evolution for comparison.
 	\label{fig1}
 }
+
+The final properties of the system are:
+\begin{itemize}
+	\item  \(M_\text{d;f} = 0.61\; M_\odot \)
+	\item  \(M_\text{a;f} = 1.50\; M_\odot \)
+	\item  \(q_\text{f} = 2.46\)
+	\item  \(R_\text{RL;f} = 530\; R_\odot \)
+	\item  \(P_\text{f} = 5805 \text{ days}\)
+	\item  \([\text{s} / \text{Fe}] = 0.67\)
+\end{itemize}
+
+An additional nicety of this system is that by \emph{just} decreasing the initial binary separation a bit,
+we get a very nice example of the system that experiences RLOF during the interpulse superwind phase where
+the radius of the star never exceeds the Roche lobe radius.
+This figure has an initial Roche lobe radius of \(500\; M_\odot \) instead of \(575\; M_\odot \).
+
+\sidefigure{%
+	\incplot{thesis-results-3}
+}{%
+	Draft figure showing RLOF during the interpulse phase.
+	The left subplot shows the Roche lobe radius and the radius of the star.
+	The right subplot shows the donor star \(\dot{M} \) in black, the radiation pressure limited wind \(\dot{M}\)
+	in gray and the RLOF mass loss rate in red.
+	\label{fig1}
+}
+
+This model has quite similar final properties:
+
+The final properties of the system are:
+\begin{itemize}
+	\item  \(M_\text{d;f} = 0.61\; M_\odot \)
+	\item  \(M_\text{a;f} = 1.51\; M_\odot \)
+	\item  \(q_\text{f} = 2.47\)
+	\item  \(R_\text{RL;f} = 465\; R_\odot \)
+	\item  \(P_\text{f} = 4773 \text{ days}\)
+	\item  \([\text{s} / \text{Fe}] = 0.67\)
+\end{itemize}
+This already shows that two quite different RLOF episodes produce very similar barium dwarfs in
+a very similar binary.
+
+Then I think it could be nice to simulate a couple of different binaries that interact (at least according to the
+simple binary) at roughly the same time in the thermal pulse with very different \(q\) and \(\delta \).
+This way, I can clearly show the effects of changing these parameters without the reader having to learn
+a drastically different system.
+
+This would result in a figure that is a combination of roughly the following two plots:
+
+\sidefigure{%
+	\incplot{w32-no-RLOF-q}
+}{%
+	Temporary figure that shows the \emph{idea} but it does not have the right models.
+}
+
+\sidefigure{%
+	\incplot{w32-no-RLOF-delta}
+}{%
+	Temporary figure that shows the \emph{idea} but it does not have the right models.
+}
+
+Then, we can show a system that undergoes RLOF before the envelope is significantly enriched.
+\sidefigure{%
+	\incplot{thesis-4}
+}{%
+	Evolution of the donor's core growth and chemical enrichment throughout the TP-AGB phase.
+	(a) Growth of the helium core mass in red and the carbon–oxygen core in black. (b) Cumulative mass dredged up from the intershell into the convective envelope. (c) The resulting s-process enrichment, expressed as [s/Fe], in the intershell in red and at the stellar surface in black.
+	Gray curves show the single-star evolution for comparison.
+	\label{fig1}
+}
+
+This system produces an accretor with a final [s/Fe] abundance of about 0.2, so not very enriched.
+
+Then lastly we should show detailed results of systems that either experience an inspiral, ridiculously large overfill
+ratio, or unstable donor.
+
+With that, I think this section going over the detailed MESA simulations should be complete and we are ready to
+look at trends?
 
 % \begin{table}[]
 % 	\caption{}

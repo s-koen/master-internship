@@ -34,11 +34,17 @@ We use a constant wind velocity to use a consistent velocity for the wind mass-l
 \subsubsection{Convection}
 Exactly the same as \citet{rees2024b}.
 
-\subsubsection{Rees}
+\subsection{Rees}
 \begin{itemize}
 	\item Resolving TDU \citet{rees2024b}
 	\item Evolving past Instabilities \citet{rees2024a}
 \end{itemize}
+
+\subsection{Additional Instability Measures}
+Changing the Mesh refinement after encountering convergence problems, then gradually going back to the original
+resolution.
+
+Maybe a figure?
 
 \subsection{Model saving}
 
@@ -46,11 +52,12 @@ I save a model at the start of every thermal pulse as checkpoint which can be us
 
 \section{Detailed Binary Star Models}
 
-We simulate the binary star evolution in \texttt{MESA} by finding an appropriate single star model checkpoint as described in Subsection \ref{subsec-starting-mod}.
+We simulate the binary star evolution in \texttt{MESA} by finding an appropriate single star model checkpoint as described in Section \ref{simple-bin}.
 We then define an additional point source which represents the
 accretor and start the binary evolution with appropriate starting conditions.
 
-Our binary evolution includes Tides (Subsection \ref{subsec-tides}), Wind mass transfer (\ref{subsec-wmt}) and Roche lobe Overflow (\ref{subsec-rlof})
+Our binary evolution includes Tides (Subsection \ref{subsec-tides}), Wind mass transfer (\ref{subsec-wmt}) and non-conservative Roche lobe Overflow (\ref{subsec-rlof}.
+We only look at circular binaries.
 
 \subsection{Tides}\label{subsec-tides}
 
@@ -140,8 +147,64 @@ Lastly, we continuously update \texttt{MESA}'s internal wind transfer efficiency
 
 \subsection{Roche Lobe Overflow}\label{subsec-rlof}
 
-\citet{tauris1903} \citet{soberman1997}
+We use the standard \texttt{MESA} RLOF implementation which is based on the prescription by \citet{kolb1990}.
+In order
+to precisely model the onset of RLOF, we decrease the timestep controls for relative changes and to the Roche radius.
+We use \texttt{fr = 0.01d0}, \texttt{fr\_limit = 1d-3} and \texttt{fr\_dt = 1d0}.
+In addition to this, we decrease
+the \texttt{delta\_lg\_star\_mass\_limit} based on the remaining envelope mass using a custom routine.
 
-\section{Simple Binary Star Models}
+We then apply the default \texttt{MESA} transfer efficiency implementation into our custom \texttt{other\_jdot\_ml} routine.
+This implementation is based on the analytic prescriptions by
+\citet{soberman1997} and \citet{tauris1903} which uses the four parameters \(\alpha ,\; \beta ,\; \gamma\) and \(\delta \).
+Each of these represent the following:
+\begin{itemize}
+	\item  \(\alpha \): fraction of mass lost from the vicinity of the \emph{donor}  as fast wind.
+	\item  \(\beta  \): fraction of mass lost from the vicinity of the \emph{accretor}  as fast wind, also known as isotropic re-emission.
+	\item  \(\delta \): fraction of mass lost to a circumbinary coplanar toroid (CCT).
+	\item  \(\gamma \): measure for the angular momentum of the CCT material and the size of the CCT \(a_\text{ring} / a = \gamma^{2}\).
+\end{itemize}
 
-\subsection{Determining Starting Conditions for Detailed Models}\label{subsec-starting-mod}
+In all models, we use \(\alpha = 0\) since we already account for wind mass losses and accretion using different prescriptions.
+We also set \(\gamma \) to a constant value of \(1.44\) based on (kasper heeft dit tegen me gezegd maar ik weet niet meer goed waarom?
+)
+We will vary the parameters \(\beta\) and \(\delta \) to investigate the effects of different mass transfer efficiencies and angular momentum loss prescriptions.
+
+\section{Simple Binary Star Models}\label{simple-bin}
+
+Simulating single star TP--AGB stars while accurately resolving the third dredge--up takes on the order of 500 CPU hours.
+In order to simulate many TP--AGB binaries, it is essential to start the binary evolution relatively short before any
+potential RLOF mass--transfer would occur.
+This way, the identical single star evolution that occurs before
+RLOF does not have to be simulated in its entirety again.
+
+To find an appropriate single star starting model and the corresponding binary coefficients for a given initial binary system, we must predict how the binary evolves.
+This is quite straightforward under the assumption that RLOF does not contribute.
+We only need to account for the effects of the tides and the wind mass--transfer.
+
+To predict the binary evolution, we use a complete single star evolution model that end when the envelope mass is less than \(0.01\; M_\odot \).
+We initiate an orbit using
+an initial mass ratio and binary separation.
+We then also introduce a stellar spin for the single star, just like we do for the decoupled stellar spin in the detailed models.
+
+We took care in ensuring that the single star models save every quantity required to construct tidal and wind mass-transfer evolution histories for arbitrary initial orbital parameters.
+The simple binary simulations use the same relations for the tides and wind mass--transfer as the detailed \texttt{MESA} binaries.
+Because these processes do not affect the donor star,
+the simple binary simulations produce identical results when RLOF effects are negligible at a fraction of the computation cost of complete binary simulations.
+
+\sidefigure{%
+	\incplot{thesis-app-2}
+}{%
+	Draft figure, I can simulate the detailed binary from a little bit earlier maybe?
+	Anyway, it shows that for the first
+	pulse that is simulated using MESA, both agree well, after that, the slight amount of RLOF during the thermal pulses
+	causes slight differences in the accretor mass (and donor mass), which affects the further evolution slightly.
+	\label{app-fig2}
+}
+
+To ensure that we start the detailed binary simulation sufficiently early, we simulate the binary using our simple
+binary prescription up to the point where the Roche lobe radius of the donor star is smaller than the Radius of the star.
+We then look for the last model checkpoint where the radius of the star has \emph{never} been larger than \(0.9\times\) the Roche lobe radius.
+For the sake of accuracy, we then start the evolution from
+one model \emph{before} the last model that meets the criterion.
+We initiate the \texttt{MESA} binary with the predicted evolved separation and accretor mass, and we pass the evolved stellar spin to \texttt{MESA} as well to continue the tidal and wind mass-transfer evolution.
