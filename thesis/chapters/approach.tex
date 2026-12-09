@@ -1,4 +1,4 @@
-\chapter{Approach}
+\chapter{Approach 1 -- Single and Binary star Models}
 In the approach or background chapter, you explain the means you used to solve the problem described in the introduction.
 For experimental internships, this is related to instrumentation.
 For theoretical internships, this can for example be related to approximations, modelling, etc. In expanding on their approach, you show a good understanding of the used methodology.
@@ -10,7 +10,7 @@ We use the 1D stellar-evolution code \texttt{MESA }
 for all models.
 We used \texttt{MESA SDK}
 \citep[version 21.4.1 for Linux;][]{townsend2021} to install \texttt{MESA}.
-\subsection{Input Physics}
+\subsection{Physics}
 
 \citet{asplund2009} initial abundances.
 
@@ -208,3 +208,80 @@ We then look for the last model checkpoint where the radius of the star has \emp
 For the sake of accuracy, we then start the evolution from
 one model \emph{before} the last model that meets the criterion.
 We initiate the \texttt{MESA} binary with the predicted evolved separation and accretor mass, and we pass the evolved stellar spin to \texttt{MESA} as well to continue the tidal and wind mass-transfer evolution.
+
+\section{AGB Nucleosynthesis and s-Process Enrichment}
+
+In order to know if the final accretor in our binary models would be barium dwarf or not, we need to know
+the abundances of both stars before mass transfer and properly propagate the abundance changes due to
+accretion.
+
+Our MESA single-star and binary models only contain a very limited nuclear network.
+This is important because
+simulating stars with a limited nuclear network is significantly more efficient than using a complete one.
+
+However, this means our MESA TP--AGB models do not contain any elements larger than magnesium.
+With this network alone, We cannot make
+predictions about the s-procces enrichment of the donors intershell region.
+
+Because s-process enrichment relative to the dominant isotopes in the star, only changes the internal abundances
+very little, it is common to perform detailed nucleosynthesis calculations using post-processing codes \citep[eg.
+][]{karakas2007}.
+
+We use a similar post-processing approach, where we line up intershell enrichment data from \texttt{Monash} TP--AGB
+models with our \texttt{MESA} models (Monash models from \citep{karakas2007} and intershell abundances Zarah (need cite)).
+We then predict the envelope enrichment by mixing the \texttt{MESA} predicted
+amount of dredged--up mass into the envelope.
+
+The intershell enrichment due to the s-process can only start after a first significant third dredge--up event.
+(maybe this should be in the introduction?)
+This is because the s-process requires free neutrons which for the TP--AGB considered here, almost entirely come
+from the following reaction:
+
+\begin{equation*}
+	^{13}_{\phantom{0}6}\text{C} +^{4}_{2}\text{He}  \to^{16}_{\phantom{0}8}\text{O} + \text{n}.
+\end{equation*}
+
+The required \(^{13}_{\phantom{0}6}\text{C}\) can form in a pocket when a small amount of hydrogen rich material
+penetrates into the upper intershell region during the convective mixing in a third dredge--up episode.
+
+The free neutrons in the intershell will undergo various neutron capture reactions and the region becomes s-process enriched.
+It then takes another third-dredge--up event to mix the s-process enriched material into the envelope region.
+
+Typically, after a first occurence of a third-dredge up event, subsequent thermal pulses will form a similar \(^{13}_{\phantom{0}6}\text{C}\) pocket and the intershell region very quickly reaches a highly s-process enriched
+state.
+
+In order best predict the intershell abundances of our \texttt{MESA} models, we look for the first thermal pulse
+with significant dredge--up (\(\Delta M_\text{DU} > 10^{-4.5}\; M_\odot\)).
+We then do the same various \texttt{Monash} models with different masses and metallicities and take their intershell abundances.
+Lastly, we use a linear interpolation scheme to predict the intershell abundances for our precise \texttt{MESA} model with a given mass and
+metallicity.
+
+	[maybe a figure to show how we line the different models up?]
+
+To compute the envelope abundances, we use the post-processed intershell abundances in combination with the \texttt{MESA} reported amount of dredged--up mass \(\Delta M_\text{DU}\) and mix this into an envelope abundance model with
+initial abundances based on interpolated values from initial envelope abundances of the \texttt{Monash} models.
+
+This method gives us envelope abundances as a function of time for all relevant s-process abundances which we can use
+to predict the abundances of the accretor after mass transfer.
+
+\section{Accretor Enrichment}
+
+We use the mass transfer evolution in combination with the detailed envelope abundance information to estimate
+the amount and averaged composition of the transferred material.
+This material will likely have a larger
+mean-molecular weight than the envelope of the main-sequence accretors which means thermohaline mixing
+will mix the accreted material until the mixed material has a mean molecular weight equal to the mean-molecular weight
+of the accretor at a certain depth in the star.
+
+We simulate many MS stars with the same metallicity but a slightly different initial helium fraction, consistent with
+\citet{karakas2014} to get mean-molecular weight profiles as a function of time and initial accretor mass.
+
+We then use another linear interpolation scheme to estimate the mean-molecular weight profile of an accretor with
+a given mass that receives mass at a given age.
+
+Lastly, we compute the mean-molecular of the accreted material and compute the mixing depth.
+We mix the material with
+a standard \citet{asplund2009} initial envelope and we compute spectroscopic abundances which we use to estimate the
+final s-process enrichment of the accretor after mass--transfer.
+
+[maybe a figure showing the interpolated mean molecular weight profile and the mixing?]

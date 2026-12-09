@@ -83,30 +83,66 @@ bin = Bins[0]
 # %%
 
 fig, axs = plt.subplots(
-    3, 1, sharex=True, figsize=set_size(column), constrained_layout=True
+    3, 1, sharex=True, figsize=set_size(column, height=0.8), constrained_layout=True
 )
 
 
-axs[1].plot(bin.age, bin.spin1, c="C9")
-axs[1].plot(bin.age, 2 * np.pi / (orbital_period(bin.m1 + bin.m2, bin.a) * 24 * 3600))
-axs[0].plot(bin.age, bin.spin1, c="C9")
-axs[0].plot(bin.age, 2 * np.pi / (orbital_period(bin.m1 + bin.m2, bin.a) * 24 * 3600))
-axs[2].plot(star.age, 10**star.log_R)
+axs[2].plot(bin.age, bin.spin1, c="C9", linewidth=1, zorder=-1)
+axs[2].plot(
+    bin.age,
+    2 * np.pi / (orbital_period(bin.m1 + bin.m2, bin.a) * 24 * 3600),
+    c="k",
+    linewidth=1,
+)
+axs[1].plot(bin.age, bin.spin1, c="k", linewidth=1)
+axs[1].plot(
+    bin.age,
+    2 * np.pi / (orbital_period(bin.m1 + bin.m2, bin.a) * 24 * 3600),
+    c="C9",
+    linewidth=1,
+    zorder=-1,
+)
+axs[0].plot(star.age, 10**star.log_R, c="k", linewidth=1)
+axs[0].plot(bin.age, bin.a * roche_lobe(bin.m1 / bin.m2), c=redimpact, linewidth=1)
+axs[0].plot(star.age, star.TP_count, c=redimpact, linewidth=1)
 
-axs[0].set_xlim(812323125.6669409, 815657403.3214087)
+axs[0].set_xlim(8.1505e8, 8.1555e8)
 
 # plt.plot(r.age, r.Omega_star)
 # plt.plot(r.age, r.Omega_orb)
 
-axs[1].set_ylim(3.281894523086634e-08, 4.0780814466356224e-08)
-axs[0].set_ylim(3.281894523086634e-08, 4.0780814466356224e-08)
+axs[2].set_ylim(3.1e-08, 3.7e-08)
+axs[1].set_ylim(0.2e-7, 1.1e-7)
+axs[0].set_ylim(150, 450)
 
+axs[0].set_xticks(
+    [
+        7850 + 8.1512e8,
+        8.15224e8 + 310,
+        8.15316e8 + 490,
+        8.154045e8 + 65,
+        8.154891e8 + 17,
+    ],
+    [
+        "0",
+        f"{(8.15224e8 + 310 - (7850+8.1512e8))/1000:.1f}",
+        f"{(8.15316e8+490 - (7850+8.1512e8))/1000:.1f}",
+        f"{(8.154045e8+65 - (7850+8.1512e8))/1000:.1f}",
+        f"{(8.154891e8+17 - (7850+8.1512e8))/1000:.1f}",
+    ],
+)
 
-for ax in axs:
+axs[2].set_xlabel("Time since TP 17 (kyr)")
+axs[0].set_ylabel("$R$ ($R_\\odot$)")
+axs[1].set_ylabel("$\\Omega_\\textrm{star}$ (rad/s)")
+axs[2].set_ylabel("$\\Omega_\\textrm{orb}$ (rad/s)")
+
+labels = ["(a)", "(b)", "(c)"]
+poss = [0.25, 0.95, 0.95]
+for ax, string, pos in zip(axs, labels, poss):
     ax.spines[["right", "top"]].set_visible(False)
-plt.xlabel("")
-plt.ylabel("")
-plt.savefig("/home/koen/LaTeX-setup/plots/.pgf", format="pgf")
+    ax.text(0.025, pos, string, ha="left", va="top", transform=ax.transAxes)
+plt.savefig("/home/koen/LaTeX-setup/plots/thesis-app-1.pgf", format="pgf")
 plt.show()
 plt.close()
 

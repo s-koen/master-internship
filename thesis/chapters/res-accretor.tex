@@ -7,23 +7,34 @@
 % 	for the mass-transfer efficiency.
 % }
 
-\chapter{Chemical Enrichment of Barium Dwarfs}
+\chapter{Approach 2 Population Study}
 
-\emph{This chapter discusses the Chemical Enrichment of accretors due to mass--transfer.}
+\emph{[Placeholder text]}
 
-I am not too sure about this chapter.
-Maybe it is not substantial enough to warrant its own chapter.
-\begin{figure}[ht]
-	\centering
-	\incplot{w31-change-eps}
-\end{figure}
+Explain how we can use the relation between \(q\), \(m_\text{env}\)
+and \(\Delta M_\text{RLOF}\) to predict the final
+outcome of the binary.
 
-\begin{figure}[ht]
-	\centering
-	\incplot{w31-change-m}
-\end{figure}
+We \emph{first} use \citet{soberman1997} RLOF for \(\Delta M_\text{RLOF}\).
+Then we transfer the remaining mass using winds with \citet{saladino2018,saladino2019} prescription.
 
 \begin{figure}[ht]
 	\centering
-	\incplot{w31-change-q}
+	\incplot{w38-mesa-vs-rlof-then-wind}
 \end{figure}
+
+Then also describe the simple binary prescription for enrichment.
+
+\begin{figure}[ht]
+	\centering
+	\incplot{w31-simple-vs-detailed}
+\end{figure}
+
+I simulate dense simple binary grids using these assumptions for \(q_\text{i}\) between \(0.1 \) and \(1\),
+initial periods between \(100\) and \(1\;000\;000\) days, and initial donor masses between \(1\) and \(3\;M_\odot \).
+
+We assume \(\delta =0.1\), \(\beta =0.8\) and \(\varepsilon =0.1\) for the RLOF mass transfer.
+
+Then we simulate populations using \citet{moe2016} and linearly interpolate the systems over the simulated grids to
+obtain predictions for the properties of barium dwarf systems.
+
