@@ -252,11 +252,22 @@ state.
 
 In order best predict the intershell abundances of our \texttt{MESA} models, we look for the first thermal pulse
 with significant dredge--up (\(\Delta M_\text{DU} > 10^{-4.5}\; M_\odot\)).
+This minimum dredge-up mass is chosen based on the approximate minimum dredge up mass required for a third dredged--up event to penetrate the Helium shell based on detailed nucleosynthsis models from \citet{karakas2016}.
 We then do the same various \texttt{Monash} models with different masses and metallicities and take their intershell abundances.
 Lastly, we use a linear interpolation scheme to predict the intershell abundances for our precise \texttt{MESA} model with a given mass and
 metallicity.
 
 	[maybe a figure to show how we line the different models up?]
+
+\begin{figure}
+	\centering
+	\incplot{thesis-app-3}
+	\caption{Approach for estimating intershell abundances for \texttt{MESA} models displayed as four steps from
+		left to right. (a) The amount of mass that is dredged--up during every thermal pulse for a \texttt{MESA} model and
+		two \texttt{Monash} models. (b) Curves from subplot (a)
+		shifted so that the first thermal pulse with \(M_\text{DU}>10^{-4.5}\; M_\odot \) of every pulse is aligned. (c) Intershell
+		abundances for the \texttt{Monash} models and the final interpolated curve shifted with the same offset as the curves in panel (b). (d) The final interpolated abundances as a function of the original \texttt{MESA} model's time.}
+\end{figure}
 
 To compute the envelope abundances, we use the post-processed intershell abundances in combination with the \texttt{MESA} reported amount of dredged--up mass \(\Delta M_\text{DU}\) and mix this into an envelope abundance model with
 initial abundances based on interpolated values from initial envelope abundances of the \texttt{Monash} models.
@@ -284,4 +295,9 @@ We mix the material with
 a standard \citet{asplund2009} initial envelope and we compute spectroscopic abundances which we use to estimate the
 final s-process enrichment of the accretor after mass--transfer.
 
-[maybe a figure showing the interpolated mean molecular weight profile and the mixing?]
+\sidefigure{%
+	\incplot{thesis-app-4}
+}{%
+	\label{app-fig4}
+}
+

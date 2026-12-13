@@ -38,8 +38,18 @@ ladybug = "#be311e"
 berry = "#8f2011"
 maroon = "#730e04"
 mahogany = "#4a0004"
-blue = "#008acb"
-green = "#4aa943"
+
+scolors = [
+    "#4E79A7",
+    "#F28E2B",
+    "#E15759",
+    "#76B7B2",
+    "#59A14E",
+    "#EDC949",
+    "#B07AA2",
+    "#FF9DA7",
+    "#9C755F",
+]
 
 sys.path.insert(1, "/home/koen/master-internship/")
 MASTER = "/home/koen/master-internship/mesa-models/"
@@ -358,14 +368,21 @@ plt.close()
 
 # %%
 
+
+for r in g.filter(m=1.5, R=575):
+    pass
+
+star = get_star(m=1.5)
+
 fig, axs = plt.subplots(
     3,
     2,
     sharex="col",
-    figsize=set_size(thesis, height=0.7),
+    figsize=set_size(thesis, height=0.8),
     constrained_layout=True,
     sharey="row",
     width_ratios=[1, 0.55],
+    height_ratios=[1.5, 1, 1],
 )
 
 for i in range(2):
@@ -373,6 +390,7 @@ for i in range(2):
     axs[0, i].plot(
         (-star.age[star.ntpagb] + r.age) / 1e6, r.R, c="k", zorder=1000, linewidth=1
     )
+
     axs[0, i].plot(
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         10 ** star.log_R[star.age < r.age[0]],
@@ -393,6 +411,24 @@ for i in range(2):
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         roche_lobe(star.mass[star.age < r.age[0]] / r.sb.m2[star.age < r.age[0]])
         * r.sb.a[star.age < r.age[0]],
+        c=redimpact,
+        zorder=1000,
+        linewidth=1,
+    )
+
+    # binary separation
+
+    axs[0, i].plot(
+        (-star.age[star.ntpagb] + r.age) / 1e6,
+        r.binary_separation,
+        c=redimpact,
+        zorder=1000,
+        linewidth=1,
+    )
+
+    axs[0, i].plot(
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        r.sb.a[star.age < r.age[0]],
         c=redimpact,
         zorder=1000,
         linewidth=1,
@@ -600,9 +636,9 @@ axs[2, 0].plot(
 
 axs[0, 0].set_xlim(-0.1, 1.31)
 axs[0, 1].set_xlim(1.2182, 1.218 + 0.00065 + 500 / 1e6)
-axs[0, 0].set_yticks([0, 200, 400, 575])
+axs[0, 0].set_yscale("log")
+axs[0, 0].set_ylim(70, 2000)
 axs[2, 0].set_yticks([0.61, 1, 1.35, 1.50])
-axs[0, 0].set_ylim(0, 600)
 
 
 axs[0, 1].set_xticks(
@@ -752,3 +788,4 @@ axs[2, 1].set_xlabel("RLOF age (yr)")
 plt.savefig("/home/koen/LaTeX-setup/plots/thesis-2.pgf", format="pgf")
 plt.show()
 plt.close()
+# %%
