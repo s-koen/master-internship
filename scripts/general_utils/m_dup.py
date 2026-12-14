@@ -654,6 +654,7 @@ class Abundances:
 
         # computing the final mass fractions is simple. just add the total masses and
         # the masses of the individual elements and divide :)
+        print(self.mixing_mass, m_acc)
         ms_abundances = (initial_ms_masses + accreted_masses) / (
             self.mixing_mass + m_acc
         )

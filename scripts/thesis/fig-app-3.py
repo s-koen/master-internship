@@ -372,7 +372,7 @@ def set_share_axes(axs, target=None, sharex=False, sharey=False):
 
 
 fig, axs = plt.subplots(
-    1, 4, sharex=False, figsize=set_size(thesis, height=0.25), constrained_layout=True
+    1, 4, sharex=False, figsize=set_size(thesis, height=0.3), constrained_layout=True
 )
 
 set_share_axes(axs[:2], sharey=True)
@@ -385,7 +385,7 @@ axs[0].plot(
     np.unique(star.TP_count)[1:],
     star.m_DUP,
     zorder=10,
-    linewidth=0.75,
+    linewidth=1,
     color=scolors[0],
 )
 axs[0].scatter(
@@ -397,15 +397,15 @@ axs[0].scatter(
     color=scolors[0],
 )
 
-axs[1].plot(
+s1 = axs[1].plot(
     np.unique(star.TP_count)[1:] - 5,
     star.m_DUP,
     zorder=10,
-    linewidth=0.75,
+    linewidth=1,
     color=scolors[0],
     label="\\texttt{MESA}",
 )
-(s1,) = axs[1].scatter(
+axs[1].scatter(
     np.unique(star.TP_count)[1:] - 5,
     star.m_DUP,
     zorder=10,
@@ -429,7 +429,7 @@ for i, z in enumerate([0.0028, 0.007]):
                 data["pulse"] + offset[i],
                 data["Ddredge"],
                 c=scolors[i + 1],
-                linewidth=0.75,
+                linewidth=1,
             )
             a = data2["ba138"] * 0
             for j, col in enumerate(data2.columns):
@@ -451,7 +451,7 @@ for i, z in enumerate([0.0028, 0.007]):
                 data2["ntp"] + offset[i],
                 a,
                 c=scolors[i + 1],
-                linewidth=0.75,
+                linewidth=1,
             )
 
             axs[2].scatter(
@@ -461,11 +461,11 @@ for i, z in enumerate([0.0028, 0.007]):
                 marker=".",
                 s=10,
             )
-            (s2,) = axs[0].plot(
+            s2 = axs[0].plot(
                 data["pulse"],
                 data["Ddredge"],
                 c=scolors[i + 1],
-                linewidth=0.75,
+                linewidth=1,
                 label=labels[i],
             )
             axs[1].scatter(
@@ -490,7 +490,7 @@ for i, z in enumerate([0.0028, 0.007]):
                 list(data["pulse"] + offset[i])[:-1],
                 list(data["Ddredge"])[:-1],
                 c=scolors[i + 1],
-                linewidth=0.75,
+                linewidth=1,
             )
 
             a = data2["ba138"] * 0
@@ -517,13 +517,13 @@ for i, z in enumerate([0.0028, 0.007]):
                 data2["ntp"] + offset[i],
                 a,
                 c=scolors[i + 1],
-                linewidth=0.75,
+                linewidth=1,
             )
-            (s3,) = axs[0].plot(
+            s3 = axs[0].plot(
                 list(data["pulse"])[:-1],
                 list(data["Ddredge"])[:-1],
                 c=scolors[i + 1],
-                linewidth=0.75,
+                linewidth=1,
                 label=labels[i],
             )
             axs[1].scatter(
@@ -551,7 +551,7 @@ axs[3].plot(
     + ab.intershell[:, 53]
     + ab.intershell[:, 54]
     + ab.intershell[:, 56],
-    linewidth=0.75,
+    linewidth=1,
     c=scolors[3],
 )
 
@@ -572,7 +572,7 @@ axs[2].scatter(
 )
 
 
-(s4,) = axs[2].plot(
+s4 = axs[2].plot(
     star.TP_count - 5,
     ab.intershell[:, 34]
     + ab.intershell[:, 35]
@@ -581,7 +581,7 @@ axs[2].scatter(
     + ab.intershell[:, 53]
     + ab.intershell[:, 54]
     + ab.intershell[:, 56],
-    linewidth=0.75,
+    linewidth=1,
     c=scolors[3],
     label="Interpolated data",
 )
@@ -597,11 +597,11 @@ axs[0].set_ylim(1e-6, 1e-2)
 axs[1].set_ylim(1e-6, 1e-2)
 axs[2].set_ylim(1e-8, 1e-4)
 axs[3].set_xlim(0, 1.4)
-axs[0].axhspan(0, 10**-4.5, color="C9", linewidth=0.75, zorder=-1, alpha=0.25)
-axs[1].axhspan(0, 10**-4.5, color="C9", linewidth=0.75, zorder=-1, alpha=0.25)
+axs[0].axhspan(0, 10**-4.5, color="C9", linewidth=1, zorder=-1, alpha=0.25)
+axs[1].axhspan(0, 10**-4.5, color="C9", linewidth=1, zorder=-1, alpha=0.25)
 
-axs[1].axvline(0, c="C9", zorder=-1, linewidth=0.75)
-axs[2].axvline(0, c="C9", zorder=-1, linewidth=0.75)
+axs[1].axvline(0, c="C9", zorder=-1, linewidth=1)
+axs[2].axvline(0, c="C9", zorder=-1, linewidth=1)
 
 axs[1].tick_params(axis="y", labelleft=False)
 axs[3].tick_params(axis="y", labelleft=False)
@@ -619,7 +619,13 @@ axs[1].set_xlabel("Shifted TP count")
 axs[2].set_xlabel("Shifted TP count")
 axs[3].set_xlabel("TP--AGB age (Myr)")
 
-fig.legend(loc="outside upper center", ncols=4)
+print(s2[0].get_label())
+fig.legend(
+    loc="outside upper left",
+    ncols=4,
+    handles=[s1[0], s2[0], s3[0], s4[0]],
+    frameon=False,
+)
 
 plt.savefig("/home/koen/LaTeX-setup/plots/thesis-app-3.pgf", format="pgf")
 plt.show()

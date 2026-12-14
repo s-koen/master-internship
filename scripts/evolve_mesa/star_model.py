@@ -122,7 +122,7 @@ class StellarModel:
         self.nwd = n[5] - 1
 
         self.m_init = track["star_mass"][0]
-        self.Z_init = 0.00557
+        self.Z_init = 0.005574
         self.Y_init = 0.24 + 2 * self.Z_init
 
         self.age = track["star_age"]
@@ -434,7 +434,6 @@ def conv_dissipation_rate(m_cenv, r_cenv, mass, radius, lum, Z):
     # Use alternative definition of convective timescale, eq. 22 in arXiv version of
     # Preece et al (2022).
     t_conv = 0.4311 * (3 * m_cenv * r_cenv**2 / lum) ** (1.0 / 3.0)
-    t_conv = np.where(t_conv < 1e-6, 1e-6, t_conv)
     k_over_T_conv = (r_cenv / radius) ** A * (m_cenv / mass) ** B * (C / t_conv)
     return k_over_T_conv
 

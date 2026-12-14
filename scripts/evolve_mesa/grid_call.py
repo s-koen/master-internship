@@ -26,7 +26,7 @@ def call_evolution(
 
     Options.tide_model = "Preece"  # None / "BSE" / "Preece"
     Options.tidal_freq_scaling = "BSE"  # "BSE" / "Zahn" / "Duguid"
-    Options.tide_max_fconv = 1e6
+    Options.tide_max_fconv = 1e30
     Options.tide_scale_factor = 1.0
     Options.simple_only = simple_only
     Options.eps = eps

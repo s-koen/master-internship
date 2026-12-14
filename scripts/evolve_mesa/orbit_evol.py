@@ -66,7 +66,7 @@ def evolve_orbit(
     if not hasattr(EvPars, "zams_spin_factor"):
         EvPars.zams_spin_factor = 0.3
     if not hasattr(EvPars, "tide_model"):
-        EvPars.tide_model = "BSE"
+        EvPars.tide_model = "Preece"
     if not hasattr(EvPars, "wind_model"):
         EvPars.wind_model = "Saladino"
     if not hasattr(EvPars, "MB_scale_factor"):
@@ -467,14 +467,10 @@ def wind_loss(a, e, spin, mcomp, SP, EvPars):
 
     # Change in semi-major axis, from angular momentum conservation.
     dln_a_dt = (
-        SP.dM_dt
+        -2
+        * SP.dM_dt
         / SP.mass
-        * (
-            2 * (1 - beta) ** 1 * eta * (1 + Q)
-            - 2
-            + 2 * beta * Q
-            + (Q * (1 - beta)) / (1 + Q)
-        )
+        * (1 - beta * Q - (1 - beta) * (eta * (1 + Q) + 0.5 * Q / (1 + Q)))
         + 2 * e / (1 - e**2) * de_dt
     )
 

@@ -15,7 +15,7 @@ We used \texttt{MESA SDK}
 \citet{asplund2009} initial abundances.
 
 Metallicity of \([\text{Fe} / \text{H} ] = -0.4 \implies Z \approx 0.00557\) based on abundances of barium dwarfs
-from Be14, E19, KG14, PJ03, Ed93, KG15,No94, LB91 (ask / search for actual sources).
+from \citep{luck1991, edvardsson1993, north1994, pereira2003, bensby2013,karinkuzhi2014a,karinkuzhi2014b,escorza2019}
 We use the default \texttt{MESA} initial helium fraction.
 
 We simulate stars with masses between \(1\; M_\odot \) and \(3\; M_\odot \), based on the IMF and
@@ -295,9 +295,15 @@ We mix the material with
 a standard \citet{asplund2009} initial envelope and we compute spectroscopic abundances which we use to estimate the
 final s-process enrichment of the accretor after mass--transfer.
 
-\sidefigure{%
+\sidefigure[0.58]{%
 	\incplot{thesis-app-4}
 }{%
+	Mean molecular weight (\(\mu \)) profiles of the accreting main--sequence star.
+	The blue curve shows \(\mu \) before accretion.
+	The orange curve, as viewed from right to left,
+	shows the average \(\mu \) of the accreted material as it gets mixed with an increasing amount of the accretors envelope due to thermohaline mixing.
+	The red line shows the final \(\mu \) profile after thermohaline mixing.
+	The left shaded region indicates the location of the He-core while the right shaded region shows the accreted material.
 	\label{app-fig4}
 }
 

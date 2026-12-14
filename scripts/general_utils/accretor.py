@@ -113,6 +113,7 @@ class Accretor:
         self, profiles: AccretorProfiles, age: float, mass: float, new=True
     ) -> None:
         self.mass = mass
+        print(self.mass)
         self.age = age
 
         if new:
@@ -120,6 +121,7 @@ class Accretor:
         else:
             self.profiles = profiles.profiles_old
         self.masses = self.__determine_profile_masses()
+        print(self.masses)
         self.central_h1 = self.__get_center_h1()
         self.mu_curve, self.mass_curve = self.__get_mu_mass_curve()
 
@@ -178,6 +180,7 @@ class Accretor:
         mu_upper, mass_upper = self.__get_mu_mass_curve_per_mass(self.masses[1])
 
         mass = np.unique(np.concatenate([mass_lower, mass_upper]))
+        mass = np.concatenate([mass[mass < self.mass], [self.mass]])
         mu_lower = np.interp(mass, mass_lower, mu_lower)
         mu_upper = np.interp(mass, mass_upper, mu_upper)
 
