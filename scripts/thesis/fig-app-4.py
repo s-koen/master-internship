@@ -100,7 +100,7 @@ fig, axs = plt.subplots(
     1,
     1,
     sharex=True,
-    figsize=set_size(side / 0.68 * 0.58, height=0.7),
+    figsize=set_size(side / 0.68 * 0.58, height=0.6),
     constrained_layout=True,
 )
 
@@ -243,7 +243,7 @@ plt.annotate(
     "original $\\mu$",
     xy=(1.375, 0.604196),
     xycoords="data",
-    xytext=(27, 0),
+    xytext=(22, 0),
     textcoords="offset points",
     arrowprops=dict(arrowstyle="-", linewidth=0.75, color="C9", zorder=-10),
     fontsize=8,
@@ -287,7 +287,7 @@ secax.set_xticks(
 )
 axs.set_xticks(
     [0, 0.09, ab.accretor_res.mass_profile[ab.accretor_res.index], 1, 1.35, 1.5],
-    ["0", "0.09", "0.75", "1", "1.35", "1.50"],
+    ["0", "0.09", "0.75", "1", "1.35", "1.5"],
 )
 
 

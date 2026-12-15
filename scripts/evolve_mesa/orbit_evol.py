@@ -124,6 +124,9 @@ def evolve_orbit(
     dRg_over_Rg = np.diff(Rg) / Rg[:-1]
     dln_Rg2_step_dt = (1 - (1 + dRg_over_Rg) ** (-2)) / np.maximum(dt, 1e-30)
 
+    I = Star.mass * Star.rg2 * Star.radius**2
+    dln_I_dt = np.diff(np.log(I)) / np.maximum(dt, 1e-30)
+
     # Initialize object to collect the computed orbital evolution data.
     Bin = Empty()
     Bin.age = [Star.age[nstart]]
@@ -182,12 +185,18 @@ def evolve_orbit(
         SP.radius = Star.radius[i]
         SP.dM_dt = Star.dM_dt[i]
         SP.dln_Rg2_dt = dln_Rg2_step_dt[i]
+
+        # TODO: TEST
+        # SP.dln_Rg2_dt = dln_Rg2_dt[i]
+
         # Take average values over stellar timestep for some quantities.
         SP.tconv = max(1e-6, 0.5 * (Star.tconv[i] + Star.tconv[i + 1]))
         SP.k_over_T_conv = 0.5 * (Star.k_over_T_conv[i] + Star.k_over_T_conv[i + 1])
         SP.m_cenv = 0.5 * (Star.m_cenv[i] + Star.m_cenv[i + 1])
         SP.rg2 = 0.5 * (Star.rg2[i] + Star.rg2[i + 1])
         SP.vwind = 0.5 * (Star.vwind[i] + Star.vwind[i + 1])
+
+        SP.dln_I_dt = dln_I_dt[i]
 
         # Compute approximate changes over stellar model timestep.
         dln_a_dt, de_dt, dspin_dt, dmcomp_dt, dj_dt, beta, eta, vw_over_vorb, f_conv = (
@@ -336,6 +345,7 @@ def evolve_orbit(
         * np.sqrt(1 - Bin.e**2)
     )
     Rg2 = Star.rg2_func(Bin.age) * 10 ** (2 * Star.logR_func(Bin.age))
+    Rg2 = Star.rg2_func(Bin.age)
     am_rot = Bin.m1 * Rg2 * Bin.spin1
     am_sum = am_orb + am_rot - Bin.amloss
     am_cons = abs(am_sum / am_sum[0] - 1.0).max()
@@ -403,7 +413,10 @@ def orbit_evol_eqs(a, e, spin, mcomp, SP, EvPars):
     )
 
     # Effects of evolutionary expansion.
-    dspin_dt -= SP.dln_Rg2_dt * spin
+    # dspin_dt -= SP.dln_Rg2_dt * spin
+    # TODO: CHECK
+
+    dspin_dt -= spin * SP.dln_I_dt
 
     f_conv = 1
     if EvPars.tide_model != None:
@@ -485,7 +498,8 @@ def wind_loss(a, e, spin, mcomp, SP, EvPars):
         if SP.m_cenv / SP.mass < 0.02:
             dj_dt_mb *= np.sqrt(50 * SP.m_cenv / SP.mass)
         dj_dt_rot = min(dj_dt_rot, dj_dt_mb)
-    dspin_dt = dj_dt_rot / mom_inerta - SP.dM_dt / SP.mass * spin
+    # dspin_dt = dj_dt_rot / mom_inerta - SP.dM_dt / SP.mass * spin
+    dspin_dt = dj_dt_rot / mom_inerta
 
     # Change in orbital and total angular momentum.
     dj_dt_orb = (
