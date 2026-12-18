@@ -197,7 +197,7 @@ plt.axvspan(
 )
 plt.ylim(0.6025, 0.6175)
 plt.xlim(0, 1.50)
-plt.axvspan(0, 0.09, color="C9", alpha=0.25)
+# plt.axvspan(0, 0.09, color="C9", alpha=0.25)
 
 plt.plot(
     [
@@ -251,17 +251,17 @@ plt.annotate(
     ha="left",
 )
 
-plt.annotate(
-    "He-core",
-    xy=(0.1, 0.61),
-    xycoords="data",
-    xytext=(30, 0),
-    textcoords="offset points",
-    arrowprops=dict(arrowstyle="-", linewidth=0.75, color="C9"),
-    fontsize=8,
-    va="center",
-    ha="center",
-)
+# plt.annotate(
+#     "He-core",
+#     xy=(0.1, 0.61),
+#     xycoords="data",
+#     xytext=(30, 0),
+#     textcoords="offset points",
+#     arrowprops=dict(arrowstyle="-", linewidth=0.75, color="C9"),
+#     fontsize=8,
+#     va="center",
+#     ha="center",
+# )
 
 
 def deg2rad(x):
@@ -286,8 +286,8 @@ secax.set_xticks(
     ["$-0.15$", "0", "0.60", "1", "1.35"],
 )
 axs.set_xticks(
-    [0, 0.09, ab.accretor_res.mass_profile[ab.accretor_res.index], 1, 1.35, 1.5],
-    ["0", "0.09", "0.75", "1", "1.35", "1.5"],
+    [0, ab.accretor_res.mass_profile[ab.accretor_res.index], 1, 1.35, 1.5],
+    ["0", "0.75", "1", "1.35", "1.5"],
 )
 
 

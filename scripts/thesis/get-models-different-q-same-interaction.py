@@ -71,8 +71,14 @@ def orbital_period(Mtot, a):
 
 bins = []
 
+
+# for r in grid.filter(q=0.7, R=592):
+#     plt.plot(r.age, r.rl_1)
+#     plt.plot(r.age, r.star_1_mass)
+
+
 qi = 0.9
-R = 575
+R = 577
 a_init = inv_roche_lobe(R, qi)
 star = get_star(m=1.5)
 
@@ -82,22 +88,19 @@ star, Options, q_init, a_init, e_init, Bins = call_evolution(
 bin = Bins[0]
 bins.append(bin)
 
+qi = 0.8
+R = 583
+a_init = inv_roche_lobe(R, qi)
+star = get_star(m=1.5)
+
+star, Options, q_init, a_init, e_init, Bins = call_evolution(
+    star, qi, a_init, simple_only=True
+)
+bin = Bins[0]
+bins.append(bin)
 
 qi = 0.7
-R = 580.55
-a_init = inv_roche_lobe(R, qi)
-star = get_star(m=1.5)
-
-star, Options, q_init, a_init, e_init, Bins = call_evolution(
-    star, qi, a_init, simple_only=True
-)
-bin = Bins[0]
-bins.append(bin)
-qi = 0.1
-
-
-qi = 0.7
-R = 582.55
+R = 584.75
 a_init = inv_roche_lobe(R, qi)
 star = get_star(m=1.5)
 
@@ -107,9 +110,8 @@ star, Options, q_init, a_init, e_init, Bins = call_evolution(
 bin = Bins[0]
 bins.append(bin)
 
-
-qi = 0.7
-R = 584.55
+qi = 0.6
+R = 585.6
 a_init = inv_roche_lobe(R, qi)
 star = get_star(m=1.5)
 
@@ -118,6 +120,30 @@ star, Options, q_init, a_init, e_init, Bins = call_evolution(
 )
 bin = Bins[0]
 bins.append(bin)
+
+qi = 0.5
+R = 585.85
+a_init = inv_roche_lobe(R, qi)
+star = get_star(m=1.5)
+
+star, Options, q_init, a_init, e_init, Bins = call_evolution(
+    star, qi, a_init, simple_only=True
+)
+bin = Bins[0]
+bins.append(bin)
+
+qi = 0.4
+R = 585.7
+a_init = inv_roche_lobe(R, qi)
+star = get_star(m=1.5)
+
+star, Options, q_init, a_init, e_init, Bins = call_evolution(
+    star, qi, a_init, simple_only=True
+)
+bin = Bins[0]
+bins.append(bin)
+
+
 
 plt.xlim(2272007173.3807726, 2272008432.5845537)
 plt.ylim(428.78786396019234,431.53982723508716)
@@ -145,3 +171,89 @@ for ll in l_u:
     print(ll,",")
 # %%
 
+bins = []
+
+
+# for r in grid.filter(q=0.7, R=592):
+#     plt.plot(r.age, r.rl_1)
+#     plt.plot(r.age, r.star_1_mass)
+
+
+qi = 0.9
+R = 577
+a_init = inv_roche_lobe(R, qi)
+star = get_star(m=1.5)
+
+star, Options, q_init, a_init, e_init, Bins = call_evolution(
+    star, qi, a_init, simple_only=True
+)
+bin = Bins[0]
+bins.append(bin)
+
+qi = 0.8
+R = 583
+a_init = inv_roche_lobe(R, qi)
+star = get_star(m=1.5)
+
+star, Options, q_init, a_init, e_init, Bins = call_evolution(
+    star, qi, a_init, simple_only=True
+)
+bin = Bins[0]
+bins.append(bin)
+
+qi = 0.7
+R = 584.75
+a_init = inv_roche_lobe(R, qi)
+star = get_star(m=1.5)
+
+star, Options, q_init, a_init, e_init, Bins = call_evolution(
+    star, qi, a_init, simple_only=True
+)
+bin = Bins[0]
+bins.append(bin)
+
+qi = 0.6
+R = 585.6
+a_init = inv_roche_lobe(R, qi)
+star = get_star(m=1.5)
+
+star, Options, q_init, a_init, e_init, Bins = call_evolution(
+    star, qi, a_init, simple_only=True
+)
+bin = Bins[0]
+bins.append(bin)
+
+qi = 0.5
+R = 585.85
+a_init = inv_roche_lobe(R, qi)
+star = get_star(m=1.5)
+
+star, Options, q_init, a_init, e_init, Bins = call_evolution(
+    star, qi, a_init, simple_only=True
+)
+bin = Bins[0]
+bins.append(bin)
+
+qi = 0.4
+R = 585.7
+a_init = inv_roche_lobe(R, qi)
+star = get_star(m=1.5)
+
+star, Options, q_init, a_init, e_init, Bins = call_evolution(
+    star, qi, a_init, simple_only=True
+)
+bin = Bins[0]
+bins.append(bin)
+
+
+
+plt.xlim(2272007173.3807726, 2272008432.5845537)
+# plt.ylim(428.78786396019234,431.53982723508716)
+
+for bin in bins:
+    plt.plot(bin.age, bin.m2)
+plt.plot(r.age, r.star_2_mass)
+plt.show()
+# %%
+
+577, 580, 583, 585, 586, 587

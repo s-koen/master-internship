@@ -71,10 +71,9 @@ def orbital_period(Mtot, a):
 
 gs = []
 
-for i in range(12,13):
-    gs.append(MesaGrid(f"/home/koen/master-internship/mesa-models/grid-convergence/grid-test-convergence-{i}-2026-12-11/"))
+for i in range(1,9):
+    gs.append(MesaGrid(f"/home/koen/master-internship/mesa-models/grid-convergence-2/offset-{i}-2026-12-14/"))
 
-g2 = MesaGrid(f"/home/koen/master-internship/mesa-models/grid-test-convergence-12-2026-12-14/", fresh=True)
 
 # %%
 qi = 0.9
@@ -90,16 +89,18 @@ bin = Bins[0]
 # %%
 fig, axs = plt.subplots(1, 1, sharex=True, figsize=set_size(column), constrained_layout=True)
 
-for g in gs:
+for i, g in enumerate(gs):
     for r in g.models:
-        plt.plot(r.age, r.binary_separation, zorder=100)
-        plt.scatter(r.age[0], r.binary_separation[0], zorder=100)
-        plt.plot(star.age[star.ntpagb:], r.sb.a[star.ntpagb:], linewidth=3, alpha=0.5)
+        if i in [0,6]:
+            plt.plot(r.age, r.binary_separation, zorder=100)
+            plt.scatter(r.age[0], r.binary_separation[0], zorder=100)
 
-for r in g2.models:
-    plt.plot(r.age, r.binary_separation, c="r", zorder=100)
-    plt.scatter(r.age[0], r.binary_separation[0], c="r", zorder=100)
-    plt.plot(star.age[star.ntpagb:], r.sb.a[star.ntpagb:], alpha=0.5, linewidth=3)
+plt.plot(star.age[star.ntpagb:], r.sb.a[star.ntpagb:], linewidth=3, alpha=0.5, c="C9")
+
+# for r in g2.models:
+#     plt.plot(r.age, r.binary_separation, c="r", zorder=100)
+#     plt.scatter(r.age[0], r.binary_separation[0], c="r", zorder=100)
+#     plt.plot(star.age[star.ntpagb:], r.sb.a[star.ntpagb:], alpha=0.5, linewidth=3)
 
 # star = get_star(m=2.3)
 # plt.plot(bin.age[star.ntpagb:], bin.a[star.ntpagb:], c="k")
@@ -244,28 +245,130 @@ fig, axs = plt.subplots(
 
 m = 2.3
 star = get_star(m=m)
-for r in g2.models:
-    axs[0].plot(r.age, r.binary_separation, c="k", zorder=1000)
-    axs[0].scatter(r.age[0], r.binary_separation[0], c="k", zorder=10000)
-    axs[0].plot(star.age, r.sb.a, c="C9")
-    axs[1].plot(star.age, r.sb.m2 - m * 0.9, c="C9")
-    axs[1].scatter(r.age[0], r.star_2_mass[0] - m * 0.9, c="k", zorder=10000)
-    axs[1].plot(r.age, r.star_2_mass - m * 0.9, c="k")
-    # plt.plot(star.age, r.sb.a)
+# for r in g2.models:
+#     axs[0].plot(r.age, r.binary_separation, c="k", zorder=1000)
+#     axs[0].scatter(r.age[0], r.binary_separation[0], c="k", zorder=10000)
+#     axs[0].plot(star.age, r.sb.a, c="C9")
+#     axs[1].plot(star.age, r.sb.m2 - m * 0.9, c="C9")
+#     axs[1].scatter(r.age[0], r.star_2_mass[0] - m * 0.9, c="k", zorder=10000)
+#     axs[1].plot(r.age, r.star_2_mass - m * 0.9, c="k")
+#     # plt.plot(star.age, r.sb.a)
+
+
+for i, g in enumerate(gs):
+    for r in g.models:
+        if i in [0,6]:
+            axs[1].plot(r.age, r.star_2_mass - m * 0.9, zorder=100)
+            axs[0].plot(r.age, r.binary_separation, zorder=100)
+            # axs[1].scatter(r.age[0], r.binary_separation[0], zorder=100)
+
+axs[0].plot(star.age[star.ntpagb:], r.sb.a[star.ntpagb:], linewidth=3, alpha=0.5, c="C9")
+axs[1].plot(star.age[star.ntpagb:], r.sb.m2[star.ntpagb:] - m * 0.9, linewidth=3, alpha=0.5, c="C9")
+
+
 
 axs[0].set_xlabel("TP--AGB age (yr)")
 axs[1].set_xlabel("TP--AGB age (yr)")
 axs[0].set_ylabel("a ($R_\\odot$)")
 axs[1].set_ylabel("$\\Delta M_\\textrm{acc}$ ($M_\\odot$)")
-axs[0].set_xlim(1860781676.0596232, 1861316727.1404862)
-axs[0].set_ylim(848.7943316478878, 900.0819922460126)
-axs[1].set_ylim(1e-6, 1e-2)
+axs[0].set_xlim(814230719.732537, 815643684.1518719)
+axs[0].set_ylim(1070, 1150)
+axs[1].set_ylim(1e-5, 0.25)
 axs[1].set_yscale("log")
 
 for ax in axs:
     ax.spines[["right", "top"]].set_visible(False)
 
 # plt.savefig("/home/koen/LaTeX-setup/plots/thesis-app-2.pgf", format="pgf")
+plt.show()
+plt.close()
+
+# %%
+fig, axs = plt.subplots(1, 1, sharex=True, figsize=set_size(thesis, height=0.8), constrained_layout=True)
+
+norm = plt.Normalize(1, 12)
+cmap = plt.cm.viridis
+# color = cmap(norm(x))
+
+
+
+for i, g in enumerate(gs):
+    for r in g.models:
+        
+        plt.plot(r.age, r.binary_separation, zorder=100, color=cmap(norm(i)))
+        plt.scatter(r.age[0], r.binary_separation[0], zorder=1000, color=cmap(norm(i)))
+
+plt.plot(star.age[star.ntpagb:], r.sb.a[star.ntpagb:], linewidth=1, c="k")
+
+# for r in g2.models:
+#     plt.plot(r.age, r.binary_separation, c="k", zorder=100)
+#     plt.scatter(r.age[0], r.binary_separation[0], c="k", zorder=100)
+#     plt.plot(star.age[star.ntpagb:], r.sb.a[star.ntpagb:], alpha=0.5, linewidth=3, c="C9")
+
+
+sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+sm.set_array([])
+
+# cbar = plt.colorbar(sm, ax=plt.gca())
+# cbar.set_label(r"label")
+
+# star = get_star(m=2.3)
+# plt.plot(bin.age[star.ntpagb:], bin.a[star.ntpagb:], c="k")
+plt.ylim(1145,1165)
+plt.xlim(814743622.3934373, 815602939.9758942)
+plt.ylim(1057.5704799225753, 1141.879880331694)
+
+
+
+axs.spines[["right", "top"]].set_visible(False)
+plt.xlabel("Age (yr)")
+plt.ylabel("$a$ ($R_\\odot$)")
+plt.savefig("/home/koen/LaTeX-setup/plots/w41-3.pgf", format="pgf")
+plt.show()
+plt.close()
+
+# %%
+
+fig, axs = plt.subplots(1, 1, sharex=True, figsize=set_size(thesis, height=0.8), constrained_layout=True)
+
+norm = plt.Normalize(1, 12)
+cmap = plt.cm.viridis
+# color = cmap(norm(x))
+
+
+
+for i, g in enumerate(gs):
+    for r in g.models:
+        
+        plt.plot(r.age, r.binary_separation, zorder=100, color=cmap(norm(i)))
+        plt.scatter(r.age[0], r.binary_separation[0], zorder=1000, color=cmap(norm(i)))
+
+plt.plot(star.age[star.ntpagb:], r.sb.a[star.ntpagb:], linewidth=1, c="k")
+
+# for r in g2.models:
+#     plt.plot(r.age, r.binary_separation, c="k", zorder=100)
+#     plt.scatter(r.age[0], r.binary_separation[0], c="k", zorder=100)
+#     plt.plot(star.age[star.ntpagb:], r.sb.a[star.ntpagb:], alpha=0.5, linewidth=3, c="C9")
+
+
+sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+sm.set_array([])
+
+# cbar = plt.colorbar(sm, ax=plt.gca())
+# cbar.set_label(r"label")
+
+# star = get_star(m=2.3)
+# plt.plot(bin.age[star.ntpagb:], bin.a[star.ntpagb:], c="k")
+plt.ylim(1145,1165)
+plt.xlim(813685517.5670736, 814598207.8674501)
+plt.ylim(1133.4481765716869, 1158)
+
+
+
+axs.spines[["right", "top"]].set_visible(False)
+plt.xlabel("Age (yr)")
+plt.ylabel("$a$ ($R_\\odot$)")
+plt.savefig("/home/koen/LaTeX-setup/plots/w41-2.pgf", format="pgf")
 plt.show()
 plt.close()
 
