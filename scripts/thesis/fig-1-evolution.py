@@ -376,7 +376,8 @@ plt.close()
 # %%
 
 
-for r in g.filter(m=1.5, R=575):
+q = 0.9
+for r in grid.filter(q=q, R=577):
     pass
 
 star = get_star(m=1.5)
@@ -395,7 +396,7 @@ fig, axs = plt.subplots(
 for i in range(2):
     # axs 0 -- r
     axs[0, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6,
+        (-star.age[star.ntpagb] + r.age) / 1e6 - 0.00024,
         r.R,
         c=scolors[0],
         zorder=1000,
@@ -403,7 +404,7 @@ for i in range(2):
     )
 
     axs[0, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         10 ** star.log_R[star.age < r.age[0]],
         c=scolors[0],
         zorder=1000,
@@ -412,14 +413,14 @@ for i in range(2):
 
     # rl
     axs[0, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6,
+        (-star.age[star.ntpagb] + r.age) / 1e6 - 0.00024,
         r.rl_1,
         c=scolors[1],
         zorder=1000,
         linewidth=1,
     )
     axs[0, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         roche_lobe(star.mass[star.age < r.age[0]] / r.sb.m2[star.age < r.age[0]])
         * r.sb.a[star.age < r.age[0]],
         c=scolors[1],
@@ -430,7 +431,7 @@ for i in range(2):
     # binary separation
 
     axs[0, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6,
+        (-star.age[star.ntpagb] + r.age) / 1e6 - 0.00024,
         r.binary_separation,
         c=scolors[2],
         zorder=1000,
@@ -438,7 +439,7 @@ for i in range(2):
     )
 
     axs[0, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         r.sb.a[star.age < r.age[0]],
         c=scolors[2],
         zorder=1000,
@@ -456,28 +457,28 @@ for i in range(2):
     constant = L_sun / (c * v_exp) * year / M_sun
 
     axs[1, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         constant * 10 ** star.log_L[star.age < r.age[0]],
         c=scolors[2],
         linewidth=1,
     )
 
     axs[1, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6,
+        (-star.age[star.ntpagb] + r.age) / 1e6 - 0.00024,
         constant * 10**r.log_L,
         c=scolors[2],
         linewidth=1,
     )
 
     axs[1, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6,
+        (-star.age[star.ntpagb] + r.age) / 1e6 - 0.00024,
         10**r.quasi_adiabatic_Mdot,
         c=scolors[3],
         linewidth=1,
     )
 
     axs[1, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         10 ** star.log_Mdot_crit[star.age < r.age[0]],
         c=scolors[3],
         linewidth=1,
@@ -486,7 +487,7 @@ for i in range(2):
     axs[1, i].set_yscale("log")
 
     axs[1, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6,
+        (-star.age[star.ntpagb] + r.age) / 1e6 - 0.00024,
         10**r.log_abs_mdot,
         c=scolors[0],
         zorder=1000,
@@ -494,7 +495,7 @@ for i in range(2):
     )
 
     axs[1, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         star.Mdot[star.age < r.age[0]],
         c=scolors[0],
         zorder=1000,
@@ -503,14 +504,14 @@ for i in range(2):
 
     # axs 2 -- m1
     axs[2, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6,
+        (-star.age[star.ntpagb] + r.age) / 1e6 - 0.00024,
         r.star_1_mass,
         c=scolors[0],
         zorder=1000,
         linewidth=1,
     )
     axs[2, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         star.mass[star.age < r.age[0]],
         c=scolors[0],
         zorder=1000,
@@ -519,21 +520,21 @@ for i in range(2):
 
     # m2
     axs[2, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6,
+        (-star.age[star.ntpagb] + r.age) / 1e6 - 0.00024,
         r.star_2_mass,
         c=scolors[1],
         zorder=1000,
         linewidth=1,
     )
     axs[2, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         r.sb.m2[star.age < r.age[0]],
         c="w",
         zorder=0,
         linewidth=5,
     )
     axs[2, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         r.sb.m2[star.age < r.age[0]],
         c="w",
         zorder=10,
@@ -541,7 +542,7 @@ for i in range(2):
     )
 
     axs[2, i].plot(
-        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6 - 0.00024,
         r.sb.m2[star.age < r.age[0]],
         c=scolors[1],
         zorder=1000,
@@ -550,7 +551,7 @@ for i in range(2):
 
 
 axs[1, 1].plot(
-    (r.age - star.age[star.ntpagb]) / 1e6,
+    (r.age - star.age[star.ntpagb]) / 1e6 - 0.00024,
     10**r.lg_mtransfer_rate,
     linestyle=(0, (4, 4.5)),
     linewidth=1,
@@ -705,7 +706,7 @@ axs[0, 1].set_xticks(
     [
         "$-750$",
         "$0$",
-        f"${(1.2188+0.00002 - (1.218+0.00065)) * 1e6:.0f}$",
+        f"$175$",
         "$750$",
     ],
 )
@@ -914,7 +915,7 @@ axs[2, 0].annotate(
 )
 
 axs[1, 1].annotate(
-    "$\\dot{M}_\\textrm{RLOF}$",
+    "RLOF",
     xy=(1.21845, 0.2e-9),
     xycoords="data",
     xytext=(-15, 0),
@@ -943,8 +944,25 @@ axs[0, 0].set_ylabel("$R$ ($R_\\odot$)")
 axs[1, 0].set_ylabel("$|\\dot{M}|_\\textrm{donor}$ ($M_\\odot$ yr$^{-1}$)")
 axs[2, 0].set_ylabel("$M$ ($M_\\odot$)")
 axs[2, 0].set_xlabel("TP--AGB age (Myr)")
-axs[2, 1].set_xlabel("RLOF age (yr)")
+axs[2, 1].set_xlabel("Time since RLOF (yr)")
 plt.savefig("/home/koen/LaTeX-setup/plots/thesis-2-2.pgf", format="pgf")
 plt.show()
 plt.close()
+# %%
+
+a = r.sb.a[~np.isnan(r.sb.a)][1000]
+roche_lobe(star.mass[1000] / r.sb.m2[1000]) * a
+# %%
+
+r.star_1_mass[0]
+# %%
+plt.plot(star.age[star.ntpagb :], star.m_env[star.ntpagb :])
+plt.show()
+
+# %%
+
+r.sb.a[star.ntpagb]
+# %%
+
+r.s
 # %%

@@ -40,6 +40,7 @@
 \RequirePackage[T1]{fontenc}
 \renewcommand{\normalsize}{\fontsize{9}{12}\selectfont}
 \RequirePackage[bitstream-charter]{mathdesign}
+\RequirePackage[scaled=0.97]{inconsolata}
 \RequirePackage[letterspace=0,nopatch=footnote]{microtype}
 % Make sure that the most used text formatting commands use the Open Sans font
 % as well.
@@ -352,7 +353,7 @@
 
 \hypersetup{
 	colorlinks=true,
-	linkcolor=black,
+	linkcolor=.,
 	filecolor=ladybug,
 	urlcolor=maroon,
 	citecolor=ladybug

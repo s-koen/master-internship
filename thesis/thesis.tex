@@ -39,56 +39,11 @@
 \maketitle
 \cleardoublepage
 
-\tableofcontents
-
-\section{Problem 1}
-
-I use an interpolation method to find the accretor \(\mu \) profile based on
-detailed MESA simulations from single MS stars.
-
-However, in this method, I forgot to clip the final mass profile to the mass of
-the interpolated accretor.
-
-For example, when interpolate the profiles of a 1.3 and \(1.4\; M_\odot \) star to find the
-profile of a \(1.35 M\;_\odot \) star, I would interpolate the values between \(m=0\; M_\odot \) and \(m=1.3\; M_\odot \)
-and use the last value of the \(1.3\; M_\odot \) model and the profile of the \(1.4\; M_\odot \) model to interpolate
-the \(\mu \) profile between \(1.3\; M_\odot \) and \(1.4\; M_\odot \).
-However, in this process, I would
-always create the profile up to the maximum mass of the heaviest star.
-
-I should have then clipped it to the accretor mass of \(1.35\; M_\odot \), but I forgot to do this.
-
-This means, generally, that I ever so slightly underestimated the final enrichment because there is
-generally less mixing mass.
-However, because I use a fine accretor sampling of \(0.1 M_\odot \), the errors are
-quite small.
-
-I still think it is important to re-simulate everything, especially the simple binary grid that I use for the
-population study.
-This will take a few days, but it is not difficult.
-
-I have already fixed the core responsible and you can see it working in the figure in section 2.5.
-
-\section{Problem 2}
-
-This is arguably a bigger problem, but I do not fully understand why the differences are so big.
-
-To make a nice figure showing the agreement between the simple binary prediction and the detailed MESA simulation I
-was surprised by the quite large discrepancy.
-\begin{figure}[ht]
-	\centering
-	\incplot{w41-2}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\incplot{w41-3}
-\end{figure}
-
-\begin{figure}[ht]
-	\centering
-	\incplot{w41-1}
-\end{figure}
+{
+	\hypersetup{hidelinks}
+	\tableofcontents
+}
+\newpage
 
 % Main chapters
 \input{chapters/introduction}

@@ -26,9 +26,9 @@ single_star_masses = np.array(
     dtype=float,
 )
 
-Rs = np.array([593.25, 593.50, 593.75, 594.25, 594.50])
+Rs = np.array([595, 595.5, 596, 596.5, 597, 597.5, 598, 598.5, 599, 599.5, 600])
 
-qs = np.array([0.45])
+qs = np.array([0.40])
 epss = np.array([0.1])
 
 mass_transfer_beta = np.array([1 - 0.1 / 0.9])

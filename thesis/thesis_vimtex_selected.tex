@@ -1,0 +1,43 @@
+
+\documentclass[twoside, openright]{thesiscls}
+
+\usepackage[british,UKenglish]{babel}
+
+\newcommand\subdir{/home/koen/LaTeX-setup/}
+\usepackage{\subdir/LaTeX-files/aastex}
+\usepackage{natbib}
+\bibliographystyle{\subdir/LaTeX-files/astroads.bst}
+
+% -----------------------------------------------------------------------------
+%                                    METADATA
+% -----------------------------------------------------------------------------
+
+\title{Template for your thesis}
+\subtitle{A guided outline for writing a thesis about your research}
+\supertitle{Master thesis Physics and Astronomy}
+\institute{Institute for Mathematics, Astrophysics and Particle Physics (IMAPP)}
+
+\addnameleft{Koen Essers}{Author}
+\addnameright{dr. Onno Pols}{Supervisor \& First Assessor}
+\addnameright{dr. Lieke van Son}{Second Assessor}
+
+\date{\today}
+
+\coverabstract{
+    In the abstract, you summarise your thesis in a single paragraph.
+    This summary should be to the point, and it should include the result
+    of your work.
+}
+
+% -----------------------------------------------------------------------------
+%                                  DOCUMENT
+% -----------------------------------------------------------------------------
+
+\begin{document}
+We use the 1D stellar-evolution code \texttt{MESA }
+\citep[version \texttt{r23.05.01};][]{paxton2010,paxton2013,paxton2015,paxton2017, paxton2019,jermyn2022}
+, installed using \texttt{MESA SDK}
+\citep[version \texttt{21.4.1} for Linux;][]{townsend2021}, to simulate TP--AGB stars with masses between \(1.0\) and \(3.0\; M_\odot \).
+
+Testing testing
+\end{document}

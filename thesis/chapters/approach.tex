@@ -5,21 +5,23 @@ For theoretical internships, this can for example be related to approximations, 
 
 \section{Detailed Single Star TP--AGB Models}
 
-We use the 1D stellar-evolution code \texttt{MESA }
-\citep[version r23.05.01;][]{paxton2010,paxton2013,paxton2015,paxton2017, paxton2019,jermyn2022}
-for all models.
-We used \texttt{MESA SDK}
-\citep[version 21.4.1 for Linux;][]{townsend2021} to install \texttt{MESA}.
+We use the 1D stellar-evolution code \texttt{MESA}
+\citep[version \texttt{r23.05.01};][]{paxton2010,paxton2013,paxton2015,paxton2017,paxton2019,jermyn2022},
+installed with the \texttt{MESA} Software Development Kit
+\citep[version \texttt{21.4.1} for Linux;][]{townsend2021},
+to simulate the evolution of stars from the zero-age main sequence until the end of the TP--AGB phase.
+
+\subsection{Initial Quantities}
+
+Our models adopt a sub-solar initial metallicity of \([\mathrm{Fe}/\mathrm{H}] = -0.4\), equivalent to \(Z \approx 0.005574\).
+This value represents the mean metallicity of a sample of confirmed barium dwarfs compiled from several studies
+\citep{luck1991,edvardsson1993,north1994,pereira2003,bensby2013,karinkuzhi2014a,karinkuzhi2014b,escorza2019}.
+The initial helium mass fraction follows the standard \texttt{MESA} prescription, \(Y = 0.24 + 2Z \approx 0.2511\), while the abundances of the remaining elements are solar-scaled values adopted from \citet{asplund2009}.
+We consider initial stellar masses between \(1.0\) and \(3.0\,M_\odot\), sampled in increments of \(0.1\,M_\odot\).
+This mass range is motivated by the observed mass distribution of barium dwarfs \citep{bensby2018,escorza2019,north2020,escorza2023}.
+However, the observed distribution is likely affected by observational selection effects, which may cause more massive, hotter barium dwarfs to be underrepresented, as they are particularly difficult to identify \citep[see][]{escorza2019}.
+
 \subsection{Physics}
-
-\citet{asplund2009} initial abundances.
-
-Metallicity of \([\text{Fe} / \text{H} ] = -0.4 \implies Z \approx 0.00557\) based on abundances of barium dwarfs
-from \citep{luck1991, edvardsson1993, north1994, pereira2003, bensby2013,karinkuzhi2014a,karinkuzhi2014b,escorza2019}
-We use the default \texttt{MESA} initial helium fraction.
-
-We simulate stars with masses between \(1\; M_\odot \) and \(3\; M_\odot \), based on the IMF and
-relatively low masses of observed barium dwarfs (due to observational biases).
 
 We use the \texttt{auto\_extend\_net} option to determine the nuclear network for evolutionary phases up to and including the E--AGB.
 We use the \texttt{c13.net} nuclear network for the TP--AGB.

@@ -60,6 +60,11 @@ import mesa_reader as mr
 from scripts.general_utils.mesa_grid_2 import MesaGrid, SimpleBinary
 from cmap import Colormap
 
+from scripts.evolve_mesa.constants import *
+
+const = Constants()
+
+
 # %%
 
 grid = MesaGrid("/home/koen/master-internship/mesa-models/grid-M-R-2026-11-02/")
@@ -83,9 +88,43 @@ grid.merge(grid2)
 grid.merge(grid3)
 grid.merge(grid4)
 # %%
-fig, axs = plt.subplots(
-    1, 2, sharex=True, figsize=set_size(thesis, height=0.5), constrained_layout=True
-)
+fig = plt.figure(figsize=set_size(thesis, height=0.5), constrained_layout=True)
+
+
+def omega_Kep(Mtot, a):
+    """
+    Orbital (circular) angular velocity [1/s].
+
+        Args:
+        Mtot = binary mass [Msun]
+        a = semi-major axis [Rsun]
+    """
+    omega = np.sqrt(const.G * (Mtot * const.Msun) / (a * const.Rsun) ** 3)
+    return omega
+
+
+def orbital_period(Mtot, a):
+    """
+    Orbital period [d] from Kepler's 3rd law.
+
+        Args:
+        Mtot = binary mass [Msun]
+        a = semi-major axis [Rsun]
+    """
+    P = 2 * np.pi / omega_Kep(Mtot, a)
+    P_days = P / const.day
+    return P_days
+
+
+gs = fig.add_gridspec(3, 2, width_ratios=[1, 1])
+
+ax0 = fig.add_subplot(gs[:, 0])
+
+ax1 = fig.add_subplot(gs[0, 1])
+ax2 = fig.add_subplot(gs[1, 1], sharex=ax1)
+ax3 = fig.add_subplot(gs[2, 1], sharex=ax1)
+
+axs = [ax0, ax1, ax2, ax3]
 
 
 star = get_star(m=1.5)
@@ -140,7 +179,8 @@ for r in grid.filter(q=q, R=577):
         c=color,
         linewidth=1,
     )
-    axs[0].scatter(2.272008e9 + 2.5, 501.5, c=color, zorder=1e6, s=15)
+    axs[0].scatter(2.272008e9 + 4.8, 501.5, c=color, zorder=1e6, s=15)
+
 
 q = 0.8
 for r in grid.filter(q=q, R=587):
@@ -164,6 +204,7 @@ for r in grid.filter(q=q, R=587):
         linewidth=1,
     )
     axs[0].scatter(2.2720079e9 + 89.2, 483.6, c=color, zorder=1e6, s=15)
+
 
 q = 0.7
 for r in grid.filter(q=q, R=587):
@@ -209,7 +250,7 @@ for r in grid.filter(q=q, R=590):
         c=color,
         linewidth=1,
     )
-    axs[0].scatter(2.27200794e9 + 1.6, 413.8, c=color, zorder=1e6, s=15)
+    axs[0].scatter(2.27200794e9 - 1.2, 413.8, c=color, zorder=1e6, s=15)
 
 q = 0.55
 for r in grid.filter(q=q, R=593):
@@ -232,7 +273,7 @@ for r in grid.filter(q=q, R=593):
         c=color,
         linewidth=1,
     )
-    axs[0].scatter(2.27200793e9 + 1.6, 388.9, c=color, zorder=1e6, s=15)
+    axs[0].scatter(2.27200793e9, 388.9, c=color, zorder=1e6, s=15)
 
 q = 0.5
 for r in grid.filter(q=q, R=592):
@@ -255,7 +296,7 @@ for r in grid.filter(q=q, R=592):
         c=color,
         linewidth=1,
     )
-    axs[0].scatter(2.27200792e9 + 0.9, 354.8, c=color, zorder=1e6, s=15)
+    axs[0].scatter(2.27200792e9 - 3.2, 354.8, c=color, zorder=1e6, s=15)
 
 R = 593.75
 minn = len(r.age) - 15
@@ -324,11 +365,11 @@ for r in grid.filter(q=q, R=R):
         c=color,
         linewidth=1,
     )
-    axs[0].scatter(2.2720079e9 + 2.4, 274.16, c=color, zorder=1e6, s=15)
+    axs[0].scatter(2.2720079e9 - 1.6, 274.16, c=color, zorder=1e6, s=15)
 
 
 axs[0].scatter(2.2720078e9 + 30, 430, c="C9", zorder=1e6, s=15)
-axs[0].set_xlim(2272007577.0286903, 2272008488.1528425)
+axs[0].set_xlim(2.2720078e9 + 30 - 500, 2.2720078e9 + 30 + 600)
 axs[0].set_ylim(180, 1800)
 # plt.xlim(2272007726.4529924, 2272008004.4578485)
 # plt.ylim(281.51111770082645, 545.4733514403979)
@@ -342,20 +383,215 @@ axs[0].plot(
     linewidth=1,
 )
 
+
+for i, (q, R) in enumerate(
+    zip(
+        [0.40, 0.45, 0.5, 0.55, 0.6, 0.7, 0.8, 0.9][::-1],
+        [595.5, 593.75, 592, 593, 590, 587, 587, 577][::-1],
+    )
+):
+    for r in grid.filter(q=q, R=R):
+        color = cmap(norm(q))
+        if r.params["R"] != R:
+            continue
+
+        ind = r.envelope_mass > 0.5
+        ind2 = np.argmin(r.R[ind])
+        axs[1].plot(
+            (r.star_2_mass / r.star_1_mass)[ind2:],
+            (r.R / r.rl_1)[ind2:],
+            c=color,
+            linewidth=1,
+        )
+        axs[2].plot(
+            (r.star_2_mass / r.star_1_mass), (r.period_days), c=color, linewidth=1
+        )
+        axs[2].plot(
+            (r.sb.m2 / star.mass)[star.age <= r.age[0]],
+            (orbital_period(r.sb.m2 + star.mass, r.sb.a))[star.age <= r.age[0]],
+            c=color,
+            linewidth=1,
+        )
+        # axs[3].plot((r.sb.m2 / star.mass)[star.age <= r.age[0]], r.sb.m2[star.age <= r.age[0]], c=color, linewidth=1)
+        axs[3].plot(
+            (r.star_2_mass / r.star_1_mass)[ind2:],
+            (
+                (10**r.lg_mstar_dot_1 - 10**r.lg_wind_mdot_1 / (1 - r.beta_accretion))
+                / 10**r.lg_mstar_dot_1
+            )[ind2:],
+            c=color,
+            linewidth=1,
+        )
+
+axs[1].set_ylabel("$R_\\textrm{d} / R_\\textrm{RL}$")
+axs[2].set_ylabel("$P_\\textrm{orb}$ (days)")
+axs[2].set_ylim(1700, 6000)
+axs[3].set_ylabel("$\dot{M}_\\textrm{d;RLOF} / \dot{M}_\\textrm{d;tot}$")
+
+textx = 2.2720082e9 - 45 + 190
+
 axs[0].text(
-    2.2720082e9 + 30,
-    1000,
-    "test",
+    textx,
+    1022,
+    "$\phantom{0.90}$",
     fontsize=8,
-    bbox=dict(boxstyle="square", ec="w", fc="w", pad=0),
+    bbox=dict(boxstyle="square", ec="w", fc="w", pad=0.3),
     ha="center",
+    va="center",
+    zorder=1000,
+)
+
+axs[0].text(textx, 1022, "$0.50$", fontsize=8, ha="center", va="center", zorder=1001)
+
+axs[0].text(textx, 1140, "$0.55$", fontsize=8, ha="center", va="center", zorder=1001)
+axs[0].text(
+    textx,
+    1140,
+    "$\phantom{0.90}$",
+    fontsize=8,
+    bbox=dict(boxstyle="square", ec="w", fc="w", pad=0.3),
+    ha="center",
+    va="center",
+    zorder=1000,
+)
+
+axs[0].text(textx, 1260, "$0.60$", fontsize=8, ha="center", va="center", zorder=1001)
+axs[0].text(
+    textx,
+    1260,
+    "$\phantom{0.90}$",
+    fontsize=8,
+    bbox=dict(boxstyle="square", ec="w", fc="w", pad=0.3),
+    ha="center",
+    va="center",
+    zorder=1000,
+)
+
+axs[0].text(textx, 1410, "$0.70$", fontsize=8, ha="center", va="center", zorder=1001)
+axs[0].text(
+    textx,
+    1410,
+    "$\phantom{0.90}$",
+    fontsize=8,
+    bbox=dict(boxstyle="square", ec="w", fc="w", pad=0.3),
+    ha="center",
+    va="center",
+    zorder=1000,
+)
+
+axs[0].text(textx, 1540, "$0.80$", fontsize=8, ha="center", va="center", zorder=1001)
+axs[0].text(
+    textx,
+    1540,
+    "$\phantom{0.90}$",
+    fontsize=8,
+    bbox=dict(boxstyle="square", ec="w", fc="w", pad=0.3),
+    ha="center",
+    va="center",
+    zorder=1000,
+)
+
+axs[0].text(textx, 1680, "$0.90$", fontsize=8, ha="center", va="center", zorder=1001)
+axs[0].text(
+    textx,
+    1680,
+    "$\phantom{0.90}$",
+    fontsize=8,
+    bbox=dict(boxstyle="square", ec="w", fc="w", pad=0.3),
+    ha="center",
+    va="center",
+    zorder=1000,
+)
+
+
+axs[0].text(
+    8050 + 2.272e9, 738, "$q=0.40$", fontsize=8, ha="center", va="center", zorder=1001
+)
+
+axs[0].text(
+    textx - 130, 890, "$q=0.45$", fontsize=8, ha="center", va="center", zorder=1001
+)
+
+
+for ax in axs[1:-1]:
+    ax.tick_params(labelbottom=False)
+
+labels = ["(a)", "(b)", "(c)", "(d)"]
+for label, ax in zip(labels, axs):
+    ax.spines[["right", "top"]].set_visible(False)
+    if label != "(a)":
+        ax.text(0.025, 0.95, label, transform=ax.transAxes, ha="left", va="top")
+
+
+axs[0].text(0.025, 0.985, "(a)", transform=axs[0].transAxes, ha="left", va="top")
+
+
+ref = 2.2720078e9 + 30
+
+
+axs[0].annotate(
+    "Donor",
+    xy=(ref - 450, 365),
+    xycoords="data",
+    xytext=(10, -15),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
     va="center",
 )
 
-for ax in axs:
-    ax.spines[["right", "top"]].set_visible(False)
-plt.xlabel("")
-plt.ylabel("")
+axs[0].annotate(
+    "Roche lobe",
+    xy=(ref - 450, 450),
+    xycoords="data",
+    xytext=(10, 15),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
+axs[0].annotate(
+    "Binary separation",
+    xy=(ref - 450, 950),
+    xycoords="data",
+    xytext=(10, -15),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
+
+axs[1].axhline(1, c="C9", linewidth=0.75, zorder=-10000)
+
+axs[0].set_ylabel("$R$ ($R_\\odot$)")
+axs[0].set_xticks(
+    [ref - 400, ref - 200, ref, ref + 68, ref + 175, ref + 400, ref + 600],
+    ["$-400$", "$-200$", "0", "68", "175", "400", "600"],
+)
+axs[0].set_xlabel("Time since RLOF (yr)")
+axs[3].set_xlabel("$q$ ($M_\\textrm{a} / M_\\textrm{d}$)")
+
+
 plt.savefig("/home/koen/LaTeX-setup/plots/thesis-q.pgf", format="pgf")
 plt.show()
 plt.close()
@@ -686,4 +922,14 @@ plt.xlim(2272006866.0677795, 2272008935.370652)
 plt.ylim(0.008000096601750951, 1154.1398743282723)
 plt.yscale("log")
 plt.show()
+# %%
+plt.plot(
+    r.star_2_mass / r.star_1_mass,
+    (10**r.lg_mstar_dot_1 - 10**r.lg_wind_mdot_1 / (1 - r.beta_accretion))
+    / 10**r.lg_mstar_dot_1,
+)
+# plt.plot(r.star_2_mass / r.star_1_mass,  )
+plt.show()
+# %%
+r.bulk_names
 # %%
