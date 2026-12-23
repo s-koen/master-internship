@@ -72,16 +72,23 @@ def roche_lobe(q):
 
 
 g = MesaGrid("/home/koen/master-internship/mesa-models/grid-M-R-2026-11-02/")
-g2 = MesaGrid("/home/koen/master-internship/mesa-models/grid-M-R-low-2026-11-15/")
-g.merge(g2)
-
-
+# g = MesaGrid("/home/koen/master-internship/mesa-models/grid-different-q-2026-12-13/")
+# g2 = MesaGrid("/home/koen/master-internship/mesa-models/grid-M-R-low-2026-11-15/")
+# g.merge(g2)
+#
+#
 data = mr.MesaData(
     "/home/koen/master-internship/mesa-models/single-stars/z0.00557/wd/M1.500/LOGS/postAGB/history.data"
 )
 
 
 # %%
+
+for r in g.filter(R=575, q=0.9):
+    pass
+
+
+star = get_star(m=1.5)
 
 fig, axs = plt.subplots(
     3,
@@ -114,14 +121,14 @@ axs[0].plot(
     zorder=1000,
     linewidth=1,
 )
-axs[0].plot(
-    (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
-    roche_lobe(star.mass[star.age < r.age[0]] / r.sb.m2[star.age < r.age[0]])
-    * r.sb.a[star.age < r.age[0]],
-    c=redimpact,
-    zorder=1000,
-    linewidth=1,
-)
+# axs[0].plot(
+#     (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+#     roche_lobe(star.mass[star.age < r.age[0]] / r.sb.m2[star.age < r.age[0]])
+#     * r.sb.a[star.age < r.age[0]],
+#     c=redimpact,
+#     zorder=1000,
+#     linewidth=1,
+# )
 
 # axs 1 -- mdot
 
@@ -210,13 +217,13 @@ axs[2].plot(
     zorder=1000,
     linewidth=1,
 )
-axs[2].plot(
-    (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
-    r.sb.m2[star.age < r.age[0]],
-    c=redimpact,
-    zorder=1000,
-    linewidth=1,
-)
+# axs[2].plot(
+#     (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+#     r.sb.m2[star.age < r.age[0]],
+#     c=redimpact,
+#     zorder=1000,
+#     linewidth=1,
+# )
 
 # background
 
@@ -362,7 +369,7 @@ axs[0].set_ylabel("$R$ ($R_\\odot$)")
 axs[1].set_ylabel("$\\dot{M}$ ($M_\\odot$ yr$^{-1}$)")
 axs[2].set_ylabel("$M$ ($M_\\odot$)")
 axs[2].set_xlabel("TP--AGB age (Myr)")
-plt.savefig("/home/koen/LaTeX-setup/plots/thesis-1.pgf", format="pgf")
+# plt.savefig("/home/koen/LaTeX-setup/plots/thesis-1.pgf", format="pgf")
 plt.show()
 plt.close()
 
@@ -388,13 +395,17 @@ fig, axs = plt.subplots(
 for i in range(2):
     # axs 0 -- r
     axs[0, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6, r.R, c="k", zorder=1000, linewidth=1
+        (-star.age[star.ntpagb] + r.age) / 1e6,
+        r.R,
+        c=scolors[0],
+        zorder=1000,
+        linewidth=1,
     )
 
     axs[0, i].plot(
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         10 ** star.log_R[star.age < r.age[0]],
-        c="k",
+        c=scolors[0],
         zorder=1000,
         linewidth=1,
     )
@@ -403,7 +414,7 @@ for i in range(2):
     axs[0, i].plot(
         (-star.age[star.ntpagb] + r.age) / 1e6,
         r.rl_1,
-        c=redimpact,
+        c=scolors[1],
         zorder=1000,
         linewidth=1,
     )
@@ -411,7 +422,7 @@ for i in range(2):
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         roche_lobe(star.mass[star.age < r.age[0]] / r.sb.m2[star.age < r.age[0]])
         * r.sb.a[star.age < r.age[0]],
-        c=redimpact,
+        c=scolors[1],
         zorder=1000,
         linewidth=1,
     )
@@ -421,7 +432,7 @@ for i in range(2):
     axs[0, i].plot(
         (-star.age[star.ntpagb] + r.age) / 1e6,
         r.binary_separation,
-        c=redimpact,
+        c=scolors[2],
         zorder=1000,
         linewidth=1,
     )
@@ -429,7 +440,7 @@ for i in range(2):
     axs[0, i].plot(
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         r.sb.a[star.age < r.age[0]],
-        c=redimpact,
+        c=scolors[2],
         zorder=1000,
         linewidth=1,
     )
@@ -447,35 +458,28 @@ for i in range(2):
     axs[1, i].plot(
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         constant * 10 ** star.log_L[star.age < r.age[0]],
-        c=redimpact,
+        c=scolors[2],
         linewidth=1,
     )
 
     axs[1, i].plot(
         (-star.age[star.ntpagb] + r.age) / 1e6,
         constant * 10**r.log_L,
-        c=redimpact,
+        c=scolors[2],
         linewidth=1,
     )
 
     axs[1, i].plot(
         (-star.age[star.ntpagb] + r.age) / 1e6,
         10**r.quasi_adiabatic_Mdot,
-        c=redimpact,
-        linewidth=1,
-    )
-
-    axs[1, i].plot(
-        (-star.age[star.ntpagb] + r.age) / 1e6,
-        10**r.quasi_adiabatic_Mdot,
-        c=redimpact,
+        c=scolors[3],
         linewidth=1,
     )
 
     axs[1, i].plot(
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         10 ** star.log_Mdot_crit[star.age < r.age[0]],
-        c=redimpact,
+        c=scolors[3],
         linewidth=1,
     )
 
@@ -484,7 +488,7 @@ for i in range(2):
     axs[1, i].plot(
         (-star.age[star.ntpagb] + r.age) / 1e6,
         10**r.log_abs_mdot,
-        c="k",
+        c=scolors[0],
         zorder=1000,
         linewidth=1,
     )
@@ -492,7 +496,7 @@ for i in range(2):
     axs[1, i].plot(
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         star.Mdot[star.age < r.age[0]],
-        c="k",
+        c=scolors[0],
         zorder=1000,
         linewidth=1,
     )
@@ -501,14 +505,14 @@ for i in range(2):
     axs[2, i].plot(
         (-star.age[star.ntpagb] + r.age) / 1e6,
         r.star_1_mass,
-        c="k",
+        c=scolors[0],
         zorder=1000,
         linewidth=1,
     )
     axs[2, i].plot(
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         star.mass[star.age < r.age[0]],
-        c="k",
+        c=scolors[0],
         zorder=1000,
         linewidth=1,
     )
@@ -517,14 +521,29 @@ for i in range(2):
     axs[2, i].plot(
         (-star.age[star.ntpagb] + r.age) / 1e6,
         r.star_2_mass,
-        c=redimpact,
+        c=scolors[1],
         zorder=1000,
         linewidth=1,
     )
     axs[2, i].plot(
         (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
         r.sb.m2[star.age < r.age[0]],
-        c=redimpact,
+        c="w",
+        zorder=0,
+        linewidth=5,
+    )
+    axs[2, i].plot(
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        r.sb.m2[star.age < r.age[0]],
+        c="w",
+        zorder=10,
+        linewidth=3,
+    )
+
+    axs[2, i].plot(
+        (-star.age[star.ntpagb] + star.age[star.age < r.age[0]]) / 1e6,
+        r.sb.m2[star.age < r.age[0]],
+        c=scolors[1],
         zorder=1000,
         linewidth=1,
     )
@@ -533,10 +552,11 @@ for i in range(2):
 axs[1, 1].plot(
     (r.age - star.age[star.ntpagb]) / 1e6,
     10**r.lg_mtransfer_rate,
-    linestyle=(0, (0, 2.57)),
-    linewidth=1.5,
+    linestyle=(0, (4, 4.5)),
+    linewidth=1,
     dash_capstyle="round",
-    c="k",
+    c=scolors[1],
+    zorder=1000,
 )
 # axs[1,0].plot((r.age - star.age[star.ntpagb]) / 1e6, 10**r.lg_mtransfer_rate)
 
@@ -638,6 +658,40 @@ axs[0, 0].set_xlim(-0.1, 1.31)
 axs[0, 1].set_xlim(1.2182, 1.218 + 0.00065 + 500 / 1e6)
 axs[0, 0].set_yscale("log")
 axs[0, 0].set_ylim(70, 2000)
+
+import matplotlib
+
+axs[0, 0].set_yscale("log")
+axs[0, 0].set_yticks([100, 575, 1000, 1481])
+axs[0, 0].get_yaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
+axs[0, 1].set_yticks([100, 575, 1000, 1481])
+
+
+def deg2rad(x):
+    return x
+
+
+def rad2deg(x):
+    return x
+
+
+secax = axs[0, 1].secondary_yaxis("right", functions=(deg2rad, rad2deg))
+secax.set_yticks(
+    [100, 391, 530, 1000, 1679],
+    ["$100$", "391", "530", "1000", "1679"],
+)
+
+secax = axs[1, 1].secondary_yaxis("right", functions=(deg2rad, rad2deg))
+secax.set_yticks(
+    [1e-12, 1e-9, 1e-6, 1e-3, 1e0],
+)
+
+secax = axs[2, 1].secondary_yaxis("right", functions=(deg2rad, rad2deg))
+secax.set_yticks(
+    [0.69, 1.09, 1.48],
+)
+
+
 axs[2, 0].set_yticks([0.61, 1, 1.35, 1.50])
 
 
@@ -722,8 +776,76 @@ axs[0, 1].annotate(
     ha="center",
 )
 
+axs[0, 0].annotate(
+    "Donor",
+    xy=(0.12, 280),
+    xycoords="data",
+    xytext=(20, 10),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
+axs[0, 0].annotate(
+    "Roche lobe",
+    xy=(1.0, 600),
+    xycoords="data",
+    xytext=(-20, 10),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="right",
+    va="center",
+)
+
+axs[0, 0].annotate(
+    "Binary separation",
+    xy=(0.1, 1400),
+    xycoords="data",
+    xytext=(20, -10),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
 axs[1, 0].annotate(
-    "Radiation-pressure",
+    "Star",
+    xy=(-0.05, 3e-11),
+    xycoords="data",
+    xytext=(10, 22),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
+axs[1, 0].annotate(
+    "Radiation--pressure",
     xy=(1, 1e-5),
     xycoords="data",
     xytext=(-20, 10),
@@ -738,11 +860,47 @@ axs[1, 0].annotate(
     ha="right",
     va="center",
 )
+
 axs[1, 0].annotate(
-    "Quasi-adiabatic",
+    "Quasi--adiabatic",
     xy=(0.1, 1),
     xycoords="data",
     xytext=(20, -10),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
+axs[2, 0].annotate(
+    "Donor",
+    xy=(0.5, 1.475),
+    xycoords="data",
+    xytext=(10, -22),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+        zorder=-100000,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
+axs[2, 0].annotate(
+    "Accretor",
+    xy=(0.43, 1.325),
+    xycoords="data",
+    xytext=(21, -20),
     textcoords="offset points",
     arrowprops=dict(
         arrowstyle="-",
@@ -776,16 +934,17 @@ for ax in axs[:, 0]:
 
 for ax in axs[:, 1]:
     ax.spines[["left", "top"]].set_visible(False)
-    ax.yaxis.tick_right()
-    ax.yaxis.set_label_position("right")
-    ax.tick_params(axis="y", labelright=True, labelleft=False)
+    ax.tick_params(which="minor", left=False)
+    ax.tick_params(which="major", left=False)
+    # ax.yaxis.set_label_position("right")
+    ax.tick_params(axis="y", labelleft=False)
 
 axs[0, 0].set_ylabel("$R$ ($R_\\odot$)")
-axs[1, 0].set_ylabel("$\\dot{M}$ ($M_\\odot$ yr$^{-1}$)")
+axs[1, 0].set_ylabel("$|\\dot{M}|_\\textrm{donor}$ ($M_\\odot$ yr$^{-1}$)")
 axs[2, 0].set_ylabel("$M$ ($M_\\odot$)")
 axs[2, 0].set_xlabel("TP--AGB age (Myr)")
 axs[2, 1].set_xlabel("RLOF age (yr)")
-plt.savefig("/home/koen/LaTeX-setup/plots/thesis-2.pgf", format="pgf")
+plt.savefig("/home/koen/LaTeX-setup/plots/thesis-2-2.pgf", format="pgf")
 plt.show()
 plt.close()
 # %%

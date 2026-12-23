@@ -49,6 +49,18 @@ MASTER = "/home/koen/master-internship/mesa-models/"
 import mesa_reader as mr
 from scripts.general_utils.mesa_grid_2 import MesaGrid, SimpleBinary
 
+scolors = [
+    "#4E79A7",
+    "#F28E2B",
+    "#E15759",
+    "#76B7B2",
+    "#59A14E",
+    "#EDC949",
+    "#B07AA2",
+    "#FF9DA7",
+    "#9C755F",
+]
+
 
 # %%
 def roche_lobe(q):
@@ -153,26 +165,26 @@ star = get_star(m=r.params["m"])
 axs[0].plot(
     (star.age[star.age < r.age[0]] - star.age[star.ntpagb]) / 1e6,
     star.m_core[star.age < r.age[0]],
-    c=redimpact,
+    c=scolors[1],
     linewidth=1,
 )
 axs[0].plot(
     (star.age[star.age < r.age[0]] - star.age[star.ntpagb]) / 1e6,
     star.m_core_CO[star.age < r.age[0]],
-    c="k",
+    c=scolors[0],
     linewidth=1,
 )
 axs[0].plot(
     (r.age - star.age[star.ntpagb]) / 1e6,
     r.he_core_mass,
-    c=redimpact,
+    c=scolors[1],
     linewidth=1,
     zorder=100000,
 )
 axs[0].plot(
     (r.age - star.age[star.ntpagb]) / 1e6,
     r.co_core_mass,
-    c="k",
+    c=scolors[0],
     linewidth=1,
     zorder=100000,
 )
@@ -236,7 +248,9 @@ eps = compute_spectroscopic(ab, ab.envelope)
 res = compute_iron_abundance(eps, ab)
 
 
-axs[2].plot((ab.time - star.age[star.ntpagb]) / 1e6, get_s(ab, res), c="k", linewidth=1)
+axs[2].plot(
+    (ab.time - star.age[star.ntpagb]) / 1e6, get_s(ab, res), c=scolors[0], linewidth=1
+)
 # axs[3].plot(
 #     (ab.time - star.age[star.ntpagb]) / 1e6,
 #     10 ** (eps[:, 2] - eps[:, 4]),
@@ -278,41 +292,42 @@ axs[2].plot(
 # )
 
 
-eps = compute_spectroscopic(ab, ab.intershell)
-res = compute_iron_abundance(eps, ab)
-
-axs[2].plot(
-    (ab.time - star.age[star.ntpagb]) / 1e6,
-    get_s(ab, res),
-    c=redimpact,
-    linewidth=1,
-    zorder=100,
-)
-# axs[3].plot(
+# eps = compute_spectroscopic(ab, ab.intershell)
+# res = compute_iron_abundance(eps, ab)
+#
+# axs[2].plot(
 #     (ab.time - star.age[star.ntpagb]) / 1e6,
-#     10 ** (eps[:, 2] - eps[:, 4]),
-#     linewidth=1,
+#     get_s(ab, res),
 #     c=redimpact,
+#     linewidth=1,
+#     zorder=100,
+# )
+# # axs[3].plot(
+# #     (ab.time - star.age[star.ntpagb]) / 1e6,
+# #     10 ** (eps[:, 2] - eps[:, 4]),
+# #     linewidth=1,
+# #     c=redimpact,
+# # )
+#
+#
+# eps = compute_spectroscopic(ab_single, ab_single.intershell)
+# res = compute_iron_abundance(eps, ab_single)
+#
+# axs[2].plot(
+#     (ab_single.time - star.age[star.ntpagb]) / 1e6,
+#     get_s(ab_single, res),
+#     linewidth=1,
+#     zorder=-1,
+#     c="C9",
+# )
+# axs[2].plot(
+#     (data.star_age - star.age[star.ntpagb] + star.age[-1]) / 1e6,
+#     get_s(ab_single, res)[-1] + 0 * data.star_age,
+#     linewidth=1,
+#     zorder=-1,
+#     c="C9",
 # )
 
-
-eps = compute_spectroscopic(ab_single, ab_single.intershell)
-res = compute_iron_abundance(eps, ab_single)
-
-axs[2].plot(
-    (ab_single.time - star.age[star.ntpagb]) / 1e6,
-    get_s(ab_single, res),
-    linewidth=1,
-    zorder=-1,
-    c="C9",
-)
-axs[2].plot(
-    (data.star_age - star.age[star.ntpagb] + star.age[-1]) / 1e6,
-    get_s(ab_single, res)[-1] + 0 * data.star_age,
-    linewidth=1,
-    zorder=-1,
-    c="C9",
-)
 # axs[3].plot(
 #     (ab_single.time - star.age[star.ntpagb]) / 1e6,
 #     10 ** (eps[:, 2] - eps[:, 4]),
@@ -329,7 +344,7 @@ axs[2].plot(
 # )
 
 
-plt.xlim(-0.1, 1.35)
+plt.xlim(-0.1, 1.45)
 axs[0].set_ylim(0.5, 0.61)
 
 axs[0].annotate(
@@ -371,8 +386,31 @@ axs[2].set_ylabel("$[\\textrm{s} / \\textrm{Fe}]$")
 # axs[3].set_ylabel("C/O-ratio")
 
 axs[1].set_yticks([0, 0.008, 0.013, 0.016])
-axs[2].set_yticks([0, 1.25, 3.25])
+axs[2].set_yticks([0, 0.68, 1, 1.28])
 axs[0].set_yticks([0.5, 0.55, 0.6])
+
+axs[2].scatter(
+    [(r.age[-1] - star.age[star.ntpagb]) / 1e6],
+    [0.6824],
+    c=scolors[1],
+    linewidth=0.75,
+    s=15,
+)
+axs[2].plot(
+    [(r.age[-1] - star.age[star.ntpagb]) / 1e6, 2],
+    [0.6824, 0.6824],
+    zorder=-1,
+    linewidth=1,
+    c=scolors[1],
+)
+axs[2].axhline(
+    0.6824,
+    zorder=-1,
+    linewidth=1,
+    c=scolors[1],
+    linestyle=(0, (0, 2.5)),
+    dash_capstyle="round",
+)
 
 # axs[3].set_yscale("log")
 # axs[3].axhline(
@@ -421,7 +459,7 @@ star = get_star(m=r.params["m"])
 axs[0].plot(
     (star.age[star.age < r.age[0]] - star.age[star.ntpagb]) / 1e6,
     star.m_core[star.age < r.age[0]],
-    c=redimpact,
+    c=scolors[1],
     linewidth=1,
 )
 axs[0].plot(
@@ -638,8 +676,10 @@ axs[1].set_ylabel("$\\sum M_\\textrm{DU}$ ($M_\\odot$)")
 axs[2].set_ylabel("$[\\textrm{s} / \\textrm{Fe}]$")
 # axs[3].set_ylabel("C/O-ratio")
 
+axs[2].scatter([(r.age[-1] - star.age[star.ntpagb]) / 1e6], [0.6824])
+
 axs[1].set_yticks([0, 0.008, 0.013, 0.016])
-axs[2].set_yticks([0, 1.25, 3.25])
+axs[2].set_yticks([0, 0.68, 1.25, 3.25])
 axs[0].set_yticks([0.5, 0.55, 0.6])
 
 # axs[3].set_yscale("log")
@@ -670,3 +710,5 @@ plt.close()
 plt.plot((r.age - star.age[star.ntpagb]) / 1e6, r.rl_1)
 plt.plot((r.age - star.age[star.ntpagb]) / 1e6, r.R)
 plt.show()
+
+# %%

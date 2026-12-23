@@ -131,7 +131,7 @@ axs[2].set_ylim(0, 1.5)
 axs[2].axhspan(1, 2, color="C9", alpha=0.25)
 axs[0].axhspan(1 / 3, 1, color="C9", alpha=0.25)
 
-axs[1].set_ylabel("$J$ ($10^{53}$ g cm$^2$ s$^{-1}$)")
+axs[1].set_ylabel("$J$ (g cm$^2$ s$^{-1}$)")
 axs[2].set_ylabel("$R / a$")
 axs[2].set_xlabel("$M_\\textrm{TP--AGB}$ ($M_\\odot$)")
 axs[0].set_ylabel("$J_\\textrm{star} / J_\\textrm{orb}$")

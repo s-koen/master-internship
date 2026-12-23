@@ -111,8 +111,8 @@ axs[1].plot(
 )
 
 
-axs[0].plot(r.age, r.R, c="k", linewidth=1, zorder=100)
-axs[0].plot(r.age, r.rl_1, c=redimpact, linewidth=1, zorder=-1)
+axs[0].plot(r.age, r.R, c=scolors[0], linewidth=1, zorder=100)
+axs[0].plot(r.age, r.rl_1, c=scolors[1], linewidth=1, zorder=-1)
 
 
 axs[0].set_xlim(8.1505e8, 8.1555e8)
@@ -120,7 +120,7 @@ axs[0].set_xlim(8.1505e8, 8.1555e8)
 # plt.plot(r.age, r.Omega_star)
 # plt.plot(r.age, r.Omega_orb)
 
-axs[2].set_ylim(3.1e-08, 3.7e-08)
+axs[2].set_ylim(3.15e-08, 3.75e-08)
 axs[1].set_ylim(0.2e-7, 1.1e-7)
 axs[0].set_ylim(150, 450)
 
@@ -130,14 +130,14 @@ axs[0].set_xticks(
         44 + 8.152261e8,
         23 + 8.153182e8,
         15 + 8.154062e8,
-        59 + 8.184905e8,
+        59 + 8.154905e8,
     ],
     [
         "0",
         f"{(44 + 8.152261e8 - (570 + 8.15129e8))/1000:.1f}",
         f"{(23 + 8.153182e8 - (570 + 8.15129e8))/1000:.1f}",
         f"{(15 + 8.154062e8 - (570 + 8.15129e8))/1000:.1f}",
-        f"{(59 + 8.184905e8 - (570 + 8.15129e8))/1000:.1f}",
+        f"{(59 + 8.154905e8 - (570 + 8.15129e8))/1000:.1f}",
     ],
 )
 
@@ -151,7 +151,7 @@ poss = [0.25, 0.95, 0.95]
 for ax, string, pos in zip(axs, labels, poss):
     ax.spines[["right", "top"]].set_visible(False)
     ax.text(0.025, pos, string, ha="left", va="top", transform=ax.transAxes)
-# plt.savefig("/home/koen/LaTeX-setup/plots/thesis-app-1.pgf", format="pgf")
+plt.savefig("/home/koen/LaTeX-setup/plots/thesis-app-1.pgf", format="pgf")
 plt.show()
 plt.close()
 
@@ -161,31 +161,31 @@ fig, axs = plt.subplots(
     3, 1, sharex=True, figsize=set_size(column, height=0.8), constrained_layout=True
 )
 
-axs[2].plot(bin.age, bin.spin1, c="C9", linewidth=1, zorder=-1)
-axs[2].plot(
-    bin.age,
-    2 * np.pi / (orbital_period(bin.m1 + bin.m2, bin.a) * 24 * 3600),
-    c="k",
-    linewidth=1,
-)
-axs[1].plot(bin.age, bin.spin1, c="k", linewidth=1)
-axs[1].plot(
-    bin.age,
-    2 * np.pi / (orbital_period(bin.m1 + bin.m2, bin.a) * 24 * 3600),
-    c="C9",
-    linewidth=1,
-    zorder=-1,
-)
-axs[0].plot(star.age, 10**star.log_R, c="k", linewidth=1)
-axs[0].plot(bin.age, bin.a * roche_lobe(bin.m1 / bin.m2), c=redimpact, linewidth=1)
-axs[0].plot(star.age, star.TP_count, c=redimpact, linewidth=1)
+# axs[2].plot(bin.age, bin.spin1, c="C9", linewidth=1, zorder=-1)
+# axs[2].plot(
+#     bin.age,
+#     2 * np.pi / (orbital_period(bin.m1 + bin.m2, bin.a) * 24 * 3600),
+#     c="k",
+#     linewidth=1,
+# )
+# axs[1].plot(bin.age, bin.spin1, c="k", linewidth=1)
+# axs[1].plot(
+#     bin.age,
+#     2 * np.pi / (orbital_period(bin.m1 + bin.m2, bin.a) * 24 * 3600),
+#     c="C9",
+#     linewidth=1,
+#     zorder=-1,
+# )
+# axs[0].plot(star.age, 10**star.log_R, c=scolors[0], linewidth=1)
+# axs[0].plot(bin.age, bin.a * roche_lobe(bin.m1 / bin.m2), c=scolors[1], linewidth=1)
+# axs[0].plot(star.age, star.TP_count, c=redimpact, linewidth=1)
 
-axs[0].plot(r.age, r.R)
-axs[0].plot(r.age, r.rl_1)
-axs[1].plot(r.age, r.Omega_star)
-axs[1].plot(r.age, r.Omega_orb)
-axs[2].plot(r.age, r.Omega_star)
-axs[2].plot(r.age, r.Omega_orb)
+axs[0].plot(r.age, r.R, linewidth=1, color=scolors[0])
+axs[0].plot(r.age, r.rl_1, linewidth=1, color=scolors[1])
+axs[1].plot(r.age, r.Omega_star, linewidth=1, color="k", zorder=1000)
+axs[1].plot(r.age, r.Omega_orb, linewidth=1, color="C9")
+axs[2].plot(r.age, r.Omega_star, linewidth=1, color="C9")
+axs[2].plot(r.age, r.Omega_orb, linewidth=1, color="k")
 
 axs[0].set_xlim(8.1505e8, 8.1555e8)
 
@@ -223,6 +223,6 @@ poss = [0.25, 0.95, 0.95]
 for ax, string, pos in zip(axs, labels, poss):
     ax.spines[["right", "top"]].set_visible(False)
     ax.text(0.025, pos, string, ha="left", va="top", transform=ax.transAxes)
-# plt.savefig("/home/koen/LaTeX-setup/plots/thesis-app-1.pgf", format="pgf")
+plt.savefig("/home/koen/LaTeX-setup/plots/thesis-app-1.pgf", format="pgf")
 plt.show()
 plt.close()

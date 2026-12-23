@@ -31,7 +31,6 @@
 \definecolor{tableheader}{HTML}{9697A1}
 \definecolor{tablerowodd}{HTML}{FFFFFF}
 \definecolor{tableroweven}{HTML}{E3E3E7}
-
 % -----------------------------------------------------------------------------
 %                                     FONTS
 % -----------------------------------------------------------------------------
@@ -166,7 +165,7 @@
 \RequirePackage{physics}
 \RequirePackage{derivative}
 \RequirePackage{pgf}
-
+\RequirePackage{sidecap}
 % -----------------------------------------------------------------------------
 %                           ITEMIZE AND ENUMERATE
 % -----------------------------------------------------------------------------

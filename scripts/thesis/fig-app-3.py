@@ -372,11 +372,18 @@ def set_share_axes(axs, target=None, sharex=False, sharey=False):
 
 
 fig, axs = plt.subplots(
-    1, 4, sharex=False, figsize=set_size(thesis, height=0.3), constrained_layout=True
+    1,
+    5,
+    sharex=False,
+    figsize=set_size(thesis, height=0.3),
+    constrained_layout=True,
+    width_ratios=[1, 1, 0.2, 1, 1],
 )
 
+axs[2].axis("off")
+
 set_share_axes(axs[:2], sharey=True)
-set_share_axes(axs[2:], sharey=True)
+set_share_axes(axs[3:], sharey=True)
 
 
 star = get_star(m=1.5)
@@ -447,14 +454,14 @@ for i, z in enumerate([0.0028, 0.007]):
 
                 a += data2[col] * int(number)
 
-            axs[2].plot(
+            axs[3].plot(
                 data2["ntp"] + offset[i],
                 a,
                 c=scolors[i + 1],
                 linewidth=1,
             )
 
-            axs[2].scatter(
+            axs[3].scatter(
                 data2["ntp"] + offset[i],
                 a,
                 c=scolors[i + 1],
@@ -510,10 +517,10 @@ for i, z in enumerate([0.0028, 0.007]):
 
                 a += data2[col] * int(number)
 
-            axs[2].scatter(
+            axs[3].scatter(
                 data2["ntp"] + offset[i], a, c=scolors[i + 1], marker=".", s=10
             )
-            axs[2].plot(
+            axs[3].plot(
                 data2["ntp"] + offset[i],
                 a,
                 c=scolors[i + 1],
@@ -542,7 +549,7 @@ for i, z in enumerate([0.0028, 0.007]):
             )
 
 
-axs[3].plot(
+axs[4].plot(
     (star.age - star.age[star.ntpagb]) / 1e6,
     ab.intershell[:, 34]
     + ab.intershell[:, 35]
@@ -555,7 +562,7 @@ axs[3].plot(
     c=scolors[3],
 )
 
-axs[2].scatter(
+axs[3].scatter(
     np.unique(star.TP_count - 5),
     np.unique(
         ab.intershell[:, 34]
@@ -572,7 +579,7 @@ axs[2].scatter(
 )
 
 
-s4 = axs[2].plot(
+s4 = axs[3].plot(
     star.TP_count - 5,
     ab.intershell[:, 34]
     + ab.intershell[:, 35]
@@ -589,35 +596,49 @@ s4 = axs[2].plot(
 
 axs[0].set_xlim(0, 20)
 axs[1].set_xlim(-5, 7.25)
-axs[2].set_xlim(-5, 7.25)
+axs[3].set_xlim(-5, 7.25)
 axs[0].set_yscale("log")
 axs[1].set_yscale("log")
-axs[2].set_yscale("log")
+axs[3].set_yscale("log")
 axs[0].set_ylim(1e-6, 1e-2)
 axs[1].set_ylim(1e-6, 1e-2)
-axs[2].set_ylim(1e-8, 1e-4)
-axs[3].set_xlim(0, 1.4)
-axs[0].axhspan(0, 10**-4.5, color="C9", linewidth=1, zorder=-1, alpha=0.25)
+axs[3].set_ylim(1e-8, 1e-4)
+
+axs[3].set_yticks(
+    [1e-8, 1e-7, 1e-6, 1e-5, 1e-4],
+    ["$10^{-8}$", "$10^{-7}$", "$10^{-6}$", "$10^{-5}$", "$10^{-4}$"],
+)
+axs[4].set_yticks(
+    [1e-8, 1e-7, 1e-6, 1e-5, 1e-4],
+    ["$10^{-8}$", "$10^{-7}$", "$10^{-6}$", "$10^{-5}$", "$10^{-4}$"],
+)
+# axs[2].get_yaxis().set_major_formatter()
+
+
+axs[0].tick_params(which="minor", left=False)
+axs[1].tick_params(which="minor", left=False)
+axs[4].set_xlim(0, 1.4)
+# axs[0].axhspan(0, 10**-4.5, color="C9", linewidth=1, zorder=-1, alpha=0.25)
 axs[1].axhspan(0, 10**-4.5, color="C9", linewidth=1, zorder=-1, alpha=0.25)
 
 axs[1].axvline(0, c="C9", zorder=-1, linewidth=1)
-axs[2].axvline(0, c="C9", zorder=-1, linewidth=1)
+axs[3].axvline(0, c="C9", zorder=-1, linewidth=1)
 
 axs[1].tick_params(axis="y", labelleft=False)
-axs[3].tick_params(axis="y", labelleft=False)
+axs[4].tick_params(axis="y", labelleft=False)
 
 axs[0].set_ylabel("$M_\\textrm{DU}$ ($M_\\odot$)")
-axs[2].set_ylabel("Intershell $X(\\textrm{s})$")
+axs[3].set_ylabel("Intershell $X(\\textrm{s})$")
 
 
-labels = ["(a)", "(b)", "(c)", "(d)"]
+labels = ["(a)", "(b)", "", "(c)", "(d)"]
 for ax, label in zip(axs, labels):
     ax.spines[["right", "top"]].set_visible(False)
     ax.text(0.05, 0.95, label, transform=ax.transAxes, va="top", ha="left")
 axs[0].set_xlabel("TP count")
 axs[1].set_xlabel("Shifted TP count")
-axs[2].set_xlabel("Shifted TP count")
-axs[3].set_xlabel("TP--AGB age (Myr)")
+axs[3].set_xlabel("Shifted TP count")
+axs[4].set_xlabel("TP--AGB age (Myr)")
 
 print(s2[0].get_label())
 fig.legend(
