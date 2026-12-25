@@ -60,377 +60,418 @@ import mesa_reader as mr
 from scripts.general_utils.mesa_grid_2 import MesaGrid, SimpleBinary
 from cmap import Colormap
 
-# %%
+from scripts.evolve_mesa.constants import *
 
+const = Constants()
+# %%
 
 grid = MesaGrid("/home/koen/master-internship/mesa-models/grid-delta-2026-12-22/")
 grid2 = MesaGrid("/home/koen/master-internship/mesa-models/grid-q-2026-12-18/")
+grid3 = MesaGrid("/home/koen/master-internship/mesa-models/grid-delta-0-2026-12-23/")
+grid4 = MesaGrid("/home/koen/master-internship/mesa-models/grid-delta-low-2026-12-23/")
+grid5 = MesaGrid("/home/koen/master-internship/mesa-models/grid-delta-0.25-2026-12-23/")
+grid6 = MesaGrid("/home/koen/master-internship/mesa-models/grid-delta-0.3-2026-12-23/")
+grid7 = MesaGrid("/home/koen/master-internship/mesa-models/grid-delta-0.4-2026-12-23/")
 
+grid.merge(grid3)
+grid.merge(grid4)
+grid.merge(grid5)
+grid.merge(grid6)
+grid.merge(grid7)
 # %%
 
-fig, axs = plt.subplots(
-    1, 2, sharex=True, figsize=set_size(thesis, height=0.5), constrained_layout=True
-)
+fig = plt.figure(figsize=set_size(thesis, height=0.6), constrained_layout=True)
+
+gs = fig.add_gridspec(4, 2, width_ratios=[1.5, 1])
+
+ax0 = fig.add_subplot(gs[:, 0])
+
+ax1 = fig.add_subplot(gs[0, 1])
+ax2 = fig.add_subplot(gs[1, 1], sharex=ax1)
+ax3 = fig.add_subplot(gs[2, 1], sharex=ax1)
+ax4 = fig.add_subplot(gs[3, 1], sharex=ax1)
+
+axs = [ax0, ax1, ax2, ax3, ax4]
+norm = plt.Normalize(0.05, 0.4)
+cmap = Colormap("tol:sunset_discrete").to_mpl()
+# color = cmap(norm(x))
+
+
+min_age = 67 + 2.2720081e9
 
 
 star = get_star(m=1.5)
 
-# plt.plot(r_org.age - 92, r_org.rl_1, c="k", linewidth=3)
-# plt.plot(r_org.age - 92, r_org.binary_separation, c="k", linewidth=3)
-# plt.plot(r_org.age - 92, r_org.R, c="k", linewidth=3)
 
-# for r in grid.filter(q=0.9):
-#     print(r.params["R"])
-#     plt.plot(r.age + 145, r.rl_1)
-#     plt.plot(r.age + 145, r.binary_separation)
-#     plt.plot(r.age + 145, r.R)
-#
-
-norm = plt.Normalize(0.4, 0.9)
-# cmap=Colormap("colorcet:CET_R1").to_mpl()
-cmap = Colormap("tol:sunset_discrete_r").to_mpl()
-# cmap=Colormap("cmocean:phase").to_mpl()
-
-# color = cmap(norm(x))
-
-min_age = 2.2720078e9 + 29
-
-q = 0.9
-for r in grid.filter(q=q, R=577):
-    # print(r.params["R"])
-    offset = -335
-    color = cmap(norm(q))
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.rl_1[r.age > min_age - offset],
-        c=color,
-        linestyle=(0, (1.5, 2.57)),
-        dash_capstyle="round",
-        zorder=-1000,
-        linewidth=1,
-    )
-    axs[0].plot(
-        r.age[r.age < min_age - offset] + offset,
-        r.rl_1[r.age < min_age - offset],
-        c="C9",
-        linestyle=(0, (1.5, 2.57)),
-        dash_capstyle="round",
-        zorder=-1000,
-        linewidth=1,
-    )
-    axs[0].plot(r.age + offset, r.binary_separation, c=color, linewidth=1)
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.R[r.age > min_age - offset],
-        c=color,
-        linewidth=1,
-    )
-    axs[0].scatter(2.272008e9 + 2.5, 501.5, c=color, zorder=1e6, s=15)
-
-q = 0.8
-for r in grid.filter(q=q, R=587):
-    # print(r.params["R"])
-    offset = -246
-    color = cmap(norm(q))
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.rl_1[r.age > min_age - offset],
-        c=color,
-        linestyle=(0, (1.5, 2.57)),
-        dash_capstyle="round",
-        zorder=-1000,
-        linewidth=1,
-    )
-    axs[0].plot(r.age + offset, r.binary_separation, c=color, linewidth=1)
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.R[r.age > min_age - offset],
-        c=color,
-        linewidth=1,
-    )
-    axs[0].scatter(2.2720079e9 + 89.2, 483.6, c=color, zorder=1e6, s=15)
-
-q = 0.7
-for r in grid.filter(q=q, R=587):
-    # print(r.params["R"])
-    offset = 10
-    color = cmap(norm(q))
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.rl_1[r.age > min_age - offset],
-        c=color,
-        linestyle=(0, (1.5, 2.57)),
-        dash_capstyle="round",
-        zorder=-1000,
-        linewidth=1,
-    )
-    axs[0].plot(r.age + offset, r.binary_separation, c=color, linewidth=1)
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.R[r.age > min_age - offset],
-        c=color,
-        linewidth=1,
-    )
-    axs[0].scatter(2.272007961e9 + 0.89, 453.855, c=color, zorder=1e6, s=15)
-
-q = 0.6
-for r in grid.filter(q=q, R=590):
-    # print(r.params["R"])
-    offset = -26
-    color = cmap(norm(q))
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.rl_1[r.age > min_age - offset],
-        c=color,
-        linestyle=(0, (1.5, 2.57)),
-        dash_capstyle="round",
-        zorder=-1000,
-        linewidth=1,
-    )
-    axs[0].plot(r.age + offset, r.binary_separation, c=color, linewidth=1)
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.R[r.age > min_age - offset],
-        c=color,
-        linewidth=1,
-    )
-    axs[0].scatter(2.27200794e9 + 1.6, 413.8, c=color, zorder=1e6, s=15)
-
-q = 0.55
-for r in grid.filter(q=q, R=593):
-    # print(r.params["R"])
-    offset = -105
-    color = cmap(norm(q))
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.rl_1[r.age > min_age - offset],
-        c=color,
-        linestyle=(0, (1.5, 2.57)),
-        dash_capstyle="round",
-        zorder=-1000,
-        linewidth=1,
-    )
-    axs[0].plot(r.age + offset, r.binary_separation, c=color, linewidth=1)
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.R[r.age > min_age - offset],
-        c=color,
-        linewidth=1,
-    )
-    axs[0].scatter(2.27200793e9 + 1.6, 388.9, c=color, zorder=1e6, s=15)
-
-q = 0.5
-for r in grid.filter(q=q, R=592):
-    # print(r.params["R"])
-    offset = 58
-    color = cmap(norm(q))
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.rl_1[r.age > min_age - offset],
-        c=color,
-        linestyle=(0, (1.5, 2.57)),
-        dash_capstyle="round",
-        zorder=-1000,
-        linewidth=1,
-    )
-    axs[0].plot(r.age + offset, r.binary_separation, c=color, linewidth=1)
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.R[r.age > min_age - offset],
-        c=color,
-        linewidth=1,
-    )
-    axs[0].scatter(2.27200792e9 + 0.9, 354.8, c=color, zorder=1e6, s=15)
-
-R = 593.75
-minn = len(r.age) - 15
-maxx = len(r.age) - 10
-q = 0.45
-for r in grid.filter(q=q, R=R):
-    if r.params["R"] != R:
-        continue
-    # print(r.params["R"], "BBBB")
-    offset = -148
-    color = cmap(norm(q))
-    axs[0].plot(
-        np.concatenate((r.age[:minn], r.age[maxx:]))[
-            np.concatenate((r.age[:minn], r.age[maxx:])) > min_age - offset
-        ]
-        + offset,
-        np.concatenate((r.rl_1[:minn], r.rl_1[maxx:]))[
-            np.concatenate((r.age[:minn], r.age[maxx:])) > min_age - offset
-        ],
-        c=color,
-        linestyle=(0, (1.5, 2.57)),
-        dash_capstyle="round",
-        zorder=-1000,
-        linewidth=1,
-    )
-    axs[0].plot(
-        np.concatenate((r.age[:minn], r.age[maxx:])) + offset,
-        np.concatenate((r.binary_separation[:minn], r.binary_separation[maxx:])),
-        c=color,
-        linewidth=1,
-    )
-    axs[0].plot(
-        np.concatenate((r.age[:minn], r.age[maxx:]))[
-            np.concatenate((r.age[:minn], r.age[maxx:])) > min_age - offset
-        ]
-        + offset,
-        np.concatenate((r.R[:minn], r.R[maxx:]))[
-            np.concatenate((r.age[:minn], r.age[maxx:])) > min_age - offset
-        ],
-        c=color,
-        linewidth=1,
-    )
-    axs[0].scatter(2.2720079e9 + 7.75, 317.7, c=color, zorder=1e6, s=15)
-
-R = 595.5
-q = 0.4
-for r in grid.filter(q=q, R=R):
-    color = cmap(norm(q))
-    if r.params["R"] != R:
-        continue
-    offset = -233
-    # print(r.params["R"], "AAAAA")
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.rl_1[r.age > min_age - offset],
-        c=color,
-        linestyle=(0, (1.5, 2.57)),
-        dash_capstyle="round",
-        zorder=-1000,
-        linewidth=1,
-    )
-    axs[0].plot(r.age + offset, r.binary_separation, c=color, linewidth=1)
-    axs[0].plot(
-        r.age[r.age > min_age - offset] + offset,
-        r.R[r.age > min_age - offset],
-        c=color,
-        linewidth=1,
-    )
-    axs[0].scatter(2.2720079e9 + 2.4, 274.16, c=color, zorder=1e6, s=15)
+const = Constants()
 
 
-axs[0].scatter(2.2720078e9 + 30, 430, c="C9", zorder=1e6, s=15)
-axs[0].set_xlim(2272007577.0286903, 2272008488.1528425)
-axs[0].set_ylim(180, 1800)
-# plt.xlim(2272007726.4529924, 2272008004.4578485)
-# plt.ylim(281.51111770082645, 545.4733514403979)
-axs[0].set_yscale("log")
+def omega_Kep(Mtot, a):
+    """
+    Orbital (circular) angular velocity [1/s].
 
-axs[0].plot(
-    star.age[star.ntpagb :][star.age[star.ntpagb :] < min_age + 5] - 5,
-    10 ** star.log_R[star.ntpagb :][star.age[star.ntpagb :] < min_age + 5],
-    c="C9",
-    zorder=-10,
-    linewidth=1,
-)
-
-axs[0].text(
-    2.2720082e9 + 30,
-    1000,
-    "test",
-    fontsize=8,
-    bbox=dict(boxstyle="square", ec="w", fc="w", pad=0),
-    ha="center",
-    va="center",
-)
-
-for ax in axs:
-    ax.spines[["right", "top"]].set_visible(False)
-plt.xlabel("")
-plt.ylabel("")
-# plt.savefig("/home/koen/LaTeX-setup/plots/thesis-q.pgf", format="pgf")
-plt.show()
-plt.close()
+        Args:
+        Mtot = binary mass [Msun]
+        a = semi-major axis [Rsun]
+    """
+    omega = np.sqrt(const.G * (Mtot * const.Msun) / (a * const.Rsun) ** 3)
+    return omega
 
 
-# %%
+def orbital_period(Mtot, a):
+    """
+    Orbital period [d] from Kepler's 3rd law.
 
-norm = plt.Normalize(0.05, 0.4)
-cmap = Colormap("tol:sunset_discrete_r").to_mpl()
-# color = cmap(norm(x))
+        Args:
+        Mtot = binary mass [Msun]
+        a = semi-major axis [Rsun]
+    """
+    P = 2 * np.pi / omega_Kep(Mtot, a)
+    P_days = P / const.day
+    return P_days
 
 
 delta = 0.05
-offset = 130
-for r in grid.filter(delta=delta, R=576):
-    plt.plot(r.age + offset, r.rl_1, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.R, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.binary_separation, c=cmap(norm(delta)))
+offset = 312.5
+for r in grid.filter(delta=delta, R=572):
+    # print(r.params["R"], "a")
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.rl_1[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linestyle=(0, (1.5, 2.57)),
+        dash_capstyle="round",
+        zorder=-1000,
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.R[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.binary_separation[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].scatter(min_age + 199, 531, color=cmap(norm(delta)), s=15)
+
+
+delta = 0.1
+for r in grid2.filter(q=0.9, R=577):
+    axs[0].plot(
+        r.age[r.age > min_age],
+        r.rl_1[r.age > min_age],
+        c=cmap(norm(delta)),
+        linestyle=(0, (1.5, 2.57)),
+        dash_capstyle="round",
+        zorder=-1000,
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age], r.R[r.age > min_age], c=cmap(norm(delta)), linewidth=1
+    )
+    axs[0].plot(
+        r.age[r.age > min_age],
+        r.binary_separation[r.age > min_age],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].scatter(min_age + 173, 501.5, color=cmap(norm(delta)), s=15)
+
+
+axs[0].plot(
+    r.age[r.age < 65 + 2.2720081e9],
+    r.rl_1[r.age < 65 + 2.2720081e9],
+    c="C9",
+    linestyle=(0, (1.5, 2.57)),
+    dash_capstyle="round",
+    zorder=-1000,
+    linewidth=1,
+)
+axs[0].plot(
+    r.age[r.age < 67 + 2.2720081e9], r.R[r.age < 65 + 2.2720081e9], c="C9", linewidth=1
+)
+
 
 delta = 0.15
-offset = 240
-for r in grid.filter(delta=delta, R=578):
-    print(r.params["R"])
-    plt.plot(r.age + offset, r.rl_1, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.R, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.binary_separation, c=cmap(norm(delta)))
+offset = 132.5
+for r in grid.filter(delta=delta, R=581):
+    print(r.params["R"], "b")
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.rl_1[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linestyle=(0, (1.5, 2.57)),
+        dash_capstyle="round",
+        zorder=-1000,
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.R[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.binary_separation[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].scatter(min_age + 148.5, 473.75, color=cmap(norm(delta)), s=15)
 
 delta = 0.2
-offset = +305
-for r in grid.filter(delta=delta, R=578):
+offset = +245.5
+for r in grid.filter(delta=delta, R=582):
     print(r.params["R"])
-    plt.plot(r.age + offset, r.rl_1, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.R, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.binary_separation, c=cmap(norm(delta)))
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.rl_1[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linestyle=(0, (1.5, 2.57)),
+        dash_capstyle="round",
+        zorder=-1000,
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.R[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.binary_separation[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].scatter(min_age + 123, 439.7, color=cmap(norm(delta)), s=15)
 
 delta = 0.25
-offset = +302
-for r in grid.filter(delta=delta, R=578):
+offset = +111.8
+for r in grid.filter(delta=delta, R=586):
     print(r.params["R"])
-    plt.plot(r.age + offset, r.rl_1, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.R, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.binary_separation, c=cmap(norm(delta)))
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.rl_1[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linestyle=(0, (1.5, 2.57)),
+        dash_capstyle="round",
+        zorder=-1000,
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.R[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.binary_separation[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].scatter(min_age + 105, 405, color=cmap(norm(delta)), s=15)
+
 
 delta = 0.30
-offset = +302
-for r in grid.filter(delta=delta):
+offset = +327.2
+for r in grid.filter(delta=delta, R=585):
     print(r.params["R"], "a")
-    plt.plot(r.age + offset, r.rl_1, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.R, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.binary_separation, c=cmap(norm(delta)))
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.rl_1[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linestyle=(0, (1.5, 2.57)),
+        dash_capstyle="round",
+        zorder=-1000,
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.R[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.binary_separation[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].scatter(min_age + 89.5, 365.25, color=cmap(norm(delta)), s=15)
 
 delta = 0.35
-offset = +302
-for r in grid.filter(delta=delta):
+offset = +232.5
+for r in grid.filter(delta=delta, R=587.5):
     print(r.params["R"], "a")
-    plt.plot(r.age + offset, r.rl_1, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.R, c=cmap(norm(delta)))
-    plt.plot(r.age + offset, r.binary_separation, c=cmap(norm(delta)))
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.rl_1[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linestyle=(0, (1.5, 2.57)),
+        dash_capstyle="round",
+        zorder=-1000,
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.R[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.binary_separation[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].scatter(min_age + 80.5, 328, color=cmap(norm(delta)), s=15)
 
 
-# delta = 0.4
-# offset=+58
-# for r in grid.filter(delta=delta, R=579):
-#     print(r.params["R"])
-#     plt.plot(r.age+offset, r.rl_1, c=cmap(norm(delta)))
-#     plt.plot(r.age+offset, r.R, c=cmap(norm(delta)))
-#     plt.plot(r.age+offset, r.binary_separation, c=cmap(norm(delta)))
+delta = 0.4
+offset = +108
+for r in grid.filter(delta=delta, R=592.5):
+    print(r.params["R"])
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.rl_1[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linestyle=(0, (1.5, 2.57)),
+        dash_capstyle="round",
+        zorder=-1000,
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.R[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].plot(
+        r.age[r.age > min_age - offset] + offset,
+        r.binary_separation[r.age > min_age - offset],
+        c=cmap(norm(delta)),
+        linewidth=1,
+    )
+    axs[0].scatter(min_age + 74.5, 295, color=cmap(norm(delta)), s=15)
 
-# delta = 0.25
-# for r in grid.filter(delta=delta):
-#     plt.plot(r.age, r.rl_1, c=cmap(norm(delta)))
-#
-# delta = 0.3
-# for r in grid.filter(delta=delta):
-#     plt.plot(r.age, r.rl_1, c=cmap(norm(delta)))
-#
-# delta = 0.4
-# for r in grid.filter(delta=delta):
-#     plt.plot(r.age, r.rl_1, c=cmap(norm(delta)))
+
+axs[0].plot(
+    r.age[r.age < min_age - offset] + offset,
+    r.binary_separation[r.age < min_age - offset],
+    c="C9",
+    linewidth=1,
+)
 
 
-for r in grid2.filter(q=0.9, R=577):
-    plt.plot(r.age, r.rl_1, c="k")
-    plt.plot(r.age, r.R, c="k")
-    plt.plot(r.age, r.binary_separation, c="k")
+axs[0].scatter(min_age, 431.5, color="C9", s=15, zorder=1000000)
+axs[0].scatter(min_age, 1228, color="C9", s=15, zorder=1000000)
 
-plt.axvline(67 + 2.2720081e9, c="C9", zorder=-1, linewidth=0.75)
 
-plt.xlim(2272007448.565794, 2272009488.902237)
-plt.ylim(156.2122320152524, 1800.396237528162)
-plt.yscale("log")
+# axs[0].axvline(67 + 2.2720081e9, c="C9", zorder=-1, linewidth=0.75)
+
+axs[0].set_xlim(67 + 2.2720081e9 - 500, 67 + 2.2720081e9 + 600)
+axs[0].set_xticks(
+    [
+        67 + 2.2720081e9 - 400,
+        67 + 2.2720081e9 - 200,
+        67 + 2.2720081e9 - 0,
+        67 + 2.2720081e9 + 74,
+        67 + 2.2720081e9 + 199,
+        67 + 2.2720081e9 + 600,
+    ],
+    ["$-400$", "$-200$", "$0$", "$74$", "$199$", "$600$"],
+)
+axs[0].set_ylim(180, 1800)
+axs[0].set_yscale("log")
+
+axs[0].set_ylabel("$R$ ($R_\\odot$)")
+axs[0].set_xlabel("Time since RLOF (yr)")
+
+
+for i, (q, R) in enumerate(
+    zip(
+        [0.40, 0.35, 0.3, 0.25, 0.2, 0.15, 0.1, 0.05],
+        [572, 577, 581, 582, 586, 585, 587.5, 592.5][::-1],
+    )
+):
+    for r in grid.filter(delta=q, R=R):
+        color = cmap(norm(q))
+        if r.params["R"] != R:
+            continue
+
+        ind = r.envelope_mass > 0.5
+        ind2 = np.argmin(r.R[ind])
+        axs[1].plot(
+            (r.star_2_mass / r.star_1_mass)[ind2:],
+            (r.R / r.rl_1)[ind2:],
+            c=color,
+            linewidth=1,
+        )
+        axs[2].plot(
+            (r.star_2_mass / r.star_1_mass), (r.period_days), c=color, linewidth=1
+        )
+        axs[2].plot(
+            (r.sb.m2 / star.mass)[star.age <= r.age[0]],
+            (orbital_period(r.sb.m2 + star.mass, r.sb.a))[star.age <= r.age[0]],
+            c=color,
+            linewidth=1,
+        )
+        # axs[3].plot((r.sb.m2 / star.mass)[star.age <= r.age[0]], r.sb.m2[star.age <= r.age[0]], c=color, linewidth=1)
+        axs[3].plot(
+            (r.star_2_mass / r.star_1_mass)[ind2:],
+            (
+                (10**r.lg_mstar_dot_1 - 10**r.lg_wind_mdot_1 / (1 - r.beta_accretion))
+                / 10**r.lg_mstar_dot_1
+            )[ind2:],
+            c=color,
+            linewidth=1,
+        )
+
+        axs[4].plot(
+            (r.star_2_mass / r.star_1_mass)[ind2:],
+            10 ** r.lg_mstar_dot_1[ind2:],
+            c=color,
+            linewidth=1,
+        )
+
+axs[4].set_ylim(-0.0001, 0.02)
+# axs[4].set_yscale("log")
+
+
+axs[1].set_ylabel("$R_\\textrm{d} / R_\\textrm{RL}$")
+axs[2].set_ylabel("$P_\\textrm{orb}$ (days)")
+axs[2].set_ylim(1700, 6400)
+axs[3].set_ylabel("$\dot{M}_\\textrm{RLOF} / \dot{M}_\\textrm{tot}$")
+axs[4].set_ylabel("$\dot{M}_\\textrm{tot}$ ($M_\\odot$/yr)")
+
+for ax in axs[1:-1]:
+    ax.tick_params(labelbottom=False)
+
+labels = ["(a)", "(b)", "(c)", "(d)", "(e)"]
+for label, ax in zip(labels, axs):
+    ax.spines[["right", "top"]].set_visible(False)
+    if label != "(a)":
+        ax.text(0.025, 0.95, label, transform=ax.transAxes, ha="left", va="top")
+
+axs[0].text(0.025, 0.985, "(a)", transform=axs[0].transAxes, ha="left", va="top")
+
+plt.savefig("/home/koen/LaTeX-setup/plots/thesis-delta.pgf", format="pgf")
 plt.show()
 # %%
+
+
+delta = 0.30
+offset = +237
+for r in grid.filter(delta=delta, R=585):
+    print(r.params["R"], "a")
+    plt.plot(r.rl_1, c=cmap(norm(delta)))
+    plt.plot(r.R, c=cmap(norm(delta)))
+    plt.plot(r.binary_separation, c=cmap(norm(delta)))
+
+plt.show()
