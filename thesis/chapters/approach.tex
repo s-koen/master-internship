@@ -1,8 +1,5 @@
 \chapter{Approach 1 -- Single and Binary star Models}
-In the approach or background chapter, you explain the means you used to solve the problem described in the introduction.
-For experimental internships, this is related to instrumentation.
-For theoretical internships, this can for example be related to approximations, modelling, etc. In expanding on their approach, you show a good understanding of the used methodology.
-
+\emph{placeholder text}
 \section{Detailed Single Star TP--AGB Models}
 
 We use the 1D stellar-evolution code \texttt{MESA}
@@ -34,7 +31,7 @@ In practice, however, our relatively low-mass models only require the \texttt{ba
 For the TP--AGB phase, we instead adopt the \texttt{c13.net} network.
 Although not strictly required for our purposes (see Section \ref{sec:s-proc}), this network includes \(^{13}\mathrm{C}\), along with the neutron capture reaction \(^{12}\mathrm{C}(n,\gamma){}^{13}\mathrm{C}\) and the proton capture reaction \(^{13}\mathrm{C}(p,\gamma){}^{14}\mathrm{N}\).
 
-Nuclear reaction rates are taken from a combination of the \texttt{JINA REACLIB} database \citep{cyburt2010} and the \texttt{NACRE} compilation \citep{angulo1999}.
+The nuclear reaction rates adopted in \texttt{MESA} are taken from the \texttt{JINA REACLIB} database \citep{cyburt2010} and the \texttt{NACRE} compilation \citep{angulo1999}.
 Electron screening corrections are included using the prescription of \citet{chugunov2007a}, while thermal neutrino energy losses are calculated following \citet{itoh1996}.
 
 \subsection{Opacities}
@@ -46,9 +43,9 @@ To provide opacities for carbon, nitrogen and oxygen enhanced stellar atmosphere
 Convection is modelled using the modified mixing length theory (MLT) of \citet{henyey1965}, with a mixing length parameter of \(\alpha_\text{MLT} = 1.931\),
 calibrated by \citet{cinquegrana2022b} for the use of \texttt{\AE SOPUS} opacities in \texttt{MESA}.
 For evolutionary phases prior to the AGB, convective stability is determined using the Ledoux criterion,
-\[
+\begin{equation}
 	\nabla_\text{rad} > \nabla_\text{ad} + \frac{\phi}{\delta}\nabla_\mu,
-\]
+\end{equation}
 where \(\nabla_\text{rad}\) and \(\nabla_\text{ad}\) are the radiative and adiabatic temperature gradients, and
 \(\nabla_\mu\) is the gradient in the mean molecular weight.
 The quantities \(\phi\) and \(\delta\) describe the density dependence on mean molecular weight and temperature.
@@ -59,34 +56,61 @@ To improve the numerical treatment of convective boundaries, we employ convectiv
 Convective premixing is enabled during the main-sequence phase, while predictive mixing is used during core helium burning (CHeB), where it is applied to convective core boundaries.
 Neither scheme is enabled during the red giant branch (RGB), E--AGB or TP--AGB phases.
 Upon reaching the AGB, we switch to the Schwarzschild criterion for convective stability,
-\[
+\begin{equation}
 	\nabla_\text{rad} > \nabla_\text{ad},
-\]
+\end{equation}
 following the treatment of convection from \citet{cinquegrana2022a}, to avoid difficulties with convergence.
 
 We include convective overshooting during the main-sequence using a step-overshooting prescription an overshooting scale parameter \(f=0.129\).
 During the RGB, we instead adopt exponential overshooting at the base of the convective envelope, with \(f=0.0174\).
 Overshooting is neglected during core helium burning (CHeB).
-During the AGB phase, we follow \citet{rees2024b} and apply exponential overshooting at two convective boundaries to model dredge-up.
+During the AGB phase, we follow \citet{rees2024b} and apply exponential overshooting at two convective boundaries to model dredge--up.
 At the bottom of the pulse-driven convective zone (PDCZ), we use \(f=0.008\) \citep{herwig2008}, while at the bottom of the convective envelope we adopt \(f=0.016\) \citep{herwig1900}.
 For all exponential overshooting prescriptions, the inward offset parameter is set to be \(f_0=f/10\).
 
 \subsection{Wind}
-We neglect wind mass losses until the AGB, consistent with \citet{rees2024b} and \citet{karakas2014}.
-On the AGB, we use \citet{vassiliadis1993} with a constant wind velocity of \(15\; \text{km s}^{-1}\).
-We use a constant wind velocity to use a consistent velocity for the wind mass-loss prescription and the wind mass-transfer prescription.
+We neglect wind mass-losses until the AGB, consistent with TP--AGB models from \citet{rees2024b} and \citet{karakas2014}.
+On the AGB, we use the stellar winds prescription from \citet{vassiliadis1993}.
+This prescription relates the masses and pulsation periods of AGB stars (which are Mira variables) to the wind mass-loss rates:
+\begin{equation}\label{eq:vass}
+	\log \dot{M} (M_\odot \text{yr}^{-1}) = \begin{cases}
+		                                        -11.4 + 0.0123 P / \text{days}                                                        & \qq{if}
+		                                        M \leq 2.5\; M_\odot,                                                                                              \\
+		                                        -11.4 + 0.0125 \left[P / \text{days} - 100 \left(M_{i} / M_\odot -2.5 \right) \right] & \qq{if} M > 2.5\; M_\odot.
+	                                        \end{cases}
+\end{equation}
+Here, \(P\) is the pulsation period of the AGB star, which is estimated from its mass and radius using the relation
+\begin{equation}
+	\log P = -2.07 + 1.94 \log (R/R_\odot) - 0.9 \log (M/M_\odot).
+\end{equation}
+The mass-loss rate in equation \eqref{eq:vass} is capped by the momentum available from the stars radiation pressure.
+Thus, the wind momentum-loss rate, \(\dot{M}v_\mathrm{wind}\) cannot exceed the radiative momentum supply \(L/c\), leading to
+\begin{equation}
+	\dot{M}_\text{max}  = \frac{L}{c v_\text{wind}}.
+\end{equation}
+To maintain consistency with the wind mass-transfer prescription of \citet{saladino2018,saladino2019} (see subsection \ref{subsec-wmt}), we adopt a constant AGB wind velocity of \(v_\text{wind}=15\;\text{km s}^{-1}\).
+This corresponds to the maximum wind velocity adopted by \citet{vassiliadis1993}.
+Since the wind velocities in our models would generally reach this maximum value during the superwind phase, this simplification has little effect on the wind mass-losses.
 
-\subsection{Rees}
-\begin{itemize}
-	\item Resolving TDU \citet{rees2024b}
-	\item Evolving past Instabilities \citet{rees2024a}
-\end{itemize}
+\subsection{Dredge--Up}
+To accurately predict the s-process enrichment of TP--AGB stars (see Section \ref{sec:s-proc} for details), it is essential to adequately track and resolve the third dredge--up episodes.
+We therefore follow the prescriptions of \citet{rees2024b} and implement their custom routines to improve the temporal resolution during these episodes while accurately tracking the dredge--up efficiencies \(\lambda\) and the dredged--up masses \(M_\text{dup}\).
+Specifically, we reduce the maximum allowed change in the logarithm of the helium-burning luminosity between successive models, \texttt{delta\_lgL\_He\_limit}, from \(0.025\) to \(0.01\).
+Additionally, we decrease the target value for the relative variation in the stellar structure, \texttt{varcontrol\_target}, from its default value of \(10^{-4}\) to \(2\times 10^{-5}\) during the third dredge--up.
 
-\subsection{Additional Instability Measures}
-Changing the Mesh refinement after encountering convergence problems, then gradually going back to the original
-resolution.
+\subsection{Numerical Stability}
 
-Maybe a figure?
+Evolving TP--AGB stars with 1D stellar evolution codes such as \texttt{MESA} is notoriously challenging.
+This is partly because these models cannot capture the 3D macroscopic processes occurring in the extended, pulsating envelopes of TP--AGB stars, but also because they are prone to various numerical instabilities.
+To address the latter, we implement the measures described by \citet{rees2024a} to improve numerical stability, including prescriptions to suppress two particularly problematic instabilities.
+The hydrogen recombination instability is addressed by damping the energy released through hydrogen recombination in the outer envelope, whereas the Fe-peak instability is suppressed by boosting convective energy transport at the base of the convective envelope.
+Although these prescriptions greatly improve numerical stability, occasional convergence problems do remain.
+
+To mitigate these remaining convergence problems, we adapt the maximum mass-loss rate per timestep using a custom routine based on the remaining envelope mass and impose a strict minimum timestep to quickly terminate models showing signs of convergence problems.
+A Python script then restarts the simulation from an earlier model with a modified spatial resolution, forcing \texttt{MESA} to construct a new mesh.
+This often smooths over the numerical instabilities responsible for the convergence problems.
+The spatial resolution is subsequently allowed to gradually return to its original value.
+These procedures are described in more detail in Appendix \ref{app:instabilities}.
 
 \subsection{Model saving}
 
@@ -294,7 +318,7 @@ state.
 
 In order best predict the intershell abundances of our \texttt{MESA} models, we look for the first thermal pulse
 with significant dredge--up (\(\Delta M_\text{DU} > 10^{-4.5}\; M_\odot\)).
-This minimum dredge-up mass is chosen based on the approximate minimum dredge up mass required for a third dredged--up event to penetrate the Helium shell based on detailed nucleosynthsis models from \citet{karakas2016}.
+This minimum dredge--up mass is chosen based on the approximate minimum dredge--up mass required for a third dredged--up event to penetrate the Helium shell based on detailed nucleosynthsis models from \citet{karakas2016}.
 We then do the same various \texttt{Monash} models with different masses and metallicities and take their intershell abundances.
 Lastly, we use a linear interpolation scheme to predict the intershell abundances for our precise \texttt{MESA} model with a given mass and
 metallicity.

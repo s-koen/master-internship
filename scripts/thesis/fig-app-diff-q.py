@@ -88,7 +88,7 @@ grid.merge(grid2)
 grid.merge(grid3)
 grid.merge(grid4)
 # %%
-fig = plt.figure(figsize=set_size(thesis, height=0.5), constrained_layout=True)
+fig = plt.figure(figsize=set_size(thesis, height=0.6), constrained_layout=True)
 
 
 def omega_Kep(Mtot, a):
@@ -116,15 +116,16 @@ def orbital_period(Mtot, a):
     return P_days
 
 
-gs = fig.add_gridspec(3, 2, width_ratios=[1, 1])
+gs = fig.add_gridspec(4, 2, width_ratios=[1.3, 1])
 
 ax0 = fig.add_subplot(gs[:, 0])
 
 ax1 = fig.add_subplot(gs[0, 1])
 ax2 = fig.add_subplot(gs[1, 1], sharex=ax1)
 ax3 = fig.add_subplot(gs[2, 1], sharex=ax1)
+ax4 = fig.add_subplot(gs[3, 1], sharex=ax1)
 
-axs = [ax0, ax1, ax2, ax3]
+axs = [ax0, ax1, ax2, ax3, ax4]
 
 
 star = get_star(m=1.5)
@@ -413,7 +414,7 @@ for i, (q, R) in enumerate(
             linewidth=1,
         )
         # axs[3].plot((r.sb.m2 / star.mass)[star.age <= r.age[0]], r.sb.m2[star.age <= r.age[0]], c=color, linewidth=1)
-        axs[3].plot(
+        axs[4].plot(
             (r.star_2_mass / r.star_1_mass)[ind2:],
             (
                 (10**r.lg_mstar_dot_1 - 10**r.lg_wind_mdot_1 / (1 - r.beta_accretion))
@@ -423,10 +424,24 @@ for i, (q, R) in enumerate(
             linewidth=1,
         )
 
+        axs[3].plot(
+            (r.star_2_mass / r.star_1_mass)[ind2:],
+            10 ** r.lg_mstar_dot_1[ind2:],
+            c=color,
+            linewidth=1,
+        )
+
+axs[4].set_ylim(-0.001, 0.022)
+
 axs[1].set_ylabel("$R_\\textrm{d} / R_\\textrm{RL}$")
 axs[2].set_ylabel("$P_\\textrm{orb}$ (days)")
 axs[2].set_ylim(1700, 6000)
-axs[3].set_ylabel("$\dot{M}_\\textrm{d;RLOF} / \dot{M}_\\textrm{d;tot}$")
+axs[4].set_ylabel("$\dot{M}_\\textrm{RLOF} / \dot{M}_\\textrm{tot}$")
+axs[4].set_yticks([0, 0.5, 1])
+axs[3].set_ylabel("$\dot{M}_\\textrm{tot}$ ($M_\\odot$/yr)")
+axs[3].set_yticks([0, 0.004, 0.01, 0.020], ["0", "0.004", "0.01", "0.02"])
+axs[2].set_yticks([1900, 4000, 5800], ["1900", "4000", "5800"])
+axs[1].set_yticks([0.5, 1, 1.6], ["0.5", "1", "1.6"])
 
 textx = 2.2720082e9 - 45 + 190
 
@@ -516,7 +531,7 @@ axs[0].text(
 for ax in axs[1:-1]:
     ax.tick_params(labelbottom=False)
 
-labels = ["(a)", "(b)", "(c)", "(d)"]
+labels = ["(a)", "(b)", "(c)", "(d)", "(e)"]
 for label, ax in zip(labels, axs):
     ax.spines[["right", "top"]].set_visible(False)
     if label != "(a)":
@@ -582,6 +597,7 @@ axs[0].annotate(
 
 
 axs[1].axhline(1, c="C9", linewidth=0.75, zorder=-10000)
+axs[1].set_xlim(0.25)
 
 axs[0].set_ylabel("$R$ ($R_\\odot$)")
 axs[0].set_xticks(
@@ -589,7 +605,7 @@ axs[0].set_xticks(
     ["$-400$", "$-200$", "0", "68", "175", "400", "600"],
 )
 axs[0].set_xlabel("Time since RLOF (yr)")
-axs[3].set_xlabel("$q$ ($M_\\textrm{a} / M_\\textrm{d}$)")
+axs[4].set_xlabel("$q$ ($M_\\textrm{a} / M_\\textrm{d}$)")
 
 
 plt.savefig("/home/koen/LaTeX-setup/plots/thesis-q.pgf", format="pgf")

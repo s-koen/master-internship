@@ -82,7 +82,7 @@ grid.merge(grid7)
 
 fig = plt.figure(figsize=set_size(thesis, height=0.6), constrained_layout=True)
 
-gs = fig.add_gridspec(4, 2, width_ratios=[1.5, 1])
+gs = fig.add_gridspec(4, 2, width_ratios=[1.3, 1])
 
 ax0 = fig.add_subplot(gs[:, 0])
 
@@ -394,6 +394,100 @@ axs[0].set_ylabel("$R$ ($R_\\odot$)")
 axs[0].set_xlabel("Time since RLOF (yr)")
 
 
+axs[0].annotate(
+    "Donor",
+    xy=(min_age - 450, 365),
+    xycoords="data",
+    xytext=(10, -15),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
+axs[0].annotate(
+    "Roche lobe",
+    xy=(min_age - 450, 450),
+    xycoords="data",
+    xytext=(10, 15),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
+axs[0].annotate(
+    "Binary separation",
+    xy=(min_age - 450, 1180),
+    xycoords="data",
+    xytext=(10, -15),
+    textcoords="offset points",
+    arrowprops=dict(
+        arrowstyle="-",
+        connectionstyle="angle,angleA=0,angleB=90,rad=0",
+        color="C9",
+        linewidth=0.75,
+    ),
+    fontsize=8,
+    ha="left",
+    va="center",
+)
+
+
+textx = min_age + 510
+
+axs[0].text(textx, 1205, "$0.30$", fontsize=8, ha="center", va="center", zorder=1001)
+
+axs[0].text(textx, 1340, "$0.25$", fontsize=8, ha="center", va="center", zorder=1001)
+
+axs[0].text(textx, 1455, "$0.20$", fontsize=8, ha="center", va="center", zorder=1001)
+
+axs[0].text(textx, 1555, "$0.15$", fontsize=8, ha="center", va="center", zorder=1001)
+
+axs[0].text(textx, 1658, "$0.10$", fontsize=8, ha="center", va="center", zorder=1001)
+
+axs[0].text(textx, 1762, "$0.05$", fontsize=8, ha="center", va="center", zorder=1001)
+
+axs[0].text(
+    textx - 250,
+    965,
+    "$\\delta=0.40$",
+    fontsize=8,
+    ha="center",
+    va="center",
+    zorder=1001,
+)
+
+axs[0].text(
+    textx - 70,
+    1075,
+    "$\\delta=0.35$",
+    fontsize=8,
+    ha="center",
+    va="center",
+    zorder=1001,
+)
+
+
+import matplotlib.patches as mpatches
+
+rect = mpatches.Rectangle(
+    (textx - 60, 1000), 120, 2000, linewidth=1, edgecolor="w", facecolor="w", zorder=100
+)
+axs[0].add_patch(rect)
+
 for i, (q, R) in enumerate(
     zip(
         [0.40, 0.35, 0.3, 0.25, 0.2, 0.15, 0.1, 0.05],
@@ -423,7 +517,7 @@ for i, (q, R) in enumerate(
             linewidth=1,
         )
         # axs[3].plot((r.sb.m2 / star.mass)[star.age <= r.age[0]], r.sb.m2[star.age <= r.age[0]], c=color, linewidth=1)
-        axs[3].plot(
+        axs[4].plot(
             (r.star_2_mass / r.star_1_mass)[ind2:],
             (
                 (10**r.lg_mstar_dot_1 - 10**r.lg_wind_mdot_1 / (1 - r.beta_accretion))
@@ -433,22 +527,26 @@ for i, (q, R) in enumerate(
             linewidth=1,
         )
 
-        axs[4].plot(
+        axs[3].plot(
             (r.star_2_mass / r.star_1_mass)[ind2:],
             10 ** r.lg_mstar_dot_1[ind2:],
             c=color,
             linewidth=1,
         )
 
-axs[4].set_ylim(-0.0001, 0.02)
+axs[3].set_ylim(-0.0001, 0.02)
 # axs[4].set_yscale("log")
 
 
 axs[1].set_ylabel("$R_\\textrm{d} / R_\\textrm{RL}$")
 axs[2].set_ylabel("$P_\\textrm{orb}$ (days)")
 axs[2].set_ylim(1700, 6400)
-axs[3].set_ylabel("$\dot{M}_\\textrm{RLOF} / \dot{M}_\\textrm{tot}$")
-axs[4].set_ylabel("$\dot{M}_\\textrm{tot}$ ($M_\\odot$/yr)")
+axs[2].set_yticks([2400, 4000, 6300])
+axs[4].set_yticks([0, 0.5, 1])
+axs[4].set_ylabel("$\dot{M}_\\textrm{RLOF} / \dot{M}_\\textrm{tot}$")
+axs[3].set_yticks([0, 0.003, 0.01, 0.018], ["0", "0.003", "0.01", "0.018"])
+axs[3].set_ylim(-0.001, 0.02)
+axs[3].set_ylabel("$\dot{M}_\\textrm{tot}$ ($M_\\odot$/yr)")
 
 for ax in axs[1:-1]:
     ax.tick_params(labelbottom=False)
@@ -460,6 +558,7 @@ for label, ax in zip(labels, axs):
         ax.text(0.025, 0.95, label, transform=ax.transAxes, ha="left", va="top")
 
 axs[0].text(0.025, 0.985, "(a)", transform=axs[0].transAxes, ha="left", va="top")
+axs[4].set_xlabel("$q$ ($M_\\textrm{a} / M_\\textrm{d}$)")
 
 plt.savefig("/home/koen/LaTeX-setup/plots/thesis-delta.pgf", format="pgf")
 plt.show()
@@ -474,4 +573,13 @@ for r in grid.filter(delta=delta, R=585):
     plt.plot(r.R, c=cmap(norm(delta)))
     plt.plot(r.binary_separation, c=cmap(norm(delta)))
 
+plt.show()
+# %%
+
+(r.bulk_names)
+# %%
+
+plt.plot(r.age, r.he_core_lgT)
+plt.plot(r.age, r.he_core_lgRho)
+plt.plot(r.age, r.central_degeneracy)
 plt.show()
