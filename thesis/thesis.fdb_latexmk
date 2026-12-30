@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex thesis"] 1798506098.47201 "thesis.aux" "thesis.bbl" "thesis" 1798506146.19774 0
+["bibtex thesis"] 1798593211.02242 "thesis.aux" "thesis.bbl" "thesis" 1798594299.45895 0
   "./master.bib" 1798418873.52224 79512 69a66beff9c211f5943de5ca37596ffd ""
   "/home/koen/LaTeX-setup//LaTeX-files/astroads.bst" 1749043538.08685 34112 1c8fef170ad7a9cf26b8c2b0f98f8a36 ""
-  "thesis.aux" 1798506145.98098 25356 6ee9c1b0dc256f7804deffd23547a43d "pdflatex"
+  "thesis.aux" 1798594299.24455 26464 f69d952b7334d54fed8713040f8625af "pdflatex"
   (generated)
   "thesis.bbl"
   "thesis.blg"
   (rewritten before read)
-["pdflatex"] 1798506135.24866 "thesis.tex" "thesis.pdf" "thesis" 1798506146.19793 0
+["pdflatex"] 1798594288.42991 "thesis.tex" "thesis.pdf" "thesis" 1798594299.45913 0
   "/home/koen/LaTeX-setup//LaTeX-files/aastex.sty" 1748955955.4375 5890 7cbd952ddad525c1698b12ec0e043a96 ""
   "/home/koen/LaTeX-setup//plots/thesis-2-2.pgf" 1797977267.09866 336711 6adb5f5e7fc3698a3236961ff1614f02 ""
   "/home/koen/LaTeX-setup//plots/thesis-3.pgf" 1797707345.97688 107649 28bd21350338de1a74185c7bbfa3630b ""
@@ -17,6 +17,7 @@
   "/home/koen/LaTeX-setup//plots/thesis-app-2.pgf" 1796771937.6554 69228 ff1ea42809f51bbef1386b1df68d0fbf ""
   "/home/koen/LaTeX-setup//plots/thesis-app-3.pgf" 1797633967.20686 80502 3368b5809320c0ec5a396375ac3ef900 ""
   "/home/koen/LaTeX-setup//plots/thesis-app-4.pgf" 1797633930.6533 44865 83f539d419ac8f9d28b989266b78c31b ""
+  "/home/koen/LaTeX-setup//plots/thesis-app-6.pgf" 1798578876.18163 129098 79c2fe1cd0b1c815ba2060b73d7b810d ""
   "/home/koen/LaTeX-setup//plots/thesis-delta.pgf" 1798297553.84801 296999 451cc10f046d7829bf9c67476d5f2743 ""
   "/home/koen/LaTeX-setup//plots/thesis-q.pgf" 1798297503.08016 293400 efbd89a385e1752f23960790076fcaad ""
   "/home/koen/LaTeX-setup//plots/thesis-results-3.pgf" 1796775406.99949 83707 7c499745af9dae3fb7e04e3822a3b30a ""
@@ -271,7 +272,7 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795618516 2968239 117511d5ee66ac4dcc4b846e194fe65e ""
   "appendices/instabilities.tex" 1798505047.26712 59 cf7b6f769836b9c8e6e73f21586ef0e5 ""
   "appendices/research-data-management.tex" 1796152838.7827 1056 13570ed45e46590bf99a402db3239596 ""
-  "chapters/approach.tex" 1798506133.82279 28160 9e81064b7c1d3b2b9921f19397df0851 ""
+  "chapters/approach.tex" 1798594287.3272 34212 e34e86b1418e8b139a3ae89eefb384d8 ""
   "chapters/conclusion.tex" 1796152841.08392 238 c0c920d4fd4eb0c7ebb3ff5edc3930f2 ""
   "chapters/introduction.tex" 1796155447.70552 1560 eb511c22171e0f80e1206a6452958db6 ""
   "chapters/res-accretor.tex" 1796819564.55261 1344 534817315698bc011fb5f61193283db7 ""
@@ -279,11 +280,11 @@
   "chapters/res-donor.tex" 1798297954.95553 15256 8a9de9a5547084ca1f1b446cde127ce8 ""
   "chapters/res-population.tex" 1796857841.84893 719 69eb267b68554122429d0c1f6845f7a9 ""
   "logo/RU_logo.png" 1697811282 34559 724abce95c3743fcc865cdcaf34e09e0 ""
-  "thesis.aux" 1798506145.98098 25356 6ee9c1b0dc256f7804deffd23547a43d "pdflatex"
-  "thesis.bbl" 1798506098.52726 16516 2793c0faeea1876923aef57351550086 "bibtex thesis"
-  "thesis.out" 1798506145.98298 4772 26a4c7a36a2cdf8045c82c76fc71adbb "pdflatex"
+  "thesis.aux" 1798594299.24455 26464 f69d952b7334d54fed8713040f8625af "pdflatex"
+  "thesis.bbl" 1798593211.0716 17255 f065dd85c2b4a8a165775c40571a06e7 "bibtex thesis"
+  "thesis.out" 1798594299.24639 4792 6abd2b549d124594e0ca82e645f8792c "pdflatex"
   "thesis.tex" 1798505462.37252 1751 421d315d50169998d05918169340de79 ""
-  "thesis.toc" 1798506145.98298 2485 e98593365c73222e297038fad6a71cae "pdflatex"
+  "thesis.toc" 1798594299.24639 2489 d539826cd3f70c7b1946bae2ab57bb34 "pdflatex"
   "thesiscls.cls" 1798053095.41169 14231 adc65bd32cbf7e5a4bdcea38c966e658 ""
   (generated)
   "thesis.aux"

@@ -114,64 +114,119 @@ These procedures are described in more detail in Appendix \ref{app:instabilities
 
 \subsection{Model saving}
 
-I save a model at the start of every thermal pulse as checkpoint which can be used to start additional simulations from.
+To efficiently simulate binary star systems with \texttt{MESA}, we save single-star model checkpoints that can serve as starting points for the binary star evolution (see Section \ref{sec:binary}).
+Up to and including the E--AGB, we adopt an approach similar to \citet{temmink2022}, saving a model whenever the stellar radius increases by more than \(10\;R_\odot\) or 25\% relative to the previously saved model.
+During the TP--AGB, where the radial evolution is strongly affected by thermal pulses, we instead save a model immediately before each pulse, regardless of the radius at that point.
+This ensures that binary simulations can be initiated at any stage throughout the TP--AGB phase.
+Figure~\ref{fig:saving-models} illustrates when model checkpoints are saved for an example \(1.8\;M_\odot\) single-star simulation.
 
-\section{Detailed Binary Star Models}
+\begin{figure}
+	\centering
+	\incplot{thesis-app-6}
+	\caption{Radius evolution of a \(1.8\;M_\odot\) star from the pre--MS to the end of the TP--AGB, shown separately for each evolutionary phase.
+		Dots indicate saved models available as starting points for binary simulations.
+	}
+	\label{fig:saving-models}
+\end{figure}
 
-We simulate the binary star evolution in \texttt{MESA} by finding an appropriate single star model checkpoint as described in Section \ref{simple-bin}.
-We then define an additional point source which represents the
-accretor and start the binary evolution with appropriate starting conditions.
+\section{Detailed Binary Star Models}\label{sec:binary}
 
-Our binary evolution includes Tides (Subsection \ref{subsec-tides}), Wind mass transfer (\ref{subsec-wmt}) and non-conservative Roche lobe Overflow (\ref{subsec-rlof}.
-We only look at circular binaries.
+We model the binary star evolution with \texttt{MESA}, starting from an appropriate single-star model checkpoint selected as described in Section~\ref{simple-bin}.
+A point source representing the accretor is then introduced to the simulation, and the binary evolution is initiated with appropriate initial conditions.
+Our models account for tidal interactions (Section~\ref{subsec-tides}), wind mass transfer (Section~\ref{subsec-wmt}), and non-conservative Roche-lobe overflow (Section~\ref{subsec-rlof}).
+All binaries are assumed to have circular orbits, and we do not attempt to model common-envelope evolution.
 
 \subsection{Tides}\label{subsec-tides}
 
-Our detailed MESA models are non-rotating.
-However, to account for spin-orbit coupling we keep track of the
-stellar spin of the star outside the detailed MESA computations.
-This means spin of the star has no effect on the evolution of the star and it is only used to affect the tides.
+Our detailed stellar models are evolved without rotation.
+Nevertheless, to account for spin--orbit coupling, we independently track the stellar spin and its interaction with the orbit.
+This simplified treatment assumes solid-body rotation and neglects the effects of rotation on the stellar structure and evolution, such as rotational mixing or deformation.
+The stellar spin is therefore only used to calculate the tidal interaction with the orbit.
 
-Because we use a simplified stellar rotation, it determined only by a starting rotation, the moment of inertia and gyration radius evolution and
-the spin-orbit coupling due to the tides.
+We initialise the stellar rotation at \(0.3\) times the critical (break-up) angular velocity at the zero-age main sequence (ZAMS).
+Throughout the evolution, the stellar spin changes both due to structural changes in the star, and tidal interactions with the orbit.
+We adopt the equilibrium tide prescription of \citet{hut1981}, with the modifications to the viscous dissipation rate in convective envelopes introduced by \citet{preece2022}.
 
-We initiate the rotation of the star at \(0.3 \times\) the breakup velocity at the Zero-Age Main-Sequence.
-
-We then adopt the \citet{hut1981} tidal prescriptions with the modifications to the viscous dissipation rate in convective envelopes from \citet{preece2022} to model the spin-orbit interactions.
-
-The tides, in combination with the radial evolution of the star synchronize the spin and orbit while thermal pulses
-cause brief moments of desynchronization which affects the period of the orbit as shown in Figure \ref{app-fig1}.
-Here the system has already coupled the rotation of the star with the orbit (b), but the brief and drastic changes
-in radius due to thermal pulses (a) briefly decouple the spins.
-The tides and radial evolution of the star then drive
-the system back to synchronization.
-This leads to a repeating, but small modulation in the period of the orbit (c).
-
-The implementation of the tides requires \(M_\text{conv}\), \(R_\text{conv}\) and \(t_\text{conv}\), which
-we keep track of in \texttt{MESA} using user-defined \texttt{extra} routines.
-We then update the angular momentum of the binary using the \texttt{other\_jdot\_ls} hook.
-The stellar spin then gets updated based on composition changes and the tides during the \texttt{run\_star\_extras.inc/extras\_finish\_step} without affecting \texttt{MESA}'s internal rotation parameters.
-
-Change in angular momentum due to tides is given by
-\begin{equation}
-	\dot{J}_\text{LS} = I_\text{eff}\; \dot{\Omega}_\text{LS} \qq{with}  \dot{\Omega}_\text{LS} = 3 \frac{k}{T}\frac{q^{2} }{r_{g}^{2}}\left(\frac{R}{a}\right)^{6} (\Omega_\text{orb} - \Omega_\text{star}).
+For circular orbits, the change in stellar angular momentum due to tidal spin-orbit (LS) coupling is given by
+\begin{equation}\label{eq:LS}
+	\dot{J}_\text{star;LS} = I_\text{star;eff}\; \dot{\Omega}_\text{star;LS}, \qq{where}  \dot{\Omega}_\text{star;LS} = 3 \frac{k}{T}\frac{q^{2} }{r_{g}^{2}}\left(\frac{R}{a}\right)^{6} (\Omega_\text{orb} - \Omega_\text{star}).
 \end{equation}
-Using the conservation of angular momentum under the absence of mass loss and tidal interactions, the change in stellar rotation \(\dot{\Omega}_\text{star;struc}\) due to structural changes is given by
+Here, \(I_\text{eff}\) is the effective stellar moment of inertia, which is obtained by integrating over spherical mass shells:
 \begin{equation}
-	\dot{\Omega}_\text{star;struc} = - \Omega_\text{star} \frac{\dd{\ln I_\text{eff}} }{\dd{t}}
+	I_\text{eff} = \frac{2}{3} \int_0^{M} r^{2} \,\dd{m} \approx \frac{2}{3} \sum_{k=1}^{N} \Delta m_{k} r_{k}^{2},
 \end{equation}
+where \(N\) is the number of mesh cells, \(\Delta m_{k}\) is the mass of cell \(k\), and \(r_{k}\) is its representative radius.
+In equation \eqref{eq:LS}, the mass ratio is defined as \(q=M_\text{acc}/M_\text{don}\), and \(r_g^2=I_\text{star;eff}/(MR^2)\) is the squared radius of gyration.
+The stellar radius and orbital separation are denoted by \(R\) and \(a\), respectively, while \(\Omega_\text{orb}\) and \(\Omega_\text{star}\) are the orbital and stellar angular velocities.
+The tidal dissipation rate \(k/T\) is calculated following \citet{preece2022}, using
+\begin{equation}\label{eq:k_over_T}
+	\frac{k}{T} =f_\text{conv}\cdot
+	\left(\frac{R_\text{conv}}{R}\right)^{a(z)}
+	\left(\frac{M_\text{conv}}{M}\right)^{b(z)}
+	\frac{c(z)}{t_\text{conv}}, \qq{where} t_\text{conv} = 0.4311 \left( \frac{3 M_\text{conv} R_\text{conv}^{2}}{L} \right)^{1 / 3} \text{yr}
+\end{equation}
+Here, \(M_\text{conv}\) and \(R_\text{conv}\) are the mass and radius of the convective envelope, \(t_\text{conv}\) represents the turnover timescale of the convective envelope and \(L\) denotes the luminosity.
+The metallicity-dependent coefficients are given by
+\begin{equation}
+	a  = 2.72 + 0.63\log z,\qq{}
+	b  = 0.68 - 0.219\log z,\qq{}
+	c  = 0.12 - 0.023\log z,
+\end{equation}
+with \(z\) being the initial metallicity of the star.
+The term \(f_\text{conv}\) in equation \eqref{eq:k_over_T} accounts for the reduced efficiency of convective damping when the tidal forcing period is shorter than the convective turnover timescale.
+Several prescriptions exist for this factor.
+Here, we adopt the \emph{Binary Star Evolution} \citep[BSE;][]{hurley1902} definition:
+\begin{equation}
+	f_\text{conv} =
+	\min\left[1,\left(\frac{P_\text{tid}}{2t_\text{conv}}\right)^2\right],
+	\qq{where the tidal forcing period}
+	P_\text{tid} =
+	\frac{2\pi}{|\Omega_\text{orb}-\Omega_\text{star}|}.
+\end{equation}
+The corresponding change in orbital angular momentum is simply given by \(\dot{J}_\text{orb;LS} = -\dot{J}_\text{star;LS}\),
+so that the total angular momentum of the orbit and stellar spin is conserved by tidal interactions in the absence of mass loss.
 
-% omega = s%xtra(x_omega)
-% I_eff = s%xtra(x_I_eff)
+We implement the tidal prescription in \texttt{MESA} using user-defined \texttt{extra} routines.
+The tidal torque is applied to the orbit through the \texttt{other\_jdot\_ls} hook, while the stellar spin is updated each timestep through the \texttt{extras\_finish\_step} subroutine, defined in \texttt{run\_star\_extras.inc}.
+In addition, we continuously update the effective stellar moment of inertia and corresponding radius of gyration based on the evolving stellar structure.
+
+Figure~\ref{app-fig1} illustrates the interplay between stellar expansion and tidal interactions during the TP--AGB for a system that has approached synchronisation.
+As shown in subplot (a), thermal pulses cause rapid variations in the stellar radius, which temporarily disturb the spin--orbit synchronisation (b).
+Tidal interactions subsequently restore synchronisation, resulting in small, recurring modulations of the orbital period, as shown in subplot (c).
+
+% Our detailed MESA models are non-rotating.
+% However, to account for spin-orbit coupling we keep track of the
+% stellar spin of the star outside the detailed MESA computations.
+% This means spin of the star has no effect on the evolution of the star and it is only used to affect the tides.
 %
-% ! --- angular momentum loss due to structural change
-% I_old = s%xtra(x_I_old)
-% if (I_old > 0d0 .and. s%dt > 0d0) then
-%     dlnI_dt = (log(I_eff) - log(I_old))/s%dt
-% else
-%     dlnI_dt = 0d0
-% end if
-% domega_dt_structure = -omega*dLnI_dt
+% Because we use a simplified stellar rotation, it determined only by a starting rotation, the moment of inertia and gyration radius evolution and
+% the spin-orbit coupling due to the tides.
+%
+% We initiate the rotation of the star at \(0.3 \times\) the breakup velocity at the Zero-Age Main-Sequence.
+%
+% We then adopt the \citet{hut1981} tidal prescriptions with the modifications to the viscous dissipation rate in convective envelopes from \citet{preece2022} to model the spin-orbit interactions.
+%
+% The tides, in combination with the radial evolution of the star synchronize the spin and orbit while thermal pulses
+% cause brief moments of desynchronization which affects the period of the orbit as shown in Figure \ref{app-fig1}.
+% Here the system has already coupled the rotation of the star with the orbit (b), but the brief and drastic changes
+% in radius due to thermal pulses (a) briefly decouple the spins.
+% The tides and radial evolution of the star then drive
+% the system back to synchronization.
+% This leads to a repeating, but small modulation in the period of the orbit (c).
+%
+% The implementation of the tides requires \(M_\text{conv}\), \(R_\text{conv}\) and \(t_\text{conv}\), which
+% we keep track of in \texttt{MESA} using user-defined \texttt{extra} routines.
+% We then update the angular momentum of the binary using the \texttt{other\_jdot\_ls} hook.
+% The stellar spin then gets updated based on composition changes and the tides during the \texttt{run\_star\_extras.inc/extras\_finish\_step} without affecting \texttt{MESA}'s internal rotation parameters.
+%
+% Change in angular momentum due to tides is given by
+% \begin{equation}
+% 	\dot{J}_\text{LS} = I_\text{eff}\; \dot{\Omega}_\text{LS} \qq{with}  \dot{\Omega}_\text{LS} = 3 \frac{k}{T}\frac{q^{2} }{r_{g}^{2}}\left(\frac{R}{a}\right)^{6} (\Omega_\text{orb} - \Omega_\text{star}).
+% \end{equation}
+% Using the conservation of angular momentum under the absence of mass loss and tidal interactions, the change in stellar rotation \(\dot{\Omega}_\text{star;struc}\) due to structural changes is given by
+% \begin{equation}
+% 	\dot{\Omega}_\text{star;struc} = - \Omega_\text{star} \frac{\dd{\ln I_\text{eff}} }{\dd{t}}
+% \end{equation}
 
 \sidefigure{%
 	\incplot{thesis-app-1}
@@ -182,7 +237,7 @@ Using the conservation of angular momentum under the absence of mass loss and ti
 	The time axis is centred on the 17th thermal pulse, with time expressed in kyr.
 	\label{app-fig1}
 }
-\subsection{Wind mass-loss}\label{subsec-wmt}
+\subsection{Wind mass-transfer}\label{subsec-wmt}
 
 We use the \citet{saladino2018, saladino2019} wind mass--transfer prescription.
 This prescription parameterizes the angular momentum losses due to non-conservative wind mass--transfer as
@@ -210,6 +265,15 @@ The angular momentum loss term \(\dot{J}_\text{star;ML}\) from equation \eqref{j
 We apply \(\dot{J}_\text{wind;orbit}\) using the \texttt{other\_jdot\_ml} hook and we update the stellar spin together with the changes due to the tides and structure during the \texttt{run\_star\_extras.inc/extras\_finish\_step}.
 
 Lastly, we continuously update \texttt{MESA}'s internal wind transfer efficiency parameter to be equal to \(\beta \) using the \texttt{other\_binary\_wind\_transfer} hook.
+
+In addition to tidal interactions, structural changes in the star affect its rotation through changes in its moment of inertia.
+Assuming angular momentum conservation in the absence of tidal interactions, the corresponding change in the stellar angular velocity is
+\begin{equation}
+	\dot{\Omega}_\text{star;struc}
+	= -\Omega_\text{star}
+	\frac{\dd{\ln I_\text{eff}}}{\dd{t}}.
+\end{equation}
+The total stellar spin evolution is therefore determined by the combination of structural and tidal contributions.
 
 \subsection{Roche Lobe Overflow}\label{subsec-rlof}
 
