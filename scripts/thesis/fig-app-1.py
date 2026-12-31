@@ -39,6 +39,19 @@ berry = "#8f2011"
 maroon = "#730e04"
 mahogany = "#4a0004"
 
+scolors = [
+    "#4E79A7",
+    "#F28E2B",
+    "#E15759",
+    "#76B7B2",
+    "#59A14E",
+    "#EDC949",
+    "#B07AA2",
+    "#FF9DA7",
+    "#9C755F",
+]
+
+
 import mesa_reader as mr
 from scripts.general_utils.mesa_grid_2 import MesaGrid, SimpleBinary
 
@@ -101,13 +114,15 @@ fig, axs = plt.subplots(
 # axs[2].plot(r.age, r.Omega_star)
 
 
-axs[2].plot(r.age, r.Omega_star, c="C9", linewidth=1, zorder=-1)
-axs[2].plot(r.age, 2 * np.pi / r.period_days / 24 / 3600, c="k", linewidth=1, zorder=1)
+axs[2].plot(r.age, r.Omega_star, c="C9", linewidth=0.75, zorder=-1)
+axs[2].plot(
+    r.age, 2 * np.pi / r.period_days / 24 / 3600, c=scolors[1], linewidth=1, zorder=1
+)
 
 
-axs[1].plot(r.age, r.Omega_star, c="k", linewidth=1, zorder=100)
+axs[1].plot(r.age, r.Omega_star, c=scolors[0], linewidth=1, zorder=100)
 axs[1].plot(
-    r.age, 2 * np.pi / r.period_days / 24 / 3600, c="C9", linewidth=1, zorder=-1
+    r.age, 2 * np.pi / r.period_days / 24 / 3600, c="C9", linewidth=0.75, zorder=-1
 )
 
 
@@ -141,7 +156,7 @@ axs[0].set_xticks(
     ],
 )
 
-axs[2].set_xlabel("Time since TP 17 (kyr)")
+axs[2].set_xlabel("Time since 17\\textsuperscript{th} TP (kyr)")
 axs[0].set_ylabel("$R$ ($R_\\odot$)")
 axs[1].set_ylabel("$\\Omega_\\textrm{star}$ (rad/s)")
 axs[2].set_ylabel("$\\Omega_\\textrm{orb}$ (rad/s)")

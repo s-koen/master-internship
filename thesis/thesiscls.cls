@@ -243,10 +243,11 @@
 	\emergencystretch 3em
 	\begin{titlepage}
 		\thispagestyle{empty}
-		\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)}]
-			\node[anchor=north,xshift=10.4cm,yshift=-0.8cm]{\includegraphics[width=10cm]{logo/RU_logo.png}};
+		\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)}]
+			\node[anchor=south,xshift=10.4cm,yshift=0.8cm]{\includegraphics[width=10cm]{logo/RU_logo.png}};
 		\end{tikzpicture}
 
+		\vspace{-1cm}
 		\ifx\theinstitute\undefined
 			\noindent{\color{lightgray} \small \thesupertitle}\\
 		\else
@@ -254,7 +255,8 @@
 		\fi
 		\begin{minipage}[t]{\textwidth}
 			\begin{flushleft}
-				{\fontsize{32pt}{32pt} \ebseries \color{ladybug} \lsstyle  \thetitle}\\[0.4cm]
+				\vspace{0.5cm}
+				{\fontsize{28}{28} \ebseries \color{ladybug} \lsstyle  \thetitle}\\[0.4cm]
 				{\Large \itshape \color{mahogany} \thesubtitle}
 			\end{flushleft}
 		\end{minipage}\\[1.0cm]

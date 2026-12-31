@@ -68,7 +68,7 @@ During the AGB phase, we follow \citet{rees2024b} and apply exponential overshoo
 At the bottom of the pulse-driven convective zone (PDCZ), we use \(f=0.008\) \citep{herwig2008}, while at the bottom of the convective envelope we adopt \(f=0.016\) \citep{herwig1900}.
 For all exponential overshooting prescriptions, the inward offset parameter is set to be \(f_0=f/10\).
 
-\subsection{Wind}
+\subsection{Stellar Winds}\label{subsection:winds}
 We neglect wind mass-losses until the AGB, consistent with TP--AGB models from \citet{rees2024b} and \citet{karakas2014}.
 On the AGB, we use the stellar winds prescription from \citet{vassiliadis1993}.
 This prescription relates the masses and pulsation periods of AGB stars (which are Mira variables) to the wind mass-loss rates:
@@ -145,7 +145,7 @@ The stellar spin is therefore only used to calculate the tidal interaction with 
 
 We initialise the stellar rotation at \(0.3\) times the critical (break-up) angular velocity at the zero-age main sequence (ZAMS).
 Throughout the evolution, the stellar spin changes both due to structural changes in the star, and tidal interactions with the orbit.
-We adopt the equilibrium tide prescription of \citet{hut1981}, with the modifications to the viscous dissipation rate in convective envelopes introduced by \citet{preece2022}.
+We adopt the classical equilibrium tide prescription of \citet{hut1981}, with the modifications to the viscous dissipation rate in convective envelopes as described by \citet{preece2022}.
 
 For circular orbits, the change in stellar angular momentum due to tidal spin-orbit (LS) coupling is given by
 \begin{equation}\label{eq:LS}
@@ -167,10 +167,12 @@ The tidal dissipation rate \(k/T\) is calculated following \citet{preece2022}, u
 \end{equation}
 Here, \(M_\text{conv}\) and \(R_\text{conv}\) are the mass and radius of the convective envelope, \(t_\text{conv}\) represents the turnover timescale of the convective envelope and \(L\) denotes the luminosity.
 The metallicity-dependent coefficients are given by
-\begin{equation}
+\begin{equation}\label{eq:correct}
 	a  = 2.72 + 0.63\log z,\qq{}
-	b  = 0.68 - 0.219\log z,\qq{}
-	c  = 0.12 - 0.023\log z,
+	b  = 0.68 - 0.219\log z,\qq{and}
+	c  = 0.12 - 0.023\log z,\footnote{There is a typo in \citet{preece2022}, where \(c\) is listed as \(0.22 - 0.023 \log z\).
+		The correct expression for \(c\) is given in equation \eqref{eq:correct}.
+	}
 \end{equation}
 with \(z\) being the initial metallicity of the star.
 The term \(f_\text{conv}\) in equation \eqref{eq:k_over_T} accounts for the reduced efficiency of convective damping when the tidal forcing period is shorter than the convective turnover timescale.
@@ -194,86 +196,150 @@ Figure~\ref{app-fig1} illustrates the interplay between stellar expansion and ti
 As shown in subplot (a), thermal pulses cause rapid variations in the stellar radius, which temporarily disturb the spin--orbit synchronisation (b).
 Tidal interactions subsequently restore synchronisation, resulting in small, recurring modulations of the orbital period, as shown in subplot (c).
 
-% Our detailed MESA models are non-rotating.
-% However, to account for spin-orbit coupling we keep track of the
-% stellar spin of the star outside the detailed MESA computations.
-% This means spin of the star has no effect on the evolution of the star and it is only used to affect the tides.
-%
-% Because we use a simplified stellar rotation, it determined only by a starting rotation, the moment of inertia and gyration radius evolution and
-% the spin-orbit coupling due to the tides.
-%
-% We initiate the rotation of the star at \(0.3 \times\) the breakup velocity at the Zero-Age Main-Sequence.
-%
-% We then adopt the \citet{hut1981} tidal prescriptions with the modifications to the viscous dissipation rate in convective envelopes from \citet{preece2022} to model the spin-orbit interactions.
-%
-% The tides, in combination with the radial evolution of the star synchronize the spin and orbit while thermal pulses
-% cause brief moments of desynchronization which affects the period of the orbit as shown in Figure \ref{app-fig1}.
-% Here the system has already coupled the rotation of the star with the orbit (b), but the brief and drastic changes
-% in radius due to thermal pulses (a) briefly decouple the spins.
-% The tides and radial evolution of the star then drive
-% the system back to synchronization.
-% This leads to a repeating, but small modulation in the period of the orbit (c).
-%
-% The implementation of the tides requires \(M_\text{conv}\), \(R_\text{conv}\) and \(t_\text{conv}\), which
-% we keep track of in \texttt{MESA} using user-defined \texttt{extra} routines.
-% We then update the angular momentum of the binary using the \texttt{other\_jdot\_ls} hook.
-% The stellar spin then gets updated based on composition changes and the tides during the \texttt{run\_star\_extras.inc/extras\_finish\_step} without affecting \texttt{MESA}'s internal rotation parameters.
-%
-% Change in angular momentum due to tides is given by
-% \begin{equation}
-% 	\dot{J}_\text{LS} = I_\text{eff}\; \dot{\Omega}_\text{LS} \qq{with}  \dot{\Omega}_\text{LS} = 3 \frac{k}{T}\frac{q^{2} }{r_{g}^{2}}\left(\frac{R}{a}\right)^{6} (\Omega_\text{orb} - \Omega_\text{star}).
-% \end{equation}
-% Using the conservation of angular momentum under the absence of mass loss and tidal interactions, the change in stellar rotation \(\dot{\Omega}_\text{star;struc}\) due to structural changes is given by
-% \begin{equation}
-% 	\dot{\Omega}_\text{star;struc} = - \Omega_\text{star} \frac{\dd{\ln I_\text{eff}} }{\dd{t}}
-% \end{equation}
-
 \sidefigure{%
 	\incplot{thesis-app-1}
 }{%
-	Evolution of the donor's radius and the stellar and orbital angular velocities for a near Roche lobe filling binary around the 17th to 21st thermal pulses.
-	(a) Donor's stellar radius in blue and Roche lobe radius in orange. (b) Stellar spin angular velocity in black and orbital angular velocity in gray. (c) Zoom in on the angular velocities to show the changes is orbital angular velocity in black.
-	Here the stellar spin angular velocity is shown in gray.
-	The time axis is centred on the 17th thermal pulse, with time expressed in kyr.
+	Evolution of the donor's radius and the stellar and orbital angular velocities for a near Roche lobe filling binary around the 17\textsuperscript{th} to 21\textsuperscript{st} thermal pulses.
+	(a) Donor radius (blue) and Roche-lobe radius (orange).
+	(b) Stellar spin angular velocity (blue) and orbital angular velocity (grey).
+	(c) Zoom-in on the angular velocities, showing variations in the
+	orbital angular velocity (orange) and in the stellar spin angular velocity (grey).
+	The time axis is centred on the 17\textsuperscript{th} thermal pulse and expressed in kyr.
 	\label{app-fig1}
 }
-\subsection{Wind mass-transfer}\label{subsec-wmt}
 
-We use the \citet{saladino2018, saladino2019} wind mass--transfer prescription.
-This prescription parameterizes the angular momentum losses due to non-conservative wind mass--transfer as
+\subsection{Wind mass transfer}\label{subsec-wmt}
+
+In binary systems, stellar winds can provide a channel for mass transfer when a fraction of the material lost by one star is accreted by its companion.
+This process is particularly relevant for TP--AGB stars, which can lose substantial amounts of mass through stellar winds.
+Not only can these winds alter the orbital evolution of the binary, the accreted mass lost through the winds can enrich of the accretor with s-process elements.
+Therefore, we deem it important to consider this effect in our detailed binary simulation and implement the prescription of \citet{saladino2018, saladino2019}, which is based on 3D hydrodynamical simulations of AGB stars in binaries.
+
+The wind mass-transfer prescription of \citet{saladino2018, saladino2019} describes parameterisations of the accretion efficiency of the companion \(\beta \), and the specific orbital angular momentum carried away by escaping material \(\eta \).
+These are then used to compute orbital angular momentum losses due to matter leaving the binary:
 \begin{equation}\label{jdotwind}
-	\dot{J}_\text{wind} = \eta a^{2}\Omega_\text{orb}(1-\beta )\dot{M}_\text{d} + \dot{J}_\text{star;ML} \qq{with} \dot{J}_\text{wind;orbit} = \dot{J}_\text{wind} - \dot{J}_\text{star;ML}
+	\dot{J}_\text{wind;orbit}
+	= \eta a^{2}\Omega_\text{orb}\dot{M}_\text{bin} \qq{where} \dot{M}_\text{bin} = (1-\beta)\dot{M}_\text{d;wind}.
 \end{equation}
-Here, \(\beta = - \dot{M}_\text{a} / \dot{M}_\text{d;wind}\) is the fraction of mass which is accreted by the companion star and \(\eta \) is a measure for the specific angular momentum of material which is lost.
-The term \(\dot{J}_\text{star;ML}\) is the angular momentum loss from the rotating donor star due to mass loss.
-The accretion fraction \(\beta \) is given by
+Here, \(a\) is the orbital separation and \(\Omega_\text{orb}\) is the
+orbital angular velocity.
+The accretion efficiency is given by
 \begin{equation}
-	\beta = \min (\alpha \beta_\text{BHL}, \beta_\text{max}) \qq{where} \alpha = 0.75 + \frac{1}{k_{1} + (k_{2}v_\infty / v_\text{orb})^{5}}
+	\beta = \min(\alpha \beta_\text{BHL}, \beta_\text{max}),
+	\qq{with}
+	\alpha = 0.75 +
+	\frac{1}{k_1 + (k_2 v_\text{wind} / v_\text{orb})^5}
+	\qq{and}
+	\begin{aligned}
+		k_1              & = 1.7 + 0.3q^{-1},      \\
+		k_2              & = 0.5 + 0.2q^{-1},      \\
+		\beta_\text{max} & = \min(0.3, 1.4q^{-2}).
+	\end{aligned}
 \end{equation}
-and \(k_{1} = 1.7 + 0.3 q^{-1} \), \(k_{2} = 0.5 + 0.2q^{-1} \), \(\beta_\text{max} = \min (0.3, 1.4 q^{-2})\). The term \(\beta_\text{BHL}\), based on the Bondi-Hoyle-Lyttleton (BHL) formulation from \citet{bondi1944,hoyle1939} is given by
+The mass ratio is defined as \(q=M_\text{acc}/M_\text{donor}\) and \(v_\text{wind}\) and \(v_\text{orb}\) represent the wind velocity and the relative orbital velocity of the binary respectively.
+We use a constant wind velocity of \(15\; \text{km s}^{-1}\) (see Subsection \ref{subsection:winds}), while computing the orbital
+velocity from the relation
+\(v_\text{orb} = \sqrt{G M_\text{tot}/a}\).
+Finally, \(\beta_\text{BHL}\) is the accretion efficiency as predicted
+by the Bondi--Hoyle--Lyttleton (BHL) formalism
+\citep{hoyle1939,bondi1944}:
 \begin{equation}
-	\beta_\text{BHL} = \frac{1}{1+q^{-2}} \frac{v_\text{orb}^{4}}{v_\text{w}(v_\text{w}^{2}+v^{2}_\text{orb})^{3/2}}.
+	\beta_\text{BHL}
+	= \frac{q^{2}}{(1+q)^{2}}
+	\frac{v_\text{orb}^{4}}
+	{v_\text{wind}(v_\text{wind}^{2}+v_\text{orb}^{2})^{3/2}}.
 \end{equation}
-In this equation, \(v_\text{w}\) is a constant \(15\) km s\(^{-1}\) and equal to the wind velocity used in the wind prescription.
 
-The angular momentum loss term \(\dot{J}_\text{star;ML}\) from equation \eqref{jdotwind} is described by the following equation:
+The specific orbital angular momentum carried away by escaping material \(\eta \) is expressed in units of the orbital angular momentum of the system per reduced mass, \(J / \mu = a^{2} \Omega_\text{orb}\).
+Its value is determined according to
 \begin{equation}
-	\dot{J}_\text{star;ML} = \frac{2}{3}
-	R_\text{d}^{2}\dot{M}_\text{d;wind}\Omega_\text{star} \implies \dot{ \Omega}_\text{star;ML} = \frac{2R_\text{d}^{2}\dot{M}_\text{d;wind}\Omega_\text{star}}{3I_\text{eff}}.
+	\eta = \min\left[
+		\frac{1}{c_1+(c_2 v_\text{wind}/v_\text{orb})^3}
+		+ \frac{q^{2} }{(1+q)^2},\, 0.6
+		\right],
+	\qq{with}
+	\begin{aligned}
+		c_1 & = \max\left(q^{-1},\,0.6q^{-1.7}\right), \\
+		c_2 & = 1.5+0.3q^{-1}.
+	\end{aligned}
 \end{equation}
 
-We apply \(\dot{J}_\text{wind;orbit}\) using the \texttt{other\_jdot\_ml} hook and we update the stellar spin together with the changes due to the tides and structure during the \texttt{run\_star\_extras.inc/extras\_finish\_step}.
+In addition to the orbital angular momentum loss, the stellar winds
+carry away angular momentum from the rotation of the donor.
+Assuming isotropic mass loss from the stellar surface, this contribution
+is given by
+\begin{equation}
+	\dot{J}_\text{star;ML}
+	= \frac{2}{3}
+	R^{2}
+	\dot{M}_\text{d;wind}\Omega_\text{star}.
+\end{equation}
+The effect on the stellar spin is then simply \(\dot{\Omega}_\text{star;ML} = \dot{J}_\text{star;ML} / I_\text{star;eff}\),
+with \(I_\text{star;eff}\) the donor's moment of inertia.
 
-Lastly, we continuously update \texttt{MESA}'s internal wind transfer efficiency parameter to be equal to \(\beta \) using the \texttt{other\_binary\_wind\_transfer} hook.
-
-In addition to tidal interactions, structural changes in the star affect its rotation through changes in its moment of inertia.
-Assuming angular momentum conservation in the absence of tidal interactions, the corresponding change in the stellar angular velocity is
+In addition to mass loss and tidal interactions, structural changes
+in the donor affect its rotation through changes in its moment of inertia.
+Assuming angular momentum conservation in the absence of external torques,
 \begin{equation}
 	\dot{\Omega}_\text{star;struc}
 	= -\Omega_\text{star}
 	\frac{\dd{\ln I_\text{eff}}}{\dd{t}}.
 \end{equation}
-The total stellar spin evolution is therefore determined by the combination of structural and tidal contributions.
+The total change in the donor's angular velocity therefore results from
+mass loss, structural changes, and tides:
+\begin{equation}
+	\dot{\Omega}_\text{star}
+	=
+	\dot{\Omega}_\text{star;LS} + \dot{\Omega}_\text{star;ML}
+	+ \dot{\Omega}_\text{star;struc}.
+\end{equation}
+
+We implement the orbital angular momentum loss due to system mass loss in \texttt{MESA} through the
+\texttt{other\_jdot\_ml} hook.
+The corresponding contribution to the donor's spin evolution is
+included alongside the structural and tidal contributions when
+updating the stellar angular velocity through the \texttt{extras\_finish\_step} subroutine, defined in
+\texttt{run\_star\_extras.inc}.
+The accretion efficiency \(\beta\) is continuously passed to
+\texttt{MESA}'s internal wind mass-transfer prescription through
+the \texttt{other\_binary\_wind\_transfer} hook.
+This ensures that the wind mass accretion rate of the companion is
+consistent with the adopted wind mass-transfer prescription.
+
+% This prescription parameterizes the angular momentum losses due to non-conservative wind mass--transfer as
+% \begin{equation}\label{jdotwind}
+% 	\dot{J}_\text{wind} = \eta a^{2}\Omega_\text{orb}(1-\beta )\dot{M}_\text{d} + \dot{J}_\text{star;ML} \qq{with} \dot{J}_\text{wind;orbit} = \dot{J}_\text{wind} - \dot{J}_\text{star;ML}
+% \end{equation}
+% Here, \(\beta = - \dot{M}_\text{a} / \dot{M}_\text{d;wind}\) is the fraction of mass which is accreted by the companion star and \(\eta \) is a measure for the specific angular momentum of material which is lost.
+% The term \(\dot{J}_\text{star;ML}\) is the angular momentum loss from the rotating donor star due to mass loss.
+% The accretion fraction \(\beta \) is given by
+% \begin{equation}
+% 	\beta = \min (\alpha \beta_\text{BHL}, \beta_\text{max}) \qq{where} \alpha = 0.75 + \frac{1}{k_{1} + (k_{2}v_\infty / v_\text{orb})^{5}}
+% \end{equation}
+% and \(k_{1} = 1.7 + 0.3 q^{-1} \), \(k_{2} = 0.5 + 0.2q^{-1} \), \(\beta_\text{max} = \min (0.3, 1.4 q^{-2})\). The term \(\beta_\text{BHL}\), based on the Bondi-Hoyle-Lyttleton (BHL) formulation from \citet{bondi1944,hoyle1939} is given by
+% \begin{equation}
+% 	\beta_\text{BHL} = \frac{1}{1+q^{-2}} \frac{v_\text{orb}^{4}}{v_\text{w}(v_\text{w}^{2}+v^{2}_\text{orb})^{3/2}}.
+% \end{equation}
+% In this equation, \(v_\text{w}\) is a constant \(15\) km s\(^{-1}\) and equal to the wind velocity used in the wind prescription.
+%
+% The angular momentum loss term \(\dot{J}_\text{star;ML}\) from equation \eqref{jdotwind} is described by the following equation:
+% \begin{equation}
+% 	\dot{J}_\text{star;ML} = \frac{2}{3}
+% 	R_\text{d}^{2}\dot{M}_\text{d;wind}\Omega_\text{star} \implies \dot{ \Omega}_\text{star;ML} = \frac{2R_\text{d}^{2}\dot{M}_\text{d;wind}\Omega_\text{star}}{3I_\text{eff}}.
+% \end{equation}
+%
+% We apply \(\dot{J}_\text{wind;orbit}\) using the \texttt{other\_jdot\_ml} hook and we update the stellar spin together with the changes due to the tides and structure during the \texttt{run\_star\_extras.inc/extras\_finish\_step}.
+%
+% Lastly, we continuously update \texttt{MESA}'s internal wind transfer efficiency parameter to be equal to \(\beta \) using the \texttt{other\_binary\_wind\_transfer} hook.
+%
+% In addition to tidal interactions, structural changes in the star affect its rotation through changes in its moment of inertia.
+% Assuming angular momentum conservation in the absence of tidal interactions, the corresponding change in the stellar angular velocity is
+% \begin{equation}
+% 	\dot{\Omega}_\text{star;struc}
+% 	= -\Omega_\text{star}
+% 	\frac{\dd{\ln I_\text{eff}}}{\dd{t}}.
+% \end{equation}
+% The total stellar spin evolution is therefore determined by the combination of structural and tidal contributions.
 
 \subsection{Roche Lobe Overflow}\label{subsec-rlof}
 

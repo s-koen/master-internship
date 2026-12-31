@@ -121,7 +121,7 @@ plt.contourf(
     Y,
     np.log10(-Phi),
     levels=Phi_L1 * levels,
-    cmap="Blues",
+    cmap="Reds",
     extend="both",
     vmin=Phi_L5,
 )
@@ -130,13 +130,13 @@ plt.contour(
     Y,
     np.log10(-Phi),
     levels=Phi_L1 * levels,
-    cmap="Blues",
+    cmap="Reds",
     extend="both",
     vmin=Phi_L5,
 )
 
 plt.gca().set_aspect("equal")
-# plt.savefig("roche_potential.svg", format="svg", bbox_inches="tight")
+plt.savefig("roche_potential.svg", format="svg", bbox_inches="tight")
 plt.show()
 # %%
 
