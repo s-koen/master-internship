@@ -37,7 +37,7 @@ Electron screening corrections are included using the prescription of \citet{chu
 \subsection{Opacities}
 Our models use high-temperature radiative OPAL opacities \citep{iglesias1993, iglesias1996} for \citet{asplund2009} solar abundances.
 Both Type 1 and Type 2 tables are included to account for carbon and oxygen enhancement during and after helium burning.
-To provide opacities for carbon, nitrogen and oxygen enhanced stellar atmospheres, we use values computed using the \texttt{\AE SOPUS} tool \citep{marigo2009} and \citet{asplund2009} solar-scaled abundances by selecting the \texttt{AESOPUS\_AGSS09.h5} table for low-temperature opacities.
+To also provide opacities for carbon, nitrogen and oxygen enhanced cool stellar atmospheres, we use values computed using the \texttt{\AE SOPUS} tool \citep{marigo2009} and \citet{asplund2009} abundances by selecting the \texttt{AESOPUS\_AGSS09.h5} table for low-temperature opacities.
 
 \subsection{Treatment of Convection}
 Convection is modelled using the modified mixing length theory (MLT) of \citet{henyey1965}, with a mixing length parameter of \(\alpha_\text{MLT} = 1.931\),
@@ -61,7 +61,7 @@ Upon reaching the AGB, we switch to the Schwarzschild criterion for convective s
 \end{equation}
 following the treatment of convection from \citet{cinquegrana2022a}, to avoid difficulties with convergence.
 
-We include convective overshooting during the main-sequence using a step-overshooting prescription an overshooting scale parameter \(f=0.129\).
+We include convective overshooting during the main-sequence using a step-overshooting prescription with an overshooting scale parameter \(f=0.129\).
 During the RGB, we instead adopt exponential overshooting at the base of the convective envelope, with \(f=0.0174\).
 Overshooting is neglected during core helium burning (CHeB).
 During the AGB phase, we follow \citet{rees2024b} and apply exponential overshooting at two convective boundaries to model dredge--up.
@@ -83,7 +83,7 @@ Here, \(P\) is the pulsation period of the AGB star, which is estimated from its
 \begin{equation}
 	\log P = -2.07 + 1.94 \log (R/R_\odot) - 0.9 \log (M/M_\odot).
 \end{equation}
-The mass-loss rate in equation \eqref{eq:vass} is capped by the momentum available from the stars radiation pressure.
+The mass-loss rate in equation \eqref{eq:vass} is capped by the momentum available from the star's radiation pressure.
 Thus, the wind momentum-loss rate, \(\dot{M}v_\mathrm{wind}\) cannot exceed the radiative momentum supply \(L/c\), leading to
 \begin{equation}
 	\dot{M}_\text{max}  = \frac{L}{c v_\text{wind}}.
@@ -306,65 +306,34 @@ the \texttt{other\_binary\_wind\_transfer} hook.
 This ensures that the wind mass accretion rate of the companion is
 consistent with the adopted wind mass-transfer prescription.
 
-% This prescription parameterizes the angular momentum losses due to non-conservative wind mass--transfer as
-% \begin{equation}\label{jdotwind}
-% 	\dot{J}_\text{wind} = \eta a^{2}\Omega_\text{orb}(1-\beta )\dot{M}_\text{d} + \dot{J}_\text{star;ML} \qq{with} \dot{J}_\text{wind;orbit} = \dot{J}_\text{wind} - \dot{J}_\text{star;ML}
-% \end{equation}
-% Here, \(\beta = - \dot{M}_\text{a} / \dot{M}_\text{d;wind}\) is the fraction of mass which is accreted by the companion star and \(\eta \) is a measure for the specific angular momentum of material which is lost.
-% The term \(\dot{J}_\text{star;ML}\) is the angular momentum loss from the rotating donor star due to mass loss.
-% The accretion fraction \(\beta \) is given by
-% \begin{equation}
-% 	\beta = \min (\alpha \beta_\text{BHL}, \beta_\text{max}) \qq{where} \alpha = 0.75 + \frac{1}{k_{1} + (k_{2}v_\infty / v_\text{orb})^{5}}
-% \end{equation}
-% and \(k_{1} = 1.7 + 0.3 q^{-1} \), \(k_{2} = 0.5 + 0.2q^{-1} \), \(\beta_\text{max} = \min (0.3, 1.4 q^{-2})\). The term \(\beta_\text{BHL}\), based on the Bondi-Hoyle-Lyttleton (BHL) formulation from \citet{bondi1944,hoyle1939} is given by
-% \begin{equation}
-% 	\beta_\text{BHL} = \frac{1}{1+q^{-2}} \frac{v_\text{orb}^{4}}{v_\text{w}(v_\text{w}^{2}+v^{2}_\text{orb})^{3/2}}.
-% \end{equation}
-% In this equation, \(v_\text{w}\) is a constant \(15\) km s\(^{-1}\) and equal to the wind velocity used in the wind prescription.
-%
-% The angular momentum loss term \(\dot{J}_\text{star;ML}\) from equation \eqref{jdotwind} is described by the following equation:
-% \begin{equation}
-% 	\dot{J}_\text{star;ML} = \frac{2}{3}
-% 	R_\text{d}^{2}\dot{M}_\text{d;wind}\Omega_\text{star} \implies \dot{ \Omega}_\text{star;ML} = \frac{2R_\text{d}^{2}\dot{M}_\text{d;wind}\Omega_\text{star}}{3I_\text{eff}}.
-% \end{equation}
-%
-% We apply \(\dot{J}_\text{wind;orbit}\) using the \texttt{other\_jdot\_ml} hook and we update the stellar spin together with the changes due to the tides and structure during the \texttt{run\_star\_extras.inc/extras\_finish\_step}.
-%
-% Lastly, we continuously update \texttt{MESA}'s internal wind transfer efficiency parameter to be equal to \(\beta \) using the \texttt{other\_binary\_wind\_transfer} hook.
-%
-% In addition to tidal interactions, structural changes in the star affect its rotation through changes in its moment of inertia.
-% Assuming angular momentum conservation in the absence of tidal interactions, the corresponding change in the stellar angular velocity is
-% \begin{equation}
-% 	\dot{\Omega}_\text{star;struc}
-% 	= -\Omega_\text{star}
-% 	\frac{\dd{\ln I_\text{eff}}}{\dd{t}}.
-% \end{equation}
-% The total stellar spin evolution is therefore determined by the combination of structural and tidal contributions.
-
 \subsection{Roche Lobe Overflow}\label{subsec-rlof}
 
-We use the standard \texttt{MESA} RLOF implementation which is based on the prescription by \citet{kolb1990}.
-In order
-to precisely model the onset of RLOF, we decrease the timestep controls for relative changes and to the Roche radius.
-We use \texttt{fr = 0.01d0}, \texttt{fr\_limit = 1d-3} and \texttt{fr\_dt = 1d0}.
-In addition to this, we decrease
-the \texttt{delta\_lg\_star\_mass\_limit} based on the remaining envelope mass using a custom routine.
+We use the standard \texttt{MESA} RLOF implementation based on the prescription of \citet{kolb1990}.
+To accurately resolve the onset of RLOF, we tighten the timestep controls governing relative changes in the Roche-lobe radius by adopting \texttt{fr = 0.01d0}, \texttt{fr\_limit = 1d-3} and \texttt{fr\_dt = 1d0}.
+Additionally, we dynamically impose a limit on the change in mass per timestep through a routine based on the remaining envelope mass (See Appendix \ref{app:instabilities}).
 
-We then apply the default \texttt{MESA} transfer efficiency implementation into our custom \texttt{other\_jdot\_ml} routine.
-This implementation is based on the analytic prescriptions by
-\citet{soberman1997} and \citet{tauris1903} which uses the four parameters \(\alpha ,\; \beta ,\; \gamma\) and \(\delta \).
-Each of these represent the following:
+For the angular momentum losses associated with mass transfer, we incorporate the default \texttt{MESA} mass transfer efficiency implementation into our custom \texttt{other\_jdot\_ml} routine.
+This prescription follows the analytic framework of
+\citet{soberman1997} and \citet{tauris1903}, which considers three modes of angular momentum losses and parameterises these modes through four parameters, \(\alpha ,\; \beta ,\; \gamma\) and \(\delta \).
+
 \begin{itemize}
-	\item  \(\alpha \): fraction of mass lost from the vicinity of the \emph{donor}  as fast wind.
-	\item  \(\beta  \): fraction of mass lost from the vicinity of the \emph{accretor}  as fast wind, also known as isotropic re-emission.
-	\item  \(\delta \): fraction of mass lost to a circumbinary coplanar toroid (CCT).
-	\item  \(\gamma \): measure for the angular momentum of the CCT material and the size of the CCT \(a_\text{ring} / a = \gamma^{2}\).
+	\item  \(\alpha \): fraction of the transferred mass lost from the vicinity of the \emph{donor} as isotropic wind, also known as the Jeans mode.
+	      Material lost through this mode carries away the donor's specific orbital angular momentum.
+	\item \(\beta \): fraction of the transferred mass lost from the vicinity of the \emph{accretor} as isotropic wind, also known as isotropic re-emission.
+	      Mass lost this way carries away the accretors's specific orbital angular momentum.
+	\item  \(\delta \): fraction of the transferred mass lost to a \emph{circumbinary ring} through the outer Lagrange points (\(L_{2} \) or \(L_{3}\)), also known as the \emph{intermediate mode}.
+	      Material lost through this mode removes the specific angular momentum required for a circumbinary ring, \(h_\text{ring} \), from the orbit.
+	      Here \(h_\text{ring} = \sqrt{G(M_\text{don}+M_\text{acc})a_\text{ring}}\) .
+	\item \(\gamma\): dimensionless parameter describing the specific angular momentum of the circumbinary ring material.
+	      It is related to the relative size of the circumbinary ring: \(\gamma^2 = a_\text{ring} / a\).
+	      Here \(a\) is the binary separation.
 \end{itemize}
 
-In all models, we use \(\alpha = 0\) since we already account for wind mass losses and accretion using different prescriptions.
-We also set \(\gamma \) to a constant value of \(1.44\) based on (kasper heeft dit tegen me gezegd maar ik weet niet meer goed waarom?
-)
-We will vary the parameters \(\beta\) and \(\delta \) to investigate the effects of different mass transfer efficiencies and angular momentum loss prescriptions.
+In all models, we set \(\alpha = 0\), since mass loss through stellar winds is already accounted for by our separate wind mass-transfer prescriptions following \citet{saladino2018, saladino2019} (See Subsection \ref{subsec-wmt}).
+The fast-wind mode associated with \(\alpha\) would otherwise introduce an additional, artificial mass-loss channel from the donor during RLOF.
+Therefore, we only consider isotropic re-emission and a circumbinary toroid for mass lost through RLOF, varying \(\beta\) and \(\delta\) to investigate their effects on the orbital evolution.
+We adopt a constant value of \(\gamma = 1.44\) for the circumbinary toroid (Casper heeft dit tegen me gezegd maar ik weet niet meer goed waarom?
+).
 
 \section{Simple Binary Star Models}\label{simple-bin}
 

@@ -159,7 +159,7 @@
 %                                    MISC
 % -----------------------------------------------------------------------------
 \RequirePackage{setspace}
-\RequirePackage[font={color=tableheader}, labelfont={it}, labelsep=quad]{caption}
+\RequirePackage[font={color=tableheader, stretch=1.15}, labelfont={it}, labelsep=quad]{caption}
 \RequirePackage{graphicx}
 \RequirePackage{import}
 \RequirePackage{amsmath}
